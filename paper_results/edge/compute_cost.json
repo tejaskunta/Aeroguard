@@ -1,0 +1,21 @@
+{
+  "script": "src/evaluation/compute_cost.py",
+  "convention": "FLOPs = 2 x MACs",
+  "verifier_gflops_per_crop": 0.428407936,
+  "verifier_params": 3095089,
+  "detector_params": 11135987,
+  "configs": {
+    "640": {
+      "detector_gflops": 28.4327424,
+      "borderline_crops_per_image": 1.6825396825396826,
+      "verifier_gflops_per_image": 0.7208133526349206,
+      "verifier_share_of_detector": 0.025351524045563772
+    },
+    "512x288": {
+      "detector_gflops": 10.235787264,
+      "borderline_crops_per_image": 1.0211640211640212,
+      "verifier_gflops_per_image": 0.43747477062433865,
+      "verifier_share_of_detector": 0.04273972869316744
+    }
+  }
+}
