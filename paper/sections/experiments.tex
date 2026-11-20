@@ -89,7 +89,8 @@ The effect is concentrated in \texttt{Jan}, which supplies 10 test images but
 On the other 179 images the reduction is still present at every seed but small
 at two: $-0.03$, $-0.19$, $-0.01$, $-0.17$ and $-0.12$ FP/img. \texttt{Jan} is
 also 68\% of the validation boxes but 30\% of the test boxes, so validation
-selection is driven largely by this source.
+selection is driven largely by this source. The re-partition test below checks
+whether the result depends on that imbalance.
 
 Under the original rule with a fixed $c_0=0.05$, C beat B at three seeds and was
 worse at two (seeds 2 and 4; Supplement Table~S1). Under the revised rule the
@@ -151,6 +152,26 @@ price of 99, 84, 10, 55 and 23 extra false positives at seeds 0--4.
 Section~\ref{sec:data}, C has fewer false positives than B on all five seeds,
 and recall is unchanged at four of them. The interval excludes zero at three
 seeds and touches zero at the other two (Supplement Table~S4).
+
+\paragraph{Robustness to the split}
+A single val/test split, especially one with a dominant validation source, may
+favour one system by chance. We therefore pooled the 370 evaluation images and
+re-split them 20 times. Groups were never divided, and half of each source's
+groups went to validation, which lowers \texttt{Jan}'s share of validation boxes
+to 51--56\%. On each new validation set we re-ran the whole selection: the
+recall-first $c_0$, then $\pi$, $\tau$ and the guard, then the recall-matched B.
+Both systems were scored on the new test set. Over the 100 seed--split runs, C
+has fewer false positives than B in \rpwin{}, and the paired interval excludes
+zero in \rpsig{}. The median change is $-0.17$ FP/img, a median reduction of
+\rpmedrel{} (interquartile range 5--50\%). Averaged over seeds, C wins in
+\rpsplits{} splits. The recall cost stays small, with a mean of 0.5 points and
+at most 3.2. The advantage is not universal. C is significantly worse in
+\rpworse{} of runs, six of these at seed~2, whose single-stage baseline is
+already the cleanest (C wins at 55\% of splits for seed~2, 75--95\% for the
+others; Supplement Table~S6). Detector checkpoints and verifier early stopping
+were selected on the original validation images and could not be re-selected.
+On the new-test images that come from the original test set, which never
+influenced any choice, C still has fewer false positives in 78\% of runs.
 
 \subsection{Ablations}
 \label{sec:ablation}

@@ -58,12 +58,15 @@ split. With only 20 mine-free training images, the whole-image classifier
 recognises at most one of the five mine-free test images, and its Grad-CAM
 energy is only weakly concentrated on the mine. Unlike it, both detection systems
 localise mines (Section~\ref{sec:basecmp}).
-\item \textbf{A validation-selected, multi-seed evaluation on a leakage-audited
-split.} The two-stage pipeline lowers false positives per image by \fpredrel{}
-against a single-stage detector matched to its validation recall on all five
-detector seeds, with every paired-bootstrap interval excluding zero. We report
-the oracle, classifier-off, near-duplicate and per-source checks that bound this
-claim (Section~\ref{sec:twostage}).
+\item \textbf{Evidence that two-stage beats single-stage detection under
+deployable threshold selection.} Against a single-stage detector matched to its
+validation recall, the two-stage pipeline lowers false positives per image by
+\fpredrel{} on all five detector seeds, with every paired-bootstrap interval
+excluding zero. The advantage survives re-drawing the split: over 20 grouped
+re-partitions of the evaluation images, the two-stage pipeline has fewer false
+positives in \rpwin{} of 100 seed--split runs, with a median reduction of
+\rpmedrel{}. We report the oracle, classifier-off, near-duplicate and per-source
+checks that bound this claim (Section~\ref{sec:twostage}).
 \item \textbf{The AeroShield onboard software.} The verifier is integrated into
 a Jetson Nano pipeline with geotagging, a store-and-forward uplink and a GIS
 dashboard with human review. A host replay of the onboard code closely
@@ -75,7 +78,9 @@ We are explicit about scope. A colour camera sees only surface mines, partially
 exposed casings and surface indicators, not buried ordnance. Our gain is in the
 behaviour of validation-selected operating points, not a better ranking of
 detections: a single-stage threshold tuned on test labels has fewer false
-positives at four of five seeds (Section~\ref{sec:twostage}). The stage-1
-threshold rule was revised after a test-set failure, and we report both rules.
+positives at four of five seeds (Section~\ref{sec:twostage}). The advantage is
+not universal: in \rpworse{} of the re-partitioned runs the two-stage pipeline is
+significantly worse. The stage-1 threshold rule was revised after a test-set
+failure, and we report both rules.
 Device latency and flight trials are not yet available
 (Section~\ref{sec:limits}).

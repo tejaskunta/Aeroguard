@@ -18,6 +18,7 @@ format) and `paper/supplement.pdf`. Submission notes:
 |---|---|---|---|
 | YOLOv8s (5 seeds) | test mAP50 | **0.976 ± 0.003** | `paper_results/yolo/s_seed*/test.json` |
 | Two-stage vs recall-matched single stage (5 seeds, val-only thresholds) | FP/img reduction | **30–54%**, paired CI excludes 0 at 5/5 seeds; recall cost 0–3 of 253 boxes | `paper_results/analysis/twostage_rule_a.md` |
+| Same comparison over 20 grouped val/test re-partitions (100 runs) | share of runs with fewer FP/img | **78%** (median reduction 30%; significantly worse in 13%) | `paper_results/analysis/twostage_repartition.md` |
 | Same, strict near-duplicate-free subset (117 images) | FP/img lower | 5/5 seeds (CI excludes 0 at 3/5) | `paper_results/analysis/strict_subset_robustness.md` |
 | Base-paper recipe (whole-image MNv3) vs two-stage | image kappa | 0.16 vs 0.77 | `paper_results/analysis/base_paper_comparison.md` |
 | Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 | 86x vs 1.8x | `paper_results/gradcam/e6_summary.json` |

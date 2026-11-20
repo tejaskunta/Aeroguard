@@ -30,9 +30,13 @@ comparator varied widely across seeds, from 0.33 to 1.20 false positives per
 image. Thresholds in practice are chosen on held-out data, never on the images
 being surveyed, so this transfer behaviour is what an analyst's workload
 depends on. It is also the part most exposed to the composition of the
-validation set. Here one source dominates the validation boxes, and testing the
-effect over repeated grouped re-partitions of the evaluation images is the most
-important next experiment. The revision of the stage-1 rule also moved both arms
+validation set. Re-drawing the split 20 times showed that the advantage does not
+hinge on one lucky partition: the two-stage pipeline won about four runs in
+five, with a median reduction of \rpmedrel{}. It also showed that a practitioner
+cannot assume a gain on every deployment. With the detector whose single-stage
+baseline was already cleanest, it won only about half the time. A cheap
+safeguard is to keep the single-stage fallback (the guard) and to re-check the
+comparison on each new validation set. The revision of the stage-1 rule also moved both arms
 to lower thresholds, with higher false-positive counts in absolute terms than
 the original configuration at some seeds (Section~\ref{sec:selection}).
 
@@ -56,7 +60,8 @@ subset but cannot rule it out.
 test-set failure, and the original rule's results are reported. Seeds 0--2 share
 the verifier's training crops, so the effective replication is closer to four
 independent pipelines than five. The image bootstrap ignores clustering by
-capture session. Some verifiers, including seed 0's, reached their best
+capture session. The re-partition test could not re-select detector checkpoints
+or verifier early stopping, which used the original validation images. Some verifiers, including seed 0's, reached their best
 validation loss at the 30-epoch cap and might improve with longer training.
 \item \textbf{Base-paper comparison.} We re-train the base paper's recipe on our
 data rather than test our pipeline on its thermal data, and the split's 20
