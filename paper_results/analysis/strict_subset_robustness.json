@@ -1,0 +1,292 @@
+{
+ "script": "src/analysis/strict_subset_robustness.py",
+ "rule": "exclude test images with top-1 train MSE<=900.0 or cosine>=0.95 or actionable",
+ "n_test_excluded": 72,
+ "excluded": [
+  "Jan_Jan_Afternoon_0_lwir_1.jpg",
+  "Jan_Jan_Afternoon_0_lwir_59.jpg",
+  "Jan_Jan_Morning_0_lwir_lwir_21.jpg",
+  "Jan_Jan_Morning_0_lwir_lwir_26.jpg",
+  "Jan_Jan_Morning_0_lwir_lwir_36.jpg",
+  "Jan_Jan_Morning_0_lwir_lwir_48.jpg",
+  "Jan_Jan_Morning_0_lwir_lwir_80.jpg",
+  "ds0_0004_JPG.rf.8d184c35bedccf66f8d6373eb3627e6f.jpg",
+  "ds0_0017_jpg.rf.65527c7c147a2655fbc5b1f64a26dcb9.jpg",
+  "ds0_0018_jpg.rf.7247f057a92aeeb16be011f0f7bd05ac.jpg",
+  "ds0_0021_jpg.rf.e80d33bfd6d2e659b259ae3fdce72065.jpg",
+  "ds0_0023_jpg.rf.371227faf138793c7a5deb6787f2bb19.jpg",
+  "ds0_0025_jpg.rf.65c43b6fddf08a9f3ef1655a87e2174f.jpg",
+  "ds0_0037_JPG.rf.01936797d3cd2ac4b22a2c2e1a3788f6.jpg",
+  "ds0_0041_jpg.rf.3412a9db4a5ff40f287a8b653403523d.jpg",
+  "ds0_0045_jpg.rf.860fa6deebbff65bfe21d766713e136f.jpg",
+  "ds0_0048_jpg.rf.816c39316c985262e21f7e3de6169ce3.jpg",
+  "ds0_0056_jpg.rf.2c02d28cb16961d405c6cccbfed5fea1.jpg",
+  "ds0_0058_png.rf.ad0aadac3639e9a7d9aa8492899d3352.jpg",
+  "ds0_0064_jpg.rf.3fac2b9ebcfaa0c20099fc34f286d656.jpg",
+  "ds0_0075_jpg.rf.6f5cd3c49609c5e658131601cdcbb4e0.jpg",
+  "ds0_0079_jpg.rf.0eab7e24d01a5cdf9ddfe845c67deb17.jpg",
+  "ds0_0086_png.rf.7817ca053eb6a743ce13cac831e02eb3.jpg",
+  "ds0_0100_jpg.rf.432c0bd1b9bfc6aadc7b6023e8fa310b.jpg",
+  "ds0_0111_jpg.rf.7003e55acd0df15a592324479dcb9878.jpg",
+  "ds0_0112_jpg.rf.c8a6ea43ba5d22488cece76e507b6e7d.jpg",
+  "ds0_0117_jpg.rf.18dfa7e2110a8827f822d838d7148b13.jpg",
+  "ds0_0126_jpg.rf.041ee5b415b27828ae57cb68465184c2.jpg",
+  "ds0_0145_jpg.rf.041a26b5a632f86d2bcc07f4db839f72.jpg",
+  "ds0_0146_jpg.rf.8b3fbdd93fcaf34c3e66d59a5d65a027.jpg",
+  "ds0_0191_jpg.rf.6b23c4a02795330006a4ba529e9ce322.jpg",
+  "ds0_0245_jpg.rf.bc637e2a6fc888849b0af91ba36b9c13.jpg",
+  "ds0_0273_jpg.rf.44304098460c1af3a934b4612da869ce.jpg",
+  "ds0_0358_jpg.rf.0069db4fa8112478e4267f02c63728d2.jpg",
+  "ds0_0363_jpg.rf.7e2beb269b162abf5da900292181b283.jpg",
+  "ds0_0456_jpg.rf.0d7e1146d1bff182e9507fb07072584e.jpg",
+  "ds0_0459_jpg.rf.ba84efa3d9fbe42d74d2132f4d808cf5.jpg",
+  "ds0_0538_jpg.rf.ff581aa8eb27bd8ebf6f67fc108023d2.jpg",
+  "ds0_0550_jpg.rf.628e3378f224a77ec4c920303d24a971.jpg",
+  "ds0_0564_jpg.rf.96ed548e537f5e89eaefdb42a73042cd.jpg",
+  "ds0_0566_jpg.rf.1451576d390689f83cf712ade40185f0.jpg",
+  "ds0_0574_jpg.rf.c1f5936aa3b4602ef0143148a6ba85b4.jpg",
+  "ds0_0626_jpg.rf.5854c5791ca37634d3963b1631b36a9f.jpg",
+  "ds0_0723_jpg.rf.123050f413e4d8dbf766e2f19f3200fa.jpg",
+  "ds0_0733_jpg.rf.8f06e1b99b2be56c4b77e376fd734de2.jpg",
+  "ds0_0741_jpg.rf.c4a56a4c28ea2ab794db94ee575f4f30.jpg",
+  "ds0_0756_jpg.rf.dcd8302268b5f653c0978f2a5dc1a546.jpg",
+  "ds0_0963_jpg.rf.f97433caea4bf5132214b68b88601004.jpg",
+  "ds1_0018_JPG.rf.d2cf7dbf964aba748d091055c8c06260.jpg",
+  "ds1_0022_JPG.rf.c876c8e02c48be28312236797ced1565.jpg",
+  "ds1_0025_JPG.rf.c36149d830defb02a9edb4245e7992e3.jpg",
+  "ds1_0037_JPG.rf.46ada42bba922e307acfd1286f6b4e28.jpg",
+  "ds1_0049_JPG.rf.c5e5cd1b1c0dc5e3bc2c5aaee4c1ce8e.jpg",
+  "ds1_0051_JPG.rf.d67ad795eb5bd1e53ff4716169395a37.jpg",
+  "ds1_0054_JPG.rf.35bfc4f17ba71b62c6182a17f2aa2cf8.jpg",
+  "ds1_0056_png.rf.cfce7686207d4c8f746d2c506bfcfd36.jpg",
+  "ds1_0063_png.rf.a003e7689885569dbc7dc1159eb7a4d4.jpg",
+  "ds1_0066_png.rf.b49d2f42342f52719cd66dd0ba30c90f.jpg",
+  "ds1_0067_png.rf.9f8c81752ba2fb08858ed20af13d9188.jpg",
+  "ds1_0079_jpg.rf.043f76f6a2712ff9c90ff7461bf49f91.jpg",
+  "ds1_0081_png.rf.2599ef18e48850f4cc98d8f121d84802.jpg",
+  "ds1_0084_jpg.rf.dcb700bcac22b940bef9647ac06c4b83.jpg",
+  "ds1_0104_png.rf.7dca333c91ab086a990115ca15cd6c4c.jpg",
+  "ds1_0107_jpg.rf.a52a8cbe434c40c15dac70ecf77ce8ca.jpg",
+  "ds1_0111_jpg.rf.fc71e30a2fedd64cb231dfc8e3d157ec.jpg",
+  "ds1_0112_jpg.rf.ecbf51b13476b7af8eefbc4ba12a7134.jpg",
+  "ds1_0130_png.rf.44e5350fa8bb96cf93c17b9e0a6d568e.jpg",
+  "ds1_0149_png.rf.6e645584f24dacb31d393b380578a37f.jpg",
+  "ds1_0185_jpg.rf.4072a2d4cf6b021a6e934628060cd1c5.jpg",
+  "ds1_0197_jpg.rf.e0535925ffe7d8db8f0b1415a43f4736.jpg",
+  "ds1_0223_jpg.rf.bcba467cfdec79181c4ce4bfd043a5ed.jpg",
+  "ds1_0242_jpg.rf.43fc6e9a113f15b5563c13c1f2c8e377.jpg"
+ ],
+ "seeds": [
+  {
+   "seed": 0,
+   "n_images": 117,
+   "n_gt": 130,
+   "B": {
+    "precision": 0.6018957345971564,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.717948717948718,
+    "tp": 127,
+    "fp": 84
+   },
+   "C": {
+    "precision": 0.7257142857142858,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.41025641025641024,
+    "tp": 127,
+    "fp": 48
+   },
+   "paired_C_minus_B": {
+    "recall": {
+     "mean_diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision": {
+     "mean_diff": 0.11199302152351565,
+     "ci95": [
+      0.0,
+      0.183329110196253
+     ]
+    },
+    "fp_per_image": {
+     "mean_diff": -0.3036153846153846,
+     "ci95": [
+      -0.7008547008547008,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "n_images": 117,
+   "n_gt": 130,
+   "B": {
+    "precision": 0.7016574585635359,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.46153846153846156,
+    "tp": 127,
+    "fp": 54
+   },
+   "C": {
+    "precision": 0.7664670658682635,
+    "recall": 0.9846153846153847,
+    "fp_per_image": 0.3333333333333333,
+    "tp": 128,
+    "fp": 39
+   },
+   "paired_C_minus_B": {
+    "recall": {
+     "mean_diff": 0.007650554736444557,
+     "ci95": [
+      0.0,
+      0.02479855371900826
+     ]
+    },
+    "precision": {
+     "mean_diff": 0.06477900533657677,
+     "ci95": [
+      0.025088134554005066,
+      0.10971001501844876
+     ]
+    },
+    "fp_per_image": {
+     "mean_diff": -0.12778632478632476,
+     "ci95": [
+      -0.23076923076923073,
+      -0.034188034188034205
+     ]
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "n_images": 117,
+   "n_gt": 130,
+   "B": {
+    "precision": 0.900709219858156,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.11965811965811966,
+    "tp": 127,
+    "fp": 14
+   },
+   "C": {
+    "precision": 0.9477611940298507,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.05982905982905983,
+    "tp": 127,
+    "fp": 7
+   },
+   "paired_C_minus_B": {
+    "recall": {
+     "mean_diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision": {
+     "mean_diff": 0.04419903357101728,
+     "ci95": [
+      0.0,
+      0.08930397287911596
+     ]
+    },
+    "fp_per_image": {
+     "mean_diff": -0.06027350427350427,
+     "ci95": [
+      -0.15384615384615385,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "n_images": 117,
+   "n_gt": 130,
+   "B": {
+    "precision": 0.7341040462427746,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.39316239316239315,
+    "tp": 127,
+    "fp": 46
+   },
+   "C": {
+    "precision": 0.8639455782312925,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.17094017094017094,
+    "tp": 127,
+    "fp": 20
+   },
+   "paired_C_minus_B": {
+    "recall": {
+     "mean_diff": 0.0002726000973059463,
+     "ci95": [
+      -0.020134228187919437,
+      0.023819124423963105
+     ]
+    },
+    "precision": {
+     "mean_diff": 0.12838200311886652,
+     "ci95": [
+      0.06974938686538366,
+      0.20511531409089034
+     ]
+    },
+    "fp_per_image": {
+     "mean_diff": -0.22064529914529912,
+     "ci95": [
+      -0.376068376068376,
+      -0.10256410256410256
+     ]
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "n_images": 117,
+   "n_gt": 130,
+   "B": {
+    "precision": 0.8089171974522293,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.2564102564102564,
+    "tp": 127,
+    "fp": 30
+   },
+   "C": {
+    "precision": 0.9407407407407408,
+    "recall": 0.9769230769230769,
+    "fp_per_image": 0.06837606837606838,
+    "tp": 127,
+    "fp": 8
+   },
+   "paired_C_minus_B": {
+    "recall": {
+     "mean_diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision": {
+     "mean_diff": 0.12950848143997057,
+     "ci95": [
+      0.07191054503159258,
+      0.18269683374120055
+     ]
+    },
+    "fp_per_image": {
+     "mean_diff": -0.188974358974359,
+     "ci95": [
+      -0.325,
+      -0.08547008547008547
+     ]
+    }
+   }
+  }
+ ],
+ "n_fp_ci_excl_zero": 3
+}
