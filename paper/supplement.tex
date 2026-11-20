@@ -31,7 +31,7 @@ regression below was diagnosed.
 C's validation recall. Source: \texttt{paper\_results/twostage/*/test\_report.json}
 (recomputed exactly by \texttt{src/analysis/twostage\_rule\_a.py}).}
 \label{tab:primary}
-\begin{tabular}{ccccccc}
+\begin{tabular}{cccccc}
 \toprule
 Seed & $(\pi,\tau)$ & B conf & B $P$/$R$/FP & C $P$/$R$/FP & C better than B? \\
 \midrule
@@ -102,18 +102,19 @@ Seed & ds0 FP & ds1 FP & Jan FP & ds0 TP & ds1 TP & Jan TP \\
 removing every test image whose nearest training image has $32\times32$ RGB MSE
 $\le 900$ at any perceptual-hash distance, ImageNet ResNet-50 embedding cosine
 $\ge 0.95$, or an entry on the embedding audit's action list (72 images removed).
-Configurations are frozen; nothing is re-chosen. Source:
+Configurations are frozen; nothing is re-chosen. $\Delta$ values are point
+estimates of C$-$B with paired image-bootstrap 95\% intervals. Source:
 \texttt{paper\_results/analysis/strict\_subset\_robustness.json}.}
 \label{tab:strict}
 \begin{tabular}{ccccc}
 \toprule
 Seed & B $P$/$R$/FP & C $P$/$R$/FP & $\Delta$FP/img [95\% CI] & $\Delta P$ [95\% CI] \\
 \midrule
-0 & 0.602 / 0.977 / 0.718 & 0.726 / 0.977 / 0.410 & $-0.304$ [$-0.701$, $0.000$] & $+0.112$ [$0.000$, $+0.183$] \\
-1 & 0.621 / 0.985 / 0.667 & 0.794 / 0.977 / 0.282 & $-0.386$ [$-0.821$, $-0.120$] & $+0.162$ [$+0.086$, $+0.209$] \\
-2 & 0.901 / 0.977 / 0.120 & 0.948 / 0.977 / 0.060 & $-0.060$ [$-0.154$, $0.000$] & $+0.044$ [$0.000$, $+0.089$] \\
-3 & 0.734 / 0.977 / 0.393 & 0.864 / 0.977 / 0.171 & $-0.221$ [$-0.376$, $-0.103$] & $+0.128$ [$+0.070$, $+0.205$] \\
-4 & 0.809 / 0.977 / 0.256 & 0.941 / 0.977 / 0.068 & $-0.189$ [$-0.325$, $-0.085$] & $+0.130$ [$+0.072$, $+0.183$] \\
+0 & 0.602 / 0.977 / 0.718 & 0.726 / 0.977 / 0.410 & $-0.308$ [$-0.701$, $0.000$] & $+0.124$ [$0.000$, $+0.183$] \\
+1 & 0.621 / 0.985 / 0.667 & 0.794 / 0.977 / 0.282 & $-0.385$ [$-0.821$, $-0.120$] & $+0.172$ [$+0.086$, $+0.209$] \\
+2 & 0.901 / 0.977 / 0.120 & 0.948 / 0.977 / 0.060 & $-0.060$ [$-0.154$, $0.000$] & $+0.047$ [$0.000$, $+0.089$] \\
+3 & 0.734 / 0.977 / 0.393 & 0.864 / 0.977 / 0.171 & $-0.222$ [$-0.376$, $-0.103$] & $+0.130$ [$+0.070$, $+0.205$] \\
+4 & 0.809 / 0.977 / 0.256 & 0.941 / 0.977 / 0.068 & $-0.188$ [$-0.325$, $-0.085$] & $+0.132$ [$+0.072$, $+0.183$] \\
 \bottomrule
 \end{tabular}
 \end{table}

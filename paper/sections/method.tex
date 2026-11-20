@@ -84,14 +84,18 @@ confident detection, and its cost grows only with the number of doubtful boxes.
 \label{sec:selection}
 All thresholds are fixed on the validation split before the test set is scored.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
-\item $c_0$ is the detector's own recall-first operating point: the largest
-confidence whose validation box recall is at least 0.97.
+\item $c_0$ is the detector's own recall-first deploy confidence, selected on
+that detector's validation predictions with a target box recall of 0.97.
 \item For each $\pi\in\{0.4,0.6,0.8,\infty\}$, $\tau$ is the largest value whose
 validation recall stays within 0.5 percentage points of stage 1 alone at $c_0$.
 The pair with the lowest validation false positives per image (FP/img) is
 chosen.
 \item \emph{Guard}: if that pair does not lower validation FP/img, stage 2 is
-switched off. The guard never fired.
+switched off. The guard was introduced with the revised rule described below
+and did not fire under it. Under the original rule, validation already
+preferred the detector alone at its deploy confidence for seed 4 (1.45 vs.\ 0.96
+FP/img), so a guard against that comparison would have switched stage 2 off
+there.
 \end{enumerate}
 The single-stage comparator, arm~B, is the same detector with the one confidence
 threshold that matches the two-stage pipeline's \emph{validation} recall. Any gain
@@ -104,7 +108,12 @@ confidence above 0.05 (0.21 and 0.125), so for them the verifier had to clean a
 larger, dirtier pool than the baseline ever saw, and the two-stage arm was worse
 than B. Setting $c_0$ to each detector's own operating point removes that
 asymmetry. Because we made this revision after seeing the failure, we report
-the original protocol's results as well (Supplement).
+the original protocol's results as well (Section~\ref{sec:twostage} and
+Supplement). The revision lowers the stage-1 threshold for most seeds, so the
+revised configuration operates at equal or higher recall and with more false positives
+in absolute terms than the original one (e.g.\ seed 0: 0.587 vs.\ 0.153 FP/img).
+We deploy it because it is the one chosen consistently by the stated
+recall-first rule.
 
 \subsection{Base-paper baseline}
 We re-train the base paper's recipe \citep{heuschmid2025thermal} on our split.

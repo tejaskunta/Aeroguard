@@ -95,6 +95,11 @@
     "tp": 127,
     "fp": 48
    },
+   "point_C_minus_B": {
+    "precision": 0.12381855111712936,
+    "recall": 0.0,
+    "fp_per_image": -0.3076923076923077
+   },
    "paired_C_minus_B": {
     "recall": {
      "mean_diff": 0.0,
@@ -136,6 +141,11 @@
     "fp_per_image": 0.28205128205128205,
     "tp": 127,
     "fp": 33
+   },
+   "point_C_minus_B": {
+    "precision": 0.17239077669902914,
+    "recall": -0.007692307692307776,
+    "fp_per_image": -0.3846153846153846
    },
    "paired_C_minus_B": {
     "recall": {
@@ -179,6 +189,11 @@
     "tp": 127,
     "fp": 7
    },
+   "point_C_minus_B": {
+    "precision": 0.04705197417169471,
+    "recall": 0.0,
+    "fp_per_image": -0.05982905982905983
+   },
    "paired_C_minus_B": {
     "recall": {
      "mean_diff": 0.0,
@@ -221,6 +236,11 @@
     "tp": 127,
     "fp": 20
    },
+   "point_C_minus_B": {
+    "precision": 0.1298415319885179,
+    "recall": 0.0,
+    "fp_per_image": -0.2222222222222222
+   },
    "paired_C_minus_B": {
     "recall": {
      "mean_diff": 0.0002726000973059463,
@@ -262,6 +282,11 @@
     "fp_per_image": 0.06837606837606838,
     "tp": 127,
     "fp": 8
+   },
+   "point_C_minus_B": {
+    "precision": 0.13182354328851142,
+    "recall": 0.0,
+    "fp_per_image": -0.188034188034188
    },
    "paired_C_minus_B": {
     "recall": {

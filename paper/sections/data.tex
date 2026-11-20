@@ -7,7 +7,7 @@ by source as \texttt{ds0}, \texttt{ds1}, \texttt{May} and \texttt{Jan}. Images
 are downward-looking colour photographs with one class, \emph{landmine}, and
 axis-aligned boxes (Table~\ref{tab:data}). The sources differ sharply.
 \texttt{ds0} and \texttt{ds1} hold about one mine per image, while \texttt{Jan}
-and \texttt{May} hold multi-mine scenes with marker pins, up to 17 boxes per
+and \texttt{May} hold multi-mine scenes with marker pins, up to 18 boxes per
 image. \texttt{Jan} contributes 10 of 189 test images but 77 of 253 test boxes.
 Although their file names say \texttt{lwir}, the \texttt{Jan} and \texttt{May}
 images are colour RGB, not thermal, so we make no thermal claim. The test set
@@ -66,8 +66,11 @@ The near-duplicate rule is a gate and has a known blind spot. An independent
 check with ImageNet ResNet-50 embeddings showed that a same-scene pair whose
 hashes differ by more than two bits is never tested on pixel error. The check
 flagged one probable missed pair in test (\texttt{ds1\_0054} vs.\
-\texttt{ds0\_0054}) and several close neighbours just above the error cut. We
-therefore do not claim a leak-free test set. Instead, we repeat the main
+\texttt{ds0\_0054}) and several close neighbours just above the error cut. The
+hash test also applies only within a source, although cross-source re-exports
+exist: \texttt{ds0\_0043} vs.\ \texttt{ds1\_0043} was removed in the second
+filtering pass, and the flagged pair above is also cross-source.
+We therefore do not claim a leak-free test set. Instead, we repeat the main
 comparison on a \emph{strict subset}. It drops every test image whose nearest
 training image has a pixel error at most $900$ at any hash distance, an
 embedding cosine at least $0.95$, or an entry on the embedding check's flag
@@ -82,11 +85,11 @@ vs.\ $0.995$). In a descriptive comparison on the same 49 images, with
 thresholds picked on that subset to match recall (0.90, 0.95, 0.97) or false
 positives per image, the two models also give identical precision (Supplement). The audit is
 needed because the old split's validation and test sets were contaminated, and
-its test set had no negatives. We do not claim that the leak inflated every
-number by a large margin.
+its test set had no negatives. We found no measurable inflation on the
+contamination-free images.
 
 \subsection{Provenance}
 The licence terms of the source exports were not recorded at download, so no
 image is redistributed. We release the split manifest with its digest, the
-removed-image list, audit files, weights and code. The manifest lets anyone
+audit files, weights and code. The manifest lets anyone
 holding the archives rebuild the split byte for byte.

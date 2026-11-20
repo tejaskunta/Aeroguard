@@ -60,6 +60,7 @@ def main():
         rows.append({"seed": s["seed"], "n_images": len(keep), "n_gt": sum(len(r["gt"]) for r in keep),
                      "B": {k: m["B"][k] for k in ("precision", "recall", "fp_per_image", "tp", "fp")},
                      "C": {k: m["C"][k] for k in ("precision", "recall", "fp_per_image", "tp", "fp")},
+                     "point_C_minus_B": {k: m["C"][k] - m["B"][k] for k in ("precision", "recall", "fp_per_image")},
                      "paired_C_minus_B": d})
     res = {"script": "src/analysis/strict_subset_robustness.py",
            "rule": f"exclude test images with top-1 train MSE<={MSE_CUT} or cosine>={COS_CUT} or actionable",
@@ -72,9 +73,10 @@ def main():
     f3 = lambda m: f"{m['precision']:.3f}/{m['recall']:.3f}/{m['fp_per_image']:.3f}"
     for r in rows:
         d = r["paired_C_minus_B"]
+        pt = r["point_C_minus_B"]
         L.append(f"| {r['seed']} | {r['n_images']} | {f3(r['B'])} | {f3(r['C'])} | "
-                 f"{d['fp_per_image']['mean_diff']:+.3f} [{d['fp_per_image']['ci95'][0]:+.3f}, {d['fp_per_image']['ci95'][1]:+.3f}] | "
-                 f"{d['precision']['mean_diff']:+.3f} [{d['precision']['ci95'][0]:+.3f}, {d['precision']['ci95'][1]:+.3f}] |")
+                 f"{pt['fp_per_image']:+.3f} [{d['fp_per_image']['ci95'][0]:+.3f}, {d['fp_per_image']['ci95'][1]:+.3f}] | "
+                 f"{pt['precision']:+.3f} [{d['precision']['ci95'][0]:+.3f}, {d['precision']['ci95'][1]:+.3f}] |")
     L.append(f"\nFP/img reduction CI excludes zero at {res['n_fp_ci_excl_zero']}/5 seeds.")
     (OUT / "strict_subset_robustness.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))

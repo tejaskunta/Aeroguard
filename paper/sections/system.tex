@@ -46,9 +46,10 @@ never declares an area safe, and every detection is adjudicated by a person.
 \draw[->] (ui) -- (rev);
 \draw[->, dashed] (mjpeg.south) -- ++(0,-9mm) -| node[lab, above, pos=0.25]{live video} (ui.north);
 \end{tikzpicture}}
-\caption{AeroShield architecture. Detection, verification and geotagging run on
-board; the ground station stores, displays and reviews. The verifier (shaded) is
-the stage added in this work.}
+\caption{AeroShield architecture (target configuration). Detection,
+verification and geotagging run on board; the ground station stores, displays
+and reviews. The verifier (shaded) is the stage added in this work. The
+two-stage models have not yet run on the device (Section~\ref{sec:deploy}).}
 \label{fig:system}
 \end{figure*}
 

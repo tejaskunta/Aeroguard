@@ -34,42 +34,48 @@ verifier's training negatives include the detector's own false positives.
 Two further problems shape the study. First, the public corpus we use pools
 Roboflow Universe landmine exports, and its published split leaks: $76$ source
 files appear in more than one split, and $63.8\%$ of evaluation images have a
-near-duplicate in training. Results on that split would overstate performance,
-as Baur \textit{et al.} observed for UAV mine detection when moving from a
-partially to a completely withheld test set ($99.3\%$ to $71.5\%$)
-\citep{baur2020scatterable}. We rebuild the split group-wise before any
-experiment. Second, a two-stage pipeline invites an unfair comparison: raising
-the detector's threshold alone also removes false positives. We therefore compare
-against a single-stage detector matched to the two-stage pipeline's
-\emph{validation} recall, and we choose every threshold on validation data only.
+near-duplicate in training. Split design matters in this domain: Baur
+\textit{et al.} saw accuracy fall from $99.3\%$ to $71.5\%$ when moving from a
+partially to a completely withheld test set \citep{baur2020scatterable}. We
+rebuild the split group-wise before any experiment. In our data, a re-test on
+contamination-free images found no measurable inflation, so the leak's main cost
+was a contaminated validation set and a test set without negatives
+(Section~\ref{sec:data}). Second, a two-stage pipeline invites an unfair
+comparison: raising the detector's threshold alone also removes false positives.
+We therefore compare against a single-stage detector matched to the two-stage
+pipeline's \emph{validation} recall, and we choose every threshold on validation
+data.
 
 \paragraph{Contributions}
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
 \item \textbf{A two-stage detect-then-verify model} for UAV surface-landmine
-detection. It turns the base paper's image-level MobileNetV3 into a protected
-object-level verifier with detector-mined hard negatives. Ablations show that
-protection and hard negatives are both necessary (Sections~\ref{sec:method}
-and~\ref{sec:ablation}).
+detection. It re-uses the base paper's compact MobileNetV3 recipe as a protected
+object-level verifier trained with detector-mined hard negatives. Single-seed
+ablations indicate that protection is essential and that the mined negatives
+help (Sections~\ref{sec:method} and~\ref{sec:ablation}).
 \item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
-split. The whole-image classifier reaches a mean Cohen's $\kappa$ of only
-\kappabase{} on mine-free versus mine images, and its Grad-CAM energy is barely
-enriched inside the mine ($\cambase\times$ against $\camyolo\times$ for the
-detector). The two-stage pipeline localises every detection and reaches a mean
-$\kappa$ of \kappaours{} (Section~\ref{sec:basecmp}).
-\item \textbf{A validation-only, multi-seed evaluation on a leakage-audited
-split.} The two-stage pipeline reduces false positives per image by
-\fpredrel{} against a recall-matched single-stage detector on all five detector
-seeds, with every paired-bootstrap interval excluding zero. The direction holds
-on a stricter near-duplicate-free subset (Section~\ref{sec:twostage}).
-\item \textbf{The AeroShield system.} The verifier is integrated into an onboard
-pipeline for a Jetson Nano with geotagging, a store-and-forward uplink, and a
-GIS dashboard with human review. A host replay of the onboard code reproduces
-the evaluated pipeline (Sections~\ref{sec:system} and~\ref{sec:deploy}).
+split. With only 20 mine-free training images, the whole-image classifier
+recognises at most one of the five mine-free test images, and its Grad-CAM
+energy is only weakly concentrated on the mine. Unlike it, both detection systems
+localise mines (Section~\ref{sec:basecmp}).
+\item \textbf{A validation-selected, multi-seed evaluation on a leakage-audited
+split.} The two-stage pipeline lowers false positives per image by \fpredrel{}
+against a single-stage detector matched to its validation recall on all five
+detector seeds, with every paired-bootstrap interval excluding zero. We report
+the oracle, classifier-off, near-duplicate and per-source checks that bound this
+claim (Section~\ref{sec:twostage}).
+\item \textbf{The AeroShield onboard software.} The verifier is integrated into
+a Jetson Nano pipeline with geotagging, a store-and-forward uplink and a GIS
+dashboard with human review. A host replay of the onboard code closely
+reproduces the evaluated pipeline (Sections~\ref{sec:system}
+and~\ref{sec:deploy}).
 \end{itemize}
 
 We are explicit about scope. A colour camera sees only surface mines, partially
 exposed casings and surface indicators, not buried ordnance. Our gain is in the
 behaviour of validation-selected operating points, not a better ranking of
-detections: a single-stage threshold tuned on test labels would match it
-(Section~\ref{sec:twostage}). Device latency and flight trials are not yet
-available (Section~\ref{sec:limits}).
+detections: a single-stage threshold tuned on test labels has fewer false
+positives at four of five seeds (Section~\ref{sec:twostage}). The stage-1
+threshold rule was revised after a test-set failure, and we report both rules.
+Device latency and flight trials are not yet available
+(Section~\ref{sec:limits}).

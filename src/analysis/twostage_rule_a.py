@@ -191,7 +191,15 @@ def run_seed(seed: int, tag: str):
         "guard_fallback_to_single_stage": guard_fallback,
         "val_two_stage": slim(ts.evaluate(val, cfg_c["yolo_conf"], cfg_c.get("cls_thr"),
                                           cfg_c.get("protect_conf", 1.01))),
+        "val_classifier_off": slim(ts.evaluate(val, cfg_off["yolo_conf"])),
+        "val_recall_lost_by_classifier_off": s1_val["recall"] - ts.evaluate(val, cfg_off["yolo_conf"])["recall"],
         "test_arms": arms,
+        # point estimates (C minus B on the full test set); the bootstrap below gives the CI
+        "point_C_minus_B": {k: arms["C"][k] - arms["B"][k] for k in ("precision", "recall", "fp_per_image")},
+        "point_C_minus_B_excluding_Jan": (lambda sub: {
+            k: (ts.evaluate(sub, cfg_c["yolo_conf"], cfg_c.get("cls_thr"), cfg_c.get("protect_conf", 1.01))[k]
+                - ts.evaluate(sub, cfg_b["yolo_conf"])[k]) for k in ("precision", "recall", "fp_per_image")})(
+            [r for r in test if source_of(r["name"]) != "Jan"]),
         "paired_C_minus_B": ts.paired_bootstrap_diff(test, cfg_c, cfg_b, n_boot=N_BOOT, seed=BOOT_SEED),
         "paired_C_minus_A": ts.paired_bootstrap_diff(test, cfg_c, cfg_a, n_boot=N_BOOT, seed=BOOT_SEED),
         "per_source": {k: per_source(test, cfg) for k, cfg in
@@ -230,13 +238,16 @@ def write_md(res, path: Path):
         a = r["rule_a"]
         t = a["test_arms"]
         d = a["paired_C_minus_B"]
+        pt = a["point_C_minus_B"]
         s = lambda m: f"{m['precision']:.3f}/{m['recall']:.3f}/{m['fp_per_image']:.3f}"
         L.append(f"| {r['seed']} | {r['c0']} | {a['chosen']['pi']}, {a['chosen']['tau']:.2f}"
                  f"{' (guard)' if a['guard_fallback_to_single_stage'] else ''} | {s(t['A'])} | "
                  f"{s(t['B'])} ({t['B']['cfg']['yolo_conf']:.3f}) | {s(t['C'])} | {s(t['classifier_off'])} | "
-                 f"{d['precision']['mean_diff']:+.3f} [{d['precision']['ci95'][0]:+.3f}, {d['precision']['ci95'][1]:+.3f}] | "
-                 f"{d['fp_per_image']['mean_diff']:+.3f} [{d['fp_per_image']['ci95'][0]:+.3f}, {d['fp_per_image']['ci95'][1]:+.3f}] | "
-                 f"{d['recall']['mean_diff']:+.3f} |")
+                 f"{pt['precision']:+.3f} [{d['precision']['ci95'][0]:+.3f}, {d['precision']['ci95'][1]:+.3f}] | "
+                 f"{pt['fp_per_image']:+.3f} [{d['fp_per_image']['ci95'][0]:+.3f}, {d['fp_per_image']['ci95'][1]:+.3f}] | "
+                 f"{pt['recall']:+.3f} |")
+    L += ["", "Differences are point estimates (C minus B on the full test set); intervals are "
+          "paired image-bootstrap percentile 95% CIs."]
     L += ["", "## Per-source FP counts (B -> C) and TP (B -> C)", "",
           "| seed | ds0 FP | ds1 FP | Jan FP | ds0 TP | ds1 TP | Jan TP |", "|---|---|---|---|---|---|---|"]
     for r in res["seeds"]:
@@ -297,6 +308,17 @@ def main():
         "oracle_yolo_better_count": sum(1 for o in orc if o["yolo_min_fp_at_same_tp"] is not None
                                         and o["yolo_min_fp_at_same_tp"] < o["fp"]),
         "guard_fallbacks": [r["seed"] for r in seeds if r["rule_a"]["guard_fallback_to_single_stage"]],
+        "dP_point_range": [min(r["rule_a"]["point_C_minus_B"]["precision"] for r in seeds),
+                           max(r["rule_a"]["point_C_minus_B"]["precision"] for r in seeds)],
+        "seed_level_dFP": (lambda v: {"values": v, "mean": float(np.mean(v)), "sd": float(np.std(v, ddof=1)),
+                                      "t95": [float(np.mean(v) - 2.776 * np.std(v, ddof=1) / np.sqrt(len(v))),
+                                              float(np.mean(v) + 2.776 * np.std(v, ddof=1) / np.sqrt(len(v)))]})(
+            [r["rule_a"]["point_C_minus_B"]["fp_per_image"] for r in seeds]),
+        "jan_share_of_fp_reduction": [
+            (r["rule_a"]["per_source"]["B"]["Jan"]["fp"] - r["rule_a"]["per_source"]["C"]["Jan"]["fp"])
+            / max(1, r["rule_a"]["test_arms"]["B"]["fp"] - r["rule_a"]["test_arms"]["C"]["fp"]) for r in seeds],
+        "excluding_Jan_point_dFP": [r["rule_a"]["point_C_minus_B_excluding_Jan"]["fp_per_image"] for r in seeds],
+        "val_recall_lost_by_classifier_off": [r["rule_a"]["val_recall_lost_by_classifier_off"] for r in seeds],
         "n_boot": N_BOOT, "boot_seed": BOOT_SEED,
     }
     res = {"script": "src/analysis/twostage_rule_a.py", "kind": "protocol revision (post-hoc rule)",

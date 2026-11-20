@@ -1,24 +1,24 @@
 \begin{abstract}
-A recent drone-based landmine study classifies whole thermal images as
-containing a mine or not with a lightweight MobileNetV3 network. A whole-image
-decision cannot say where a mine is, so it cannot be geotagged or handed to a
-clearance team. We present AeroShield, a two-stage detect-then-verify pipeline
-for surface landmines in downward-looking colour drone imagery. A YOLOv8s
-detector proposes boxes. The same MobileNetV3 recipe, re-purposed as a crop
-verifier, re-scores only the borderline proposals, while confident boxes bypass
-it through a protection threshold. We evaluate on a pooled public corpus whose
-published split we found to leak and therefore rebuilt group-wise. All
-thresholds are chosen on validation data, and every result is reported over
-five detector seeds with paired image-bootstrap intervals. Re-trained on the
-same split, the whole-image recipe barely separates mine-free images from mine
-images (Cohen's $\kappa$ 0.16 on average), and its saliency falls mostly outside
-the mine. The two-stage pipeline localises every detection and reduces false
-positives per image by 30--54\% against a recall-matched single-stage detector
-on all five seeds, at a mean recall cost of 0.79 percentage points. We integrate
-the verifier into the AeroShield onboard software, which covers geotagging,
-store-and-forward uplink and a review dashboard. A host replay reproduces the
-evaluated pipeline, and the verifier adds 2.5\% to the detector's compute. We
-also report what the evidence does not support. A single-stage threshold tuned
-on test labels would match the two-stage pipeline, and on-device latency and
-field trials remain future work.
+A recent drone-based landmine study classifies whole thermal images with a
+lightweight MobileNetV3 network, but a whole-image decision cannot be geotagged
+or handed to a clearance team. We
+present AeroShield, a two-stage detect-then-verify pipeline for surface landmines
+in downward-looking colour drone imagery. A YOLOv8s detector proposes boxes, and
+a MobileNetV3 crop verifier built with the same recipe re-scores only the
+borderline ones; confident boxes bypass it through a protection threshold. We
+evaluate on a pooled public corpus whose published split we found to leak and
+rebuilt group-wise, with thresholds chosen on validation data and five detector
+seeds. Re-trained on the same split, which holds only 20 mine-free training
+images, the whole-image recipe recognises at most one of five mine-free test
+images. Against a single-stage detector matched to its validation recall, the
+two-stage pipeline lowers false positives per image by 30--54\% on all five seeds,
+at a mean recall cost of 0.8 points (at most 1.2). The gain comes from where
+validation places the operating points, not from better ranking: a single-stage
+threshold tuned on test labels has fewer false positives at four of five seeds.
+The stage-1 threshold rule was revised after a test-set failure; under the
+original rule the pipeline won at three of five seeds. The verifier is integrated
+into the AeroShield onboard software, with geotagging, store-and-forward uplink
+and a review dashboard. A host replay closely reproduces the evaluated pipeline,
+and the verifier adds 2.5--4.3\% to the detector's compute. On-device latency
+and field trials remain future work.
 \end{abstract}

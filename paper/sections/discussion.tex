@@ -6,29 +6,35 @@ A compact classifier on a whole frame answers a question a clearance team cannot
 act on. On our data it also has almost nothing to learn from, because nearly
 every training image contains a mine (Table~\ref{tab:base}). The same network
 applied to crops has a well-posed task, telling a mine from the things the
-detector confuses with mines, and plenty of examples of each. That is why the
-base paper's recipe becomes useful once it is moved behind a detector.
+detector confuses with mines, and plenty of examples of each. We use the base
+paper's recipe for the verifier because it is compact and already proven on
+drone imagery. We have not shown that this particular architecture matters,
+and another small CNN may do as well.
 
-\paragraph{Why protection and hard negatives matter}
+\paragraph{Protection and hard negatives}
 A verifier that can veto any detection will eventually veto confident true
 mines, especially in cluttered multi-mine scenes. Protection restricts it to the
-borderline band, where the detector's own confidence is least informative. The
-ablations show that both protection and hard negatives drawn from the detector's
-own errors are needed. Without either, the verifier gives back most of its
-benefit (Table~\ref{tab:ablation}).
+borderline band, where the detector's own confidence is least informative.
+Without protection, the pipeline is worse than the single-stage baseline.
+Without detector-mined hard negatives, it keeps only part of its benefit
+(Table~\ref{tab:ablation}). These are single-seed ablations under the original
+rule.
 
 \paragraph{What the gain means}
-The two-stage pipeline does not rank detections better than the detector alone.
-A threshold tuned on test labels would match it (Fig.~\ref{fig:oppoints}). Its
-value is that, at a validation-selected recall-first operating point, it
-reaches test with consistently fewer false alarms on every seed we trained.
-This holds even though seeds vary widely, from 0.33 to 1.20 false positives
-per image for the single-stage comparator. In practice, thresholds are chosen
-on held-out validation data, never on the images being surveyed, so this is the
-property that matters for an analyst's workload. It also explains the failure
-of our first protocol. Feeding the verifier a proposal pool larger than the
-baseline ever saw was an unfair comparison, and with each detector's own
-operating point as $c_0$ the inconsistency disappears.
+The two-stage pipeline does not rank detections better than the detector alone:
+a single-stage threshold tuned on test labels has fewer false positives at four
+of five seeds (Fig.~\ref{fig:oppoints}). What it does give is a
+validation-selected recall-first operating point that reached test with fewer
+false alarms on every seed we trained. This held even though the single-stage
+comparator varied widely across seeds, from 0.33 to 1.20 false positives per
+image. Thresholds in practice are chosen on held-out data, never on the images
+being surveyed, so this transfer behaviour is what an analyst's workload
+depends on. It is also the part most exposed to the composition of the
+validation set. Here one source dominates the validation boxes, and testing the
+effect over repeated grouped re-partitions of the evaluation images is the most
+important next experiment. The revision of the stage-1 rule also moved both arms
+to lower thresholds, with higher false-positive counts in absolute terms than
+the original configuration at some seeds (Section~\ref{sec:selection}).
 
 \subsection{Limitations}
 \label{sec:limits}
@@ -36,19 +42,27 @@ operating point as $c_0$ the inconsistency disappears.
 \item \textbf{Sensing.} Colour imagery shows only surface mines and indicators.
 The base paper's thermal modality can reach shallow buried mines, and our
 results do not transfer to it.
-\item \textbf{Data.} One pooled public corpus with unrecorded licences, simulated
-or uncertain mine types, and files mislabelled as thermal. The test set has 189
-images with only five negatives, and one source (\texttt{Jan}, 10 images)
-produces most false positives. Near-duplicate filtering is imperfect
-(Section~\ref{sec:data}). We mitigate this with a strict subset but cannot rule
-it out.
-\item \textbf{Protocol.} The selection rule for $c_0$ was revised after one
-failure, and the original protocol's results are reported. Seeds 0--2 share
+\item \textbf{Data.} The corpus is one pooled public collection with unrecorded
+licences, simulated or uncertain mine types, and files mislabelled as thermal.
+The test set has 189 images with only five negatives, so the false-alarm rate
+on mine-free ground, the normal survey regime, is essentially unmeasured. One
+source (\texttt{Jan}, 10 test images) produces most false positives and
+dominates validation. \texttt{Jan} and \texttt{May} images contain marker pins
+that a model could use as a shortcut; a zoom check of twelve test crops found no
+consistent marker cue, but we have not run a pin-masking test. Near-duplicate
+filtering is imperfect (Section~\ref{sec:data}). We mitigate this with a strict
+subset but cannot rule it out.
+\item \textbf{Protocol.} The selection rule for $c_0$ was revised after a
+test-set failure, and the original rule's results are reported. Seeds 0--2 share
 the verifier's training crops, so the effective replication is closer to four
-independent pipelines than five.
+independent pipelines than five. The image bootstrap ignores clustering by
+capture session. Some verifiers, including seed 0's, reached their best
+validation loss at the 30-epoch cap and might improve with longer training.
 \item \textbf{Base-paper comparison.} We re-train the base paper's recipe on our
-data rather than test our pipeline on its thermal data. The numbers in the base
-paper and ours are not comparable.
+data rather than test our pipeline on its thermal data, and the split's 20
+mine-free training images handicap any whole-image classifier. A tile-level
+classifier would be a stronger baseline for localisation and remains to be
+tested.
 \item \textbf{System.} The bench Nano failed before the two-stage models were
 redeployed. There is no on-device latency, power or field measurement for them,
 and bench GNSS was simulated. At the deployed $512\times288$ input, recall falls
