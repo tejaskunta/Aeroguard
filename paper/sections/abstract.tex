@@ -10,7 +10,7 @@ through a protection threshold. We compare it with single-stage detection on a
 public corpus re-split group-wise to remove leakage. Every threshold
 is chosen on validation data, and the single-stage baseline is matched to the
 two-stage validation recall. Across five detector seeds, the two-stage pipeline
-lowers false positives per image by 30--54\%, all paired 95\% intervals
+lowers false positives per image by 30--54\%, all image-bootstrap 95\% intervals
 excluding zero, at a mean recall cost of 0.8 points. Over 20 grouped
 re-partitions of the evaluation images, it has fewer false positives in 78\% of
 100 seed--split runs, with a median reduction of 30\%, and is significantly

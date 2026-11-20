@@ -78,8 +78,11 @@ whole-image classifier's is spread over the scene.}
 Table~\ref{tab:twostage} gives the per-seed result under the revised rule. On
 every seed, the two-stage pipeline (C) has fewer false positives per image than
 the single-stage detector matched to its validation recall (B). The reduction is
-\fpredabs{} per image (\fpredrel{}), and every paired 95\% interval excludes
-zero. Over seeds, the mean change is $-0.32$ FP/img with a $t$-interval of
+\fpredabs{} per image (\fpredrel{}), and every paired image-bootstrap 95\%
+interval excludes zero. The ten \texttt{Jan} test images come from only two
+capture sessions; resampling those sessions as units widens the intervals, which
+then exclude zero at seeds 1, 3 and 4 and include zero at seeds 0 and 2
+(Supplement Table~S7). Over seeds, the mean change is $-0.32$ FP/img with a $t$-interval of
 $[-0.58, -0.06]$. Precision rises by \dPrange{}. The cost is recall: C keeps 0--3
 fewer of the 253 test mines than B, a mean of \recallcost{} percentage points and
 at most 1.2. Most of the lost mines are on multi-mine \texttt{Jan} images.
@@ -225,8 +228,15 @@ residual differences come from letterboxing and NMS in OpenCV versus
 Ultralytics. At the Nano's $512\times288$ input, the mostly square test images
 are letterboxed to 288 pixels high. There, only 69\% of the reference boxes are
 matched, and recall falls to 0.933 with 0.31 false positives per image, below
-the 0.97 recall target. Thresholds for the deployed resolution must be
-re-selected on validation at that resolution, which we have not yet done.
+the 0.97 recall target. Re-selecting every threshold on validation at
+$512\times288$ does not fix this. The recall target cannot be reached on
+validation even at confidence 0.005, so the rule drives $c_0$ to that floor. The
+replay then reaches recall 0.929 with 1.54 false positives per image. The
+two-stage pipeline still beats its recall-matched single-stage baseline at that
+input on all five seeds, but the loss is in the detector's input size, not in
+its thresholds. AeroShield therefore defaults to the $640\times640$ input
+(a ``survey'' profile with the thresholds above) and keeps $512\times288$ only
+as a documented fast mode.
 
 \begin{table}[t]
 \centering

@@ -17,7 +17,7 @@ never declares an area safe, and every detection is adjudicated by a person.
   lab/.style={font=\scriptsize}]
 % onboard
 \node[box] (cam) {CSI camera\\(capture thread)};
-\node[box, right=of cam] (det) {Stage 1 detector\\TensorRT FP16\\$512{\times}288$};
+\node[box, right=of cam] (det) {Stage 1 detector\\TensorRT FP16\\$640{\times}640$};
 \node[box, right=of det, fill=orange!10] (ver) {Stage 2 verifier\\borderline boxes\\only};
 \node[box, right=of ver] (geo) {Geotag\\pinhole + GNSS,\\1$\sigma$ error budget};
 \node[box, right=of geo] (spool) {Store-and-forward\\uplink, disk spool,\\idempotent replay};
@@ -61,9 +61,11 @@ thread always takes the newest frame, so a slow model lowers the detection rate
 but never builds a backlog of stale frames. The detector runs as a TensorRT FP16
 engine built on the device from an opset-12 ONNX export. The exports put neither
 non-maximum suppression nor a confidence threshold inside the graph, so the
-operating point ($c_0$, $\pi$, $\tau$) is set in code where it can be audited. A
-rectangular $512\times288$ input matches the camera's 16:9 frames with 36\% of
-the pixels of $640\times640$. Repeated sightings of the same object within
+operating point ($c_0$, $\pi$, $\tau$) is set in code where it can be audited.
+Operating profiles are versioned in a configuration file: the default
+$640\times640$ input matches the resolution at which thresholds were selected,
+and a $512\times288$ fast mode (36\% of the pixels) trades about three recall
+points for speed (Section~\ref{sec:deploy}). Repeated sightings of the same object within
 1.5\,m are suppressed.
 
 \paragraph{Verifier integration}

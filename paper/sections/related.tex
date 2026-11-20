@@ -17,7 +17,9 @@ audit, out-of-distribution test data and nine detector families
 drone flyby dataset \citep{agrawalchung2024flyby}. AMLID provides paired RGB and
 long-wave infrared drone imagery of 21 mine types \citep{gallagher2025amlid}.
 Our base paper, Heuschmid \textit{et al.} \citep{heuschmid2025thermal},
-classifies whole thermal images with MobileNetV3-Large. These works either
+classifies whole thermal images with MobileNetV3-Large. It filters a 2{,}700-image
+public collection \citep{tenorio2023thermal} to 1{,}993 images and splits them
+randomly (80/10/10) without grouping by scene. These works either
 classify whole images or apply a single-stage detector. To our knowledge, none of
 these UAV landmine studies adds an object-level verification stage or reports
 seed-level variation of validation-selected operating points.

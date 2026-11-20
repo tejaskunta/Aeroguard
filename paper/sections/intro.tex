@@ -61,8 +61,8 @@ localise mines (Section~\ref{sec:basecmp}).
 \item \textbf{Evidence that two-stage beats single-stage detection under
 deployable threshold selection.} Against a single-stage detector matched to its
 validation recall, the two-stage pipeline lowers false positives per image by
-\fpredrel{} on all five detector seeds, with every paired-bootstrap interval
-excluding zero. The advantage survives re-drawing the split: over 20 grouped
+\fpredrel{} on all five detector seeds, with every image-bootstrap interval
+excluding zero (three of five when capture sessions are resampled as units). The advantage survives re-drawing the split: over 20 grouped
 re-partitions of the evaluation images, the two-stage pipeline has fewer false
 positives in \rpwin{} of 100 seed--split runs, with a median reduction of
 \rpmedrel{}. We report the oracle, classifier-off, near-duplicate and per-source

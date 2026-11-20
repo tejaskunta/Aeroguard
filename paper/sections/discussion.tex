@@ -52,15 +52,19 @@ The test set has 189 images with only five negatives, so the false-alarm rate
 on mine-free ground, the normal survey regime, is essentially unmeasured. One
 source (\texttt{Jan}, 10 test images) produces most false positives and
 dominates validation. \texttt{Jan} and \texttt{May} images contain marker pins
-that a model could use as a shortcut; a zoom check of twelve test crops found no
-consistent marker cue, but we have not run a pin-masking test. Near-duplicate
+that a model could use as a shortcut. A masking test argues against this for the
+verifier: blanking the detected object drops the share of \texttt{Jan} true
+positives it accepts from 82\% to 3\%, while blanking only the surrounding
+context leaves 97\% accepted (Supplement Table~S8). The detector itself was not
+tested this way. Near-duplicate
 filtering is imperfect (Section~\ref{sec:data}). We mitigate this with a strict
 subset but cannot rule it out.
 \item \textbf{Protocol.} The selection rule for $c_0$ was revised after a
 test-set failure, and the original rule's results are reported. Seeds 0--2 share
 the verifier's training crops, so the effective replication is closer to four
-independent pipelines than five. The image bootstrap ignores clustering by
-capture session. The re-partition test could not re-select detector checkpoints
+independent pipelines than five. Image-level intervals overstate precision for the
+session-clustered \texttt{Jan} images; with sessions as units, the intervals of
+two of five seeds include zero. The re-partition test could not re-select detector checkpoints
 or verifier early stopping, which used the original validation images. Some verifiers, including seed 0's, reached their best
 validation loss at the 30-epoch cap and might improve with longer training.
 \item \textbf{Base-paper comparison.} We re-train the base paper's recipe on our
@@ -70,8 +74,9 @@ classifier would be a stronger baseline for localisation and remains to be
 tested.
 \item \textbf{System.} The bench Nano failed before the two-stage models were
 redeployed. There is no on-device latency, power or field measurement for them,
-and bench GNSS was simulated. At the deployed $512\times288$ input, recall falls
-to 0.933 until thresholds are re-selected at that resolution.
+and bench GNSS was simulated. The faster $512\times288$ input loses about three
+recall points, which threshold re-selection does not recover, so the onboard
+default is $640\times640$; its device latency is unmeasured.
 \end{itemize}
 
 \paragraph{Responsible use}

@@ -134,6 +134,13 @@ def main() -> int:
                     help="positives per epoch (11.5k GT crops exist); neg = ratio x this")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--select", choices=("best", "last"), default="best",
+                    help="best: keep the lowest-val-loss epoch with early stopping (original); "
+                         "last: train the full --epochs and keep the final weights, so the "
+                         "validation crops are only monitored and never select the model")
+    ap.add_argument("--exclude-kind", default="",
+                    help="comma-separated manifest kinds to drop from the TRAIN negatives "
+                         "(e.g. yolo_fp for the no-hard-negative ablation)")
     args = ap.parse_args()
 
     sys.stdout.reconfigure(encoding="utf-8")
@@ -147,6 +154,16 @@ def main() -> int:
 
     tr_pos = sorted(p for p in (root / "train" / "pos").glob("*.jpg"))
     tr_neg = sorted(p for p in (root / "train" / "neg").glob("*.jpg"))
+    excl = {k for k in args.exclude_kind.split(",") if k}
+    if excl:
+        drop = set()
+        with open(root / "manifest.csv", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["split"] == "train" and row["kind"] in excl:
+                    drop.add(Path(row["path"]).name)
+        before = len(tr_neg)
+        tr_neg = [p for p in tr_neg if p.name not in drop]
+        print(f"excluded kinds {sorted(excl)}: train neg {before} -> {len(tr_neg)}", flush=True)
     va_p, va_y = load_split(root, "valid", None, args.seed)
     n_pos_ep = min(args.max_pos_per_epoch, len(tr_pos))
     n_neg_ep = min(len(tr_neg), int(round(n_pos_ep * args.ratio)))
@@ -193,7 +210,10 @@ def main() -> int:
                          "val_f1": round(f1, 5), "sec": round(time.time() - t0, 1)})
         print(f"  ep {ep}/{args.epochs} tr {tr_loss:.4f} va {va_loss:.4f} "
               f"auc {a:.4f} f1 {f1:.4f} ({log_rows[-1]['sec']}s)", flush=True)
-        if va_loss < best_val - 1e-5:
+        if args.select == "last":
+            best_val, best_ep = va_loss, ep      # final epoch is kept; val only monitored
+            best_state = None
+        elif va_loss < best_val - 1e-5:
             best_val, best_ep, bad = va_loss, ep, 0
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
@@ -209,7 +229,7 @@ def main() -> int:
     f1, prec, rec = f1_at(best_s, best_y, 0.5)
     summary = {"config": {k: getattr(args, k) for k in
                           ("crops", "ratio", "seed", "epochs", "patience", "batch", "lr",
-                           "max_pos_per_epoch")},
+                           "max_pos_per_epoch", "select", "exclude_kind")},
                "best_epoch": best_ep, "best_val_loss": best_val,
                "val_auc": auc(best_s, best_y),
                "val_f1_at_0.5": f1, "val_precision_at_0.5": prec,
