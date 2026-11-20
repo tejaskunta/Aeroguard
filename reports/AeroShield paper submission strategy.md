@@ -1,6 +1,6 @@
 # AeroShield paper: submission strategy
 
-For the authors and their supervising teacher. Prepared 20 Nov 2026 with the rewritten manuscript (`paper/main.pdf`, 8 pages, IEEE journal format, plus `paper/supplement.pdf`).
+For the authors and their supervising teacher. Prepared 20 Nov 2026 with the rewritten manuscript (`paper/main.pdf`, 9 pages, IEEE journal format, plus `paper/supplement.pdf`).
 
 ## 1. What the paper now claims
 
@@ -9,10 +9,10 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 | Claim | Evidence | Where |
 |---|---|---|
 | A YOLOv8s detector plus a MobileNetV3 crop verifier with a *protection threshold* (confident boxes skip the verifier). The verifier's training negatives include the detector's own false positives. | Ablations: removing protection makes FP/img about 4.5x worse; removing hard negatives costs 0.056 precision. | Sec. IV, Table IV |
-| The base paper's whole-image recipe, re-trained on the same split, barely separates mine-free images from mine images. It also does not look at the mine. | Image κ 0.16 (base) vs 0.77 (ours). Grad-CAM in-box enrichment 1.82x vs 86x. | Table II, Fig. 4 |
-| With every threshold chosen on validation, the two-stage pipeline cuts false positives per image by **30–54% on all 5 seeds** against a recall-matched single-stage detector, at about 0.8 points of recall. | Paired-bootstrap CIs exclude zero on 5/5 seeds. | Table III, Fig. 5 |
-| The result is stated with its limits. | A test-tuned single-stage threshold would match it on 4/5 seeds. The classifier-off control is inadmissible under the recall rule. On a strict near-duplicate-free subset the direction holds on 5/5 seeds, with CIs excluding zero on 3/5. | Sec. VI-B, supplement |
-| The verifier is integrated into the AeroShield onboard code. | A host replay reproduces the evaluated pipeline (TP/FP 244/109 vs 245/111). The verifier adds 2.5% compute at 640 (4.3% at 512×288). | Sec. V, Table V |
+| The base paper's whole-image recipe, re-trained on the same split (only 20 mine-free training images), recognises at most 1 of 5 mine-free test images. Its saliency is only weakly concentrated on the mine. | Image κ 0.16 (base) vs 0.77 (ours). Grad-CAM in-box enrichment 1.82x vs 86x; the resolution caveat and the crop verifier's own 2.13x are stated. | Table II, Fig. 4 |
+| With every threshold chosen on validation, the two-stage pipeline cuts false positives per image by **30–54% on all 5 seeds** against a single-stage detector matched to its *validation* recall, at a mean 0.8 (max 1.2) points of recall. | Paired-bootstrap CIs exclude zero on 5/5 seeds; seed-level mean -0.32 FP/img, t-interval [-0.58, -0.06]. | Table III, Fig. 5 |
+| The result is stated with its limits. | A test-tuned single-stage threshold has *fewer* false positives on 4/5 seeds. The stage-1 rule was revised after a test failure (original rule: 3/5 seeds). Jan supplies most of the reduction (37–95%); without Jan it is small at 2 seeds. The classifier-off control is inadmissible under the recall rule. On a strict near-duplicate-free subset the direction holds on 5/5 seeds, with CIs excluding zero on 3/5. | Sec. VI-B, supplement |
+| The verifier is integrated into the AeroShield onboard code. | A host replay closely reproduces the evaluated pipeline (TP/FP 244/109 vs 245/111; 89% of boxes matched at 640, 69% at 512×288). The verifier adds 2.5% compute at 640 (4.3% at 512×288). | Sec. V, Table V |
 
 **Comparison with the base paper.** Heuschmid et al., *IEEE Access* 13:91777–91794, 2025, doi:10.1109/ACCESS.2025.3572196.
 - **What it is:** a whole-image yes/no MobileNetV3 classifier. It uses 2,700 thermal images of simulated mines and reports 96.14% test accuracy.
@@ -29,10 +29,19 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 6. **Known gaps.**
    - `paper_results/leaky_v1/threshold_matched.json` has no producing script committed. The paper calls it descriptive.
    - Thresholds have not been re-selected at the deployed 512×288 resolution, which is why recall falls to 0.933 there.
+   - `paper_results/split_v2/removed_leaks.csv` lists only 17 of the 30 removed images and has no reason column, so the paper no longer claims to release it. Rebuild it from the audit if you want to release it.
+
+### Experiments that would most strengthen the paper (from the independent review, not done today)
+1. **Re-partition test.** Repeat the B-vs-C comparison over ~10 grouped random re-splits of the 370 evaluation images into val/test (or swap val and test). This shows whether the 30–54% gain is systematic or depends on this val/test split; Jan is 68% of val boxes but 30% of test boxes. It needs only the saved predictions (CPU).
+2. **Tile-level base-paper baseline.** MobileNetV3 on 224-px tiles, with mine-free tiles as negatives. This is a fairer competitor than the whole-image recipe.
+3. **Cheaper false-positive fixes.** Retrain the detector with the mined false-positive crops as background images, and try score calibration (temperature/Platt) on val.
+4. **Ablations at 3+ seeds under the revised rule.**
+5. **Session-cluster bootstrap and a pin-masking (shortcut) test.**
+6. **Strict cross-source re-split** instead of the post-hoc strict subset.
 
 ## 3. Where to submit
 
-The teacher has not yet named the journal. The paper is in IEEE two-column format at 8 pages, which fits a 9–10-page limit.
+The teacher has not yet named the journal. The paper is in IEEE two-column format at 9 pages, which fits a 9–10-page limit.
 - **Before submitting anywhere:** check that the journal is indexed in **Scopus** or on the **UGC-CARE** list, to avoid predatory journals.
 - **Options worth suggesting if the teacher is open:**
   - **MDPI *Drones*:** UAV-focused, impact factor about 5.2, first decision in about 20 days, CHF 2,600 APC. Ask for a waiver before submitting.
