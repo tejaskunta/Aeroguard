@@ -1,119 +1,92 @@
-\section{Data}
+\section{Data and Leakage-Audited Split}
 \label{sec:data}
 
-\subsection{Corpus and task}
-
-The corpus pools five public Roboflow Universe landmine-detection exports,
-identified here by source id: \texttt{ds0}, \texttt{ds1}, \texttt{May\_lwir},
-\texttt{Jan\_lwir}, and a small derived set folded into \texttt{ds0}. Each image
-carries one class, \texttt{landmine}, and axis-aligned boxes. There is no
-mine-type label; the task is presence and localisation of a visible
-mine-like object. Table~\ref{tab:data} gives the frozen split.
-
-\begin{table*}[t]
-\centering
-\small
-\caption{Frozen dataset \texttt{landmine\_combined\_v2}. ``neg'' counts images
-with an empty label file (deliberate negatives), not missing labels; there are
-zero missing labels. Manifest digest
-\texttt{748322d6\ldots c80de}.}
-\label{tab:data}
-\begin{tabular}{lrrrr}
-\toprule
-split & images & instances & neg & sources \\
-\midrule
-train & 3{,}907 & 11{,}550 & 20 & Jan 100, May 776, ds0 2{,}589, ds1 442 \\
-valid & 181 & 419 & 7 & Jan 42, ds0 138, ds1 1 \\
-test & 189 & 253 & 5 & Jan 10, ds0 151, ds1 28 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The class is heavily imbalanced in the detection sense and, more importantly,
-heterogeneous in acquisition. Table~\ref{tab:shift} shows the source/split shift
-that dominates the results later. \texttt{Jan\_lwir} images average $7.7$ boxes
-per test image; \texttt{ds0} and \texttt{ds1} average about one. A model that
-learns ``many objects'' from \texttt{Jan} and applies it to \texttt{ds0} will
-generate false positives by construction, and vice versa. This is not a nuisance
-to be averaged away: it is the principal source of variance in the test set, and
-we return to it in Section~\ref{sec:persource}.
-
-\begin{table*}[t]
-\centering
-\small
-\caption{Source and split composition. The test set is dominated by
-\texttt{ds0} images (151 of 189) but by \texttt{Jan} boxes (77 of 253).}
-\label{tab:shift}
-\begin{tabular}{llrrrr}
-\toprule
-split/source & & images & boxes & boxes/img & empty rate \\
-\midrule
-test & Jan\_lwir & 10 & 77 & 7.70 & 0.00\% \\
-test & ds0 & 151 & 148 & 0.98 & 1.99\% \\
-test & ds1 & 28 & 28 & 1.00 & 7.14\% \\
-\midrule
-train & Jan\_lwir & 100 & 740 & 7.40 & 0.00\% \\
-train & May\_lwir & 776 & 7{,}706 & 9.93 & 0.00\% \\
-train & ds0 & 2{,}589 & 2{,}643 & 1.02 & 0.77\% \\
-train & ds1 & 442 & 461 & 1.04 & 0.00\% \\
-\midrule
-valid & Jan\_lwir & 42 & 287 & 6.83 & 0.00\% \\
-valid & ds0 & 138 & 131 & 0.95 & 5.07\% \\
-valid & ds1 & 1 & 1 & 1.00 & 0.00\% \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\subsection{Two content defects, disclosed}
-
-\paragraph{The \texttt{lwir} files are not thermal.} Sources named
-\texttt{May\_lwir} and \texttt{Jan\_lwir} suggest long-wave infrared imagery. They
-are not. Mean HSV saturation on a $24$-image sample is $0.38$, against $0.25$ for
-the \texttt{ds0} RGB reference, and the images carry visible marker pins. They are
-colour RGB photographs. We keep them, because removing them would drop the only
-multi-object source and make the task artificially easy, and we disclose the
-consequence: a model could exploit marker pins as a shortcut. A twelve-crop zoom
-check around test mines found no consistent marker, paint, or flag cue, but we
-cannot rule out a subtler one, and we do not make thermal claims anywhere in this
-paper.
-
-\paragraph{Two test labels are objectively wrong.} Manual review identified two
-test boxes that are not on mines: \texttt{ds0\_0801} annotates a tree trunk and
-\texttt{ds0\_0883} annotates a fence. Both were confirmed independently by a
-Grad-CAM energy of exactly zero (Section~\ref{sec:gradcam}). We remove them from
-ground truth and report results both with and without the correction
-(Table~\ref{tab:labelfix}). No training labels were found to be wrong, so no
-retraining was performed.
+\subsection{Corpus}
+The corpus pools public Roboflow Universe landmine-detection exports, identified
+by source as \texttt{ds0}, \texttt{ds1}, \texttt{May} and \texttt{Jan}. Images
+are downward-looking colour photographs with one class, \emph{landmine}, and
+axis-aligned boxes (Table~\ref{tab:data}). The sources differ sharply.
+\texttt{ds0} and \texttt{ds1} hold about one mine per image, while \texttt{Jan}
+and \texttt{May} hold multi-mine scenes with marker pins, up to 17 boxes per
+image. \texttt{Jan} contributes 10 of 189 test images but 77 of 253 test boxes.
+Although their file names say \texttt{lwir}, the \texttt{Jan} and \texttt{May}
+images are colour RGB, not thermal, so we make no thermal claim. The test set
+has only five mine-free images, which limits every image-level metric.
+Manual review found two test boxes that lie on a tree trunk and a fence. We
+report against the published labels.
 
 \begin{table}[t]
 \centering
-\small
-\caption{Effect of removing two objectively wrong test boxes (no retraining).
-Intervals in the source artifact are unchanged; the shift is a ground-truth
-correction, not a model change.}
-\label{tab:labelfix}
-\begin{tabular}{lccc}
+\caption{Frozen, leakage-audited split (manifest SHA-256
+\texttt{\manifestsum\ldots}). ``Neg.'' counts deliberately empty images.}
+\label{tab:data}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrl}
 \toprule
-arm & metric & before & after \\
+Split & Images & Boxes & Neg. & Sources (images) \\
 \midrule
-C (two-stage) & box recall & 0.9644 & 0.9721 \\
-C (two-stage) & image recall & 0.9891 & 1.0000 \\
-C (two-stage) & FP/image & 0.153 & 0.153 \\
-A (YOLO deploy) & box recall & 0.9763 & 0.9841 \\
-B (YOLO matched) & box recall & 0.9723 & 0.9801 \\
+Train & 3{,}907 & 11{,}550 & 20 & ds0 2{,}589, ds1 442, May 776, Jan 100 \\
+Valid & 181 & 419 & 7 & ds0 138, ds1 1, Jan 42 \\
+Test & 189 & 253 & 5 & ds0 151, ds1 28, Jan 10 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Provenance and redistribution}
+\subsection{The published split leaks}
+An audit of the original pooled split found $76$ Roboflow base names, that is,
+the same source file re-exported, in more than one split. It also found that
+$63.8\%$ of validation and test images had a training image within
+perceptual-hash \citep{zauner2010phash} Hamming distance two. This is the
+signature of augmentation and re-export before splitting, and the colliding
+pairs are visibly the same scene (Fig.~\ref{fig:leak}). The original test split
+also had no mine-free images, so false-alarm rates were undefined. We discarded
+it.
 
-The source archives were obtained as public exports, but their licence terms were
-not recorded at download time and the original project URLs are no longer
-available to this project. We therefore do not redistribute any image, label file,
-or crop. What is released is the split manifest with a SHA-256 digest, the
-removed-leak list with reasons, the audit CSVs and montages, the trained weights,
-and the code. Anyone holding the original archives can reconstruct the exact
-splits byte-for-byte from the manifest. Full detail is in
-\texttt{DATA\_PROVENANCE.md}; the weights carry the upstream Ultralytics AGPL-3.0
-terms (Section~\ref{sec:availability}). We regard the missing licence record as a
-defect of this study and state it rather than inferring a permissive licence.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/base_key_collisions_test_train.jpg}
+\caption{Leakage in the published split: test images (left of each pair) and
+training images (right) that share a Roboflow base name. They show the same
+mine, terrain and shadow, differing only by crop and colour jitter.}
+\label{fig:leak}
+\end{figure}
+
+\subsection{Rebuilding the split}
+A validation or test image is treated as leaked if any training image shares its
+MD5 digest, its Roboflow base key, or, within the same source, a perceptual hash
+within distance two under all eight dihedral transforms \emph{and} a
+$32\times32$ RGB mean-squared error below $900$. The error cut was set by
+inspecting all $146$ candidate pairs side by side. Images were grouped by base
+key, capture session and hash edges ($1{,}048$ groups), and each group was
+assigned whole to one split. Two filtering passes removed $30$ evaluation images
+($19$ validation, $11$ test). The frozen split has no exact or base-key
+collision across splits.
+
+The near-duplicate rule is a gate and has a known blind spot. An independent
+check with ImageNet ResNet-50 embeddings showed that a same-scene pair whose
+hashes differ by more than two bits is never tested on pixel error. The check
+flagged one probable missed pair in test (\texttt{ds1\_0054} vs.\
+\texttt{ds0\_0054}) and several close neighbours just above the error cut. We
+therefore do not claim a leak-free test set. Instead, we repeat the main
+comparison on a \emph{strict subset}. It drops every test image whose nearest
+training image has a pixel error at most $900$ at any hash distance, an
+embedding cosine at least $0.95$, or an entry on the embedding check's flag
+list. This leaves 117 of 189 images (Section~\ref{sec:twostage}).
+
+\paragraph{What the leak was worth}
+A YOLOv8s detector trained on the old split scores $0.994$ mAP$_{50}$ on the
+clean test set, against $0.974$ for the clean-trained seed-0 model. However,
+140 of the 189 test images share a group with an image the old model saw in
+training. On the 49 contamination-free images the two models tie ($0.995$
+vs.\ $0.995$). In a descriptive comparison on the same 49 images, with
+thresholds picked on that subset to match recall (0.90, 0.95, 0.97) or false
+positives per image, the two models also give identical precision (Supplement). The audit is
+needed because the old split's validation and test sets were contaminated, and
+its test set had no negatives. We do not claim that the leak inflated every
+number by a large margin.
+
+\subsection{Provenance}
+The licence terms of the source exports were not recorded at download, so no
+image is redistributed. We release the split manifest with its digest, the
+removed-image list, audit files, weights and code. The manifest lets anyone
+holding the archives rebuild the split byte for byte.

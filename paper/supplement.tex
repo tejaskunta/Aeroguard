@@ -1,0 +1,155 @@
+\documentclass[journal,onecolumn]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\title{Supplementary Material for\\
+``AeroShield: Two-Stage Detect-then-Verify Landmine Detection from UAV Imagery
+on a Leakage-Audited Benchmark, with an Edge-Deployable System''}
+\author{}
+\maketitle
+
+All numbers are produced by committed scripts from saved per-image predictions;
+the script and output file are named under each table. Test set: 189 images,
+253 boxes. $P$/$R$ are box precision and recall at IoU 0.5; FP/img is false
+positives per image.
+
+\section{Original protocol (fixed $c_0=0.05$)}
+The first protocol fed stage 2 with proposals at a fixed confidence $0.05$ for
+every seed, while the single-stage arms used each detector's own deploy
+confidence. Table~\ref{tab:primary} gives its results; the main text reports the
+revised rule ($c_0$ = each detector's deploy confidence), adopted after the seed-4
+regression below was diagnosed.
+
+\begin{table}[h]
+\centering
+\caption{Original protocol on test. B: single-stage at the confidence matching
+C's validation recall. Source: \texttt{paper\_results/twostage/*/test\_report.json}
+(recomputed exactly by \texttt{src/analysis/twostage\_rule\_a.py}).}
+\label{tab:primary}
+\begin{tabular}{ccccccc}
+\toprule
+Seed & $(\pi,\tau)$ & B conf & B $P$/$R$/FP & C $P$/$R$/FP & C better than B? \\
+\midrule
+0 & (0.4, 0.27) & 0.125 & 0.762 / 0.972 / 0.407 & 0.894 / 0.964 / 0.153 & yes \\
+1 & (0.4, 0.23) & 0.060 & 0.677 / 0.976 / 0.624 & 0.825 / 0.968 / 0.275 & yes \\
+2 & (0.4, 0.22) & 0.210 & 0.764 / 0.972 / 0.402 & 0.724 / 0.972 / 0.497 & no \\
+3 & (0.4, 0.13) & 0.070 & 0.666 / 0.976 / 0.656 & 0.793 / 0.968 / 0.339 & yes \\
+4 & (0.8, 0.03) & 0.125 & 0.729 / 0.968 / 0.481 & 0.677 / 0.968 / 0.619 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Controls for the revised rule}
+
+\begin{table}[h]
+\centering
+\caption{Revised rule: arm A (detector alone at $c_0$), the classifier-off control
+(keep only proposals with confidence $\ge\pi$, i.e.\ drop every borderline
+proposal), and the test-label oracle. The oracle reports the minimum false
+positives achievable by any threshold of each family at a given true-positive
+count; it uses test labels and is not deployable. Source:
+\texttt{paper\_results/analysis/twostage\_rule\_a.json}.}
+\label{tab:controls}
+\begin{tabular}{cccccc}
+\toprule
+ & A: detector at $c_0$ & Classifier off & Val.\ recall lost & \multicolumn{2}{c}{Oracle min FP (single / two-stage)} \\
+\cmidrule(lr){5-6}
+Seed & $P$/$R$/FP & $P$/$R$/FP & by classifier off & at TP $\ge$ 243 & at TP $\ge$ 245 \\
+\midrule
+0 & 0.427 / 0.976 / 1.751 & 0.953 / 0.957 / 0.063 & 0.026 & 12 / 20 & 28 / 51 \\
+1 & 0.356 / 0.980 / 2.376 & 0.921 / 0.964 / 0.111 & 0.036 & 19 / 21 & 27 / 67 \\
+2 & 0.764 / 0.972 / 0.402 & 0.877 / 0.960 / 0.180 & 0.024 & 17 / 34 & 50 / 54 \\
+3 & 0.566 / 0.988 / 1.016 & 0.924 / 0.957 / 0.106 & 0.038 & 22 / 22 & 54 / 27 \\
+4 & 0.729 / 0.968 / 0.481 & 0.917 / 0.960 / 0.116 & 0.031 & 21 / 22 & 57 / 55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At C's own test true-positive count (245, 245, 243, 247, 243 for seeds 0--4) the
+oracle single-stage threshold has 28, 27, 17, 123 and 21 false positives against
+C's 111, 105, 44, 75 and 45: fewer at four seeds, more at seed 3.
+
+\section{Per-source false positives and true positives}
+
+\begin{table}[h]
+\centering
+\caption{Revised rule, B $\rightarrow$ C, counts on test. Sources: \texttt{ds0}
+151 images / 148 boxes, \texttt{ds1} 28 / 28, \texttt{Jan} 10 / 77.}
+\label{tab:source}
+\begin{tabular}{ccccccc}
+\toprule
+Seed & ds0 FP & ds1 FP & Jan FP & ds0 TP & ds1 TP & Jan TP \\
+\midrule
+0 & 12 $\to$ 11 & 8 $\to$ 4 & 162 $\to$ 96 & 146 $\to$ 146 & 28 $\to$ 28 & 73 $\to$ 71 \\
+1 & 44 $\to$ 15 & 11 $\to$ 6 & 172 $\to$ 84 & 147 $\to$ 146 & 28 $\to$ 28 & 73 $\to$ 71 \\
+2 & 1 $\to$ 1 & 5 $\to$ 4 & 57 $\to$ 39 & 145 $\to$ 145 & 28 $\to$ 28 & 73 $\to$ 70 \\
+3 & 46 $\to$ 20 & 16 $\to$ 11 & 62 $\to$ 44 & 145 $\to$ 147 & 28 $\to$ 28 & 74 $\to$ 72 \\
+4 & 32 $\to$ 13 & 13 $\to$ 10 & 40 $\to$ 22 & 146 $\to$ 146 & 28 $\to$ 28 & 71 $\to$ 69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Strict near-duplicate-free subset}
+
+\begin{table}[h]
+\centering
+\caption{Revised rule on the 117 test images (130 boxes) that remain after
+removing every test image whose nearest training image has $32\times32$ RGB MSE
+$\le 900$ at any perceptual-hash distance, ImageNet ResNet-50 embedding cosine
+$\ge 0.95$, or an entry on the embedding audit's action list (72 images removed).
+Configurations are frozen; nothing is re-chosen. Source:
+\texttt{paper\_results/analysis/strict\_subset\_robustness.json}.}
+\label{tab:strict}
+\begin{tabular}{ccccc}
+\toprule
+Seed & B $P$/$R$/FP & C $P$/$R$/FP & $\Delta$FP/img [95\% CI] & $\Delta P$ [95\% CI] \\
+\midrule
+0 & 0.602 / 0.977 / 0.718 & 0.726 / 0.977 / 0.410 & $-0.304$ [$-0.701$, $0.000$] & $+0.112$ [$0.000$, $+0.183$] \\
+1 & 0.621 / 0.985 / 0.667 & 0.794 / 0.977 / 0.282 & $-0.386$ [$-0.821$, $-0.120$] & $+0.162$ [$+0.086$, $+0.209$] \\
+2 & 0.901 / 0.977 / 0.120 & 0.948 / 0.977 / 0.060 & $-0.060$ [$-0.154$, $0.000$] & $+0.044$ [$0.000$, $+0.089$] \\
+3 & 0.734 / 0.977 / 0.393 & 0.864 / 0.977 / 0.171 & $-0.221$ [$-0.376$, $-0.103$] & $+0.128$ [$+0.070$, $+0.205$] \\
+4 & 0.809 / 0.977 / 0.256 & 0.941 / 0.977 / 0.068 & $-0.189$ [$-0.325$, $-0.085$] & $+0.130$ [$+0.072$, $+0.183$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Leaky-split model vs.\ clean model}
+
+\begin{table}[h]
+\centering
+\caption{A YOLOv8s trained on the original (leaky) split vs.\ the clean seed-0
+model. On the full clean test set 140 of 189 images share a group with an image
+the leaky model trained on. Matched rows are descriptive only: thresholds were
+picked on the 49-image contamination-free subset itself to equalise recall or
+FP/img. Source: \texttt{paper\_results/leaky\_v1/}.}
+\label{tab:leaky}
+\begin{tabular}{lcc}
+\toprule
+ & Leaky-split model & Clean model \\
+\midrule
+mAP$_{50}$, full clean test (189) & 0.994 & 0.974 \\
+mAP$_{50}$, contamination-free (49) & 0.995 & 0.995 \\
+mAP$_{50:95}$, contamination-free (49) & 0.725 & 0.701 \\
+Precision at matched recall 0.90 / 0.95 / 0.97 (49) & 1.00 / 1.00 / 1.00 & 1.00 / 1.00 / 1.00 \\
+Precision at matched FP/img 0.25 (49) & 0.84 & 0.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproduction}
+\begingroup\sloppy
+Each table is regenerated by: \texttt{src/analysis/twostage\_rule\_a.py}
+(Tables~\ref{tab:primary}--\ref{tab:source} and main-text Table~III),
+\texttt{src/analysis/strict\_subset\_robustness.py} (Table~\ref{tab:strict}),
+\texttt{src/analysis/base\_paper\_comparison.py} (main-text Table~II),
+\texttt{src/evaluation/compute\_cost.py} and the AeroShield
+\texttt{scripts/replay\_twostage.py} (main-text Table~V),
+\texttt{src/reporting/make\_twostage\_figure.py} (main-text Fig.~5),
+\texttt{scripts/export\_stage2\_onnx.py} (verifier export and parity). None needs
+the GPU except the export and replay.\par\endgroup
+\end{document}

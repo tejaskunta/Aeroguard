@@ -1,65 +1,85 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{array}
+\usepackage{multirow}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{enumitem}
-\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-
-% IEEEtran numbers \paragraph headings (a), b), c) ...) by default, which also
-% demotes enumerate lists to 1), 2). We use \paragraph as an unnumbered run-in
-% heading, so stop numbering above subsection level. Subsection numbering (VII-A)
-% is retained; nothing in the document uses \subsubsection.
+% IEEEtran numbers \paragraph headings a), b), ...; keep them as unnumbered
+% run-in headings by stopping numbering below subsection level.
 \setcounter{secnumdepth}{2}
 
-% Headline numbers, defined once so prose and tables cannot drift.
+% Anonymous review copy: \anonymoustrue. Named copy: \anonymousfalse and fill the
+% author block below.
+\newif\ifanonymous
+\anonymoustrue
+
+% ---------------------------------------------------------------------------
+% Headline numbers, defined once. Each comes from a committed script:
+%   rule-A two-stage result  -> paper_results/analysis/twostage_rule_a.json
+%   strict-subset robustness -> paper_results/analysis/strict_subset_robustness.json
+%   base-paper comparison    -> paper_results/analysis/base_paper_comparison.json
+%   host replay              -> Aeroshield/results/host_replay_twostage/*.json
+%   compute cost             -> paper_results/edge/compute_cost.json
+% ---------------------------------------------------------------------------
+\newcommand{\nseeds}{five}
 \newcommand{\maptest}{0.976}
 \newcommand{\mapstd}{0.003}
-\newcommand{\fps}{1.165}
-\newcommand{\fpn}{7.266}
-\newcommand{\fpct}{6.2}
+\newcommand{\mapNtest}{0.689}
+\newcommand{\mapNstd}{0.008}
+\newcommand{\fpredrel}{30--54\%}
+\newcommand{\fpredabs}{0.10--0.65}
+\newcommand{\dPrange}{$+0.049$ to $+0.175$}
+\newcommand{\recallcost}{0.79}
+\newcommand{\kappaours}{0.77}
+\newcommand{\kappabase}{0.16}
+\newcommand{\camyolo}{86.0}
+\newcommand{\cambase}{1.82}
 \newcommand{\manifestsum}{748322d6}
 
-\title{Not the Metric You Report:\\
-Leakage-Audited Landmine Surface Detection,\\
-and Why mAP$_{50}$ Cannot Choose an Operating Point}
-
-\author{\IEEEauthorblockN{Anonymous Authors}%
-\IEEEauthorblockA{Preprint. Under review.}}
-
 \begin{document}
+
+\title{AeroShield: Two-Stage Detect-then-Verify Landmine\\
+Detection from UAV Imagery on a Leakage-Audited\\
+Benchmark, with an Edge-Deployable System}
+
+\ifanonymous
+\author{Anonymous Authors%
+\thanks{Manuscript submitted for review. Author information withheld for
+double-blind review.}}
+\else
+\author{First~Author, Second~Author, and~Third~Author%
+\thanks{The authors are with the Department of ..., ... (e-mail: ...).}}
+\fi
+
+\markboth{Manuscript submitted for review}{AeroShield: Two-Stage UAV Landmine Detection}
+
 \maketitle
 
 \input{sections/abstract}
 
 \begin{IEEEkeywords}
-landmine detection, object detection, dataset leakage, operating point,
-evaluation protocol, YOLOv8
+Landmine detection, unmanned aerial vehicles, two-stage detection, false-positive
+reduction, YOLOv8, MobileNetV3, dataset leakage, edge deployment
 \end{IEEEkeywords}
 
 \input{sections/intro}
 \input{sections/related}
 \input{sections/data}
-\input{sections/audit}
 \input{sections/method}
-\input{sections/protocol}
-\input{sections/results}
-\input{sections/discussion}
 \input{sections/system}
-\input{sections/limitations}
-\input{sections/ethics}
-\input{sections/availability}
+\input{sections/experiments}
+\input{sections/discussion}
+\input{sections/conclusion}
 
 \bibliographystyle{IEEEtranN}
 \bibliography{refs}
-
-\appendices
-\input{sections/appendix}
 
 \end{document}

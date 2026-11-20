@@ -1,0 +1,216 @@
+\section{Experiments}
+\label{sec:experiments}
+
+All results are on the 189-image test split (253 boxes), scored once with
+thresholds frozen on validation.
+
+\subsection{Comparison with the base-paper recipe}
+\label{sec:basecmp}
+
+Table~\ref{tab:base} compares the base paper's whole-image classifier,
+re-trained on our split, with our single-stage detector and our two-stage
+pipeline. To compare on the base paper's own terms, we reduce the detectors to
+image decisions: an image is positive if any box is kept. The base recipe calls
+almost every image a mine. Its frozen first stage has $\kappa\approx0$, and
+the full recipe reaches a mean $\kappa$ of \kappabase{} over three seeds,
+because it recognises at most one of the five mine-free images. Both detection
+systems separate the classes far better. The two-stage pipeline has the highest
+mean $\kappa$, and only the detection systems report \emph{where} the mines are.
+With five negatives, these image-level intervals are wide. The decisive
+difference is the capability row, not the third decimal.
+
+\begin{table}[t]
+\centering
+\caption{Base-paper recipe vs.\ our systems on the same test split (mean $\pm$
+s.d.\ over seeds). Image-level metrics treat an image as positive if any box is
+kept. Object-level metrics require boxes.}
+\label{tab:base}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Base recipe \citep{heuschmid2025thermal}} & \multicolumn{2}{c}{Ours} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & frozen (1) & full (3) & 1-stage (5) & 2-stage (5) \\
+\midrule
+Localises mines & no & no & yes & yes \\
+Image bal.\ acc. & 0.497 & $0.56\pm0.06$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
+Image $\kappa$ & $-0.01$ & $0.16\pm0.15$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
+Image recall & 0.995 & $0.991\pm0.006$ & $0.992\pm0.006$ & $0.991\pm0.006$ \\
+Box precision & -- & -- & $0.66\pm0.11$ & $0.77\pm0.08$ \\
+Box recall & -- & -- & $0.975\pm0.005$ & $0.967\pm0.007$ \\
+FP / image & -- & -- & $0.72\pm0.36$ & $0.40\pm0.17$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Saliency points the same way (Fig.~\ref{fig:gradcam}). On 182 test images that
+both models call positive, the share of Grad-CAM energy inside the mine box,
+divided by the box's share of the image, has a median of $\camyolo\times$ for the
+detector and $\cambase\times$ for the whole-image classifier. The paired
+difference is $147$ [$125$, $170$]. The whole-image classifier is mostly right
+\emph{without} attending to the mine. This is consistent with it having learnt
+scene-level regularities, since almost every training image contains a mine.
+Grad-CAM shows where a model looks, not whether it is right
+\citep{adebayo2018sanity}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/gradcam_headtohead.png}
+\caption{Grad-CAM on the same test images: in each pair, the YOLOv8s detector
+(left) and the base-paper whole-image MobileNetV3 (right), with the ground-truth
+box in yellow. The detector's evidence lies on the mine. The whole-image
+classifier's evidence is spread over the scene.}
+\label{fig:gradcam}
+\end{figure}
+
+\subsection{Two-stage vs.\ single-stage}
+\label{sec:twostage}
+
+Table~\ref{tab:twostage} gives the per-seed result. On every seed, the
+validation-selected two-stage pipeline (C) has fewer false positives per image
+than the single-stage detector matched to its validation recall (B). The
+reduction is \fpredabs{} per image (\fpredrel{}), and every paired 95\% interval
+excludes zero. Precision rises by \dPrange{}. The cost is recall. C keeps 0--3
+fewer of the 253 test mines than B, a mean of \recallcost{} percentage points,
+and most of the lost mines are on multi-mine \texttt{Jan} images. False
+positives fall or stay level in every source on every seed. On \texttt{Jan} they
+fall from 162, 172, 57, 62 and 40 to 96, 84, 39, 44 and 22 for seeds 0--4. Fig.~\ref{fig:oppoints} shows
+the deployed points in context.
+
+\begin{table*}[t]
+\centering
+\caption{Two-stage (C) vs.\ recall-matched single-stage (B) on test. Thresholds
+are chosen on validation (Section~\ref{sec:selection}). Intervals are paired
+image-bootstrap 95\% intervals of C$-$B.}
+\label{tab:twostage}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c c c c c c c c c c}
+\toprule
+ & & & \multicolumn{3}{c}{B: single-stage} & \multicolumn{2}{c}{C: two-stage} & & \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Seed & $c_0$ & $(\pi,\tau)$ & conf & $P$ / $R$ & FP/img & $P$ / $R$ & FP/img & $\Delta$FP/img [95\% CI] & $\Delta P$ [95\% CI] \\
+\midrule
+0 & 0.020 & (0.4, 0.10) & 0.045 & 0.576 / 0.976 & 0.963 & 0.688 / 0.968 & 0.587 & $-0.374$ [$-0.656$, $-0.132$] & $+0.109$ [$+0.063$, $+0.146$] \\
+1 & 0.010 & (0.4, 0.23) & 0.025 & 0.522 / 0.980 & 1.201 & 0.700 / 0.968 & 0.556 & $-0.644$ [$-1.042$, $-0.312$] & $+0.175$ [$+0.132$, $+0.208$] \\
+2 & 0.210 & (0.4, 0.24) & 0.240 & 0.796 / 0.972 & 0.333 & 0.847 / 0.960 & 0.233 & $-0.100$ [$-0.185$, $-0.037$] & $+0.049$ [$+0.022$, $+0.072$] \\
+3 & 0.045 & (0.4, 0.13) & 0.070 & 0.666 / 0.976 & 0.656 & 0.767 / 0.976 & 0.397 & $-0.258$ [$-0.386$, $-0.143$] & $+0.101$ [$+0.063$, $+0.141$] \\
+4 & 0.125 & (0.4, 0.13) & 0.130 & 0.742 / 0.968 & 0.450 & 0.844 / 0.960 & 0.238 & $-0.211$ [$-0.317$, $-0.122$] & $+0.101$ [$+0.068$, $+0.135$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/twostage_operating_points.pdf}
+\caption{False positives per image vs.\ box recall on test for each detector
+seed. The lines trace every threshold of the single-stage detector and of the
+two-stage family at the chosen $(c_0,\pi)$. They use test labels and are shown
+only for context. The markers are the deployed, validation-selected points B
+and C. The two curves largely overlap: the gain comes from where validation
+selection places each system, not from a better ranking.}
+\label{fig:oppoints}
+\end{figure*}
+
+\paragraph{What the gain is and is not}
+Three checks bound the claim.
+(i)~\emph{Oracle.} If test labels were allowed to choose a single-stage threshold
+at C's test true-positive count, that threshold would have fewer false positives
+than C at four of five seeds. Fig.~\ref{fig:oppoints} shows the same thing: the
+curves overlap. The verifier does not rank detections better. It gives a
+validation-selected operating point that transfers to test with fewer false
+alarms, and in deployment validation is the only data available for choosing
+thresholds.
+(ii)~\emph{Classifier off.} Dropping every borderline proposal (keeping only
+$s\ge\pi$) is not admissible under our recall-first rule: on validation it loses
+2.4--3.8 recall points. On test it misses more mines than C at three seeds and
+matches C's recall with fewer false positives at two (seeds 2 and 4).
+(iii)~\emph{Near-duplicates.} On the strict 117-image subset of
+Section~\ref{sec:data}, C has fewer false positives than B on all five seeds,
+and recall is unchanged at four of them. The interval excludes zero at three
+seeds and touches zero at the other two.
+Under the original protocol with a fixed $c_0=0.05$, C beat B at three seeds and
+lost at two (Supplement). The revised rule is what makes the result consistent.
+
+\subsection{Ablations}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} varies one design choice at a time for the seed-0
+pipeline under the original protocol. Removing protection is the most harmful
+change: the verifier then vetoes confident true detections, and the selection
+rule compensates with a very low $\tau$, which raises false positives about
+4.5-fold at the same recall. The same holds at seeds 1 and 2, where FP/img rises
+from 0.275 to 0.487 and from 0.497 to 1.222. Removing the detector-mined hard
+negatives costs $0.056$ precision. The verifier must learn the detector's own
+mistakes, not just random background. Crop context and size matter less. A
+160-pixel crop is marginally better than 224 (interval touching zero), and 0\%
+or 40\% context is slightly worse than 20\%.
+
+\begin{table}[t]
+\centering
+\caption{Ablations, seed 0, original protocol ($c_0=0.05$, $\pi=0.4$). $\Delta P$
+is a paired bootstrap against the reference.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Variant & $P$ & $R$ & FP/img & $\Delta P$ [95\% CI] \\
+\midrule
+Reference (224 px, 20\%, hard neg.) & 0.894 & 0.964 & 0.153 & -- \\
+No protection ($\pi=\infty$) & 0.654 & 0.964 & 0.683 & -- \\
+No hard negatives & 0.837 & 0.972 & 0.254 & $-0.056$ [$-0.084$, $-0.028$] \\
+Crop 160 px & 0.911 & 0.972 & 0.127 & $+0.017$ [$0.000$, $+0.036$] \\
+Crop 320 px & 0.868 & 0.964 & 0.196 & $-0.025$ [$-0.049$, $-0.006$] \\
+Context 0\% & 0.866 & 0.968 & 0.201 & $-0.027$ [$-0.043$, $-0.011$] \\
+Context 40\% & 0.868 & 0.964 & 0.196 & $-0.025$ [$-0.042$, $-0.011$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Deployment replay and cost}
+\label{sec:deploy}
+
+To check that the onboard software runs the evaluated model, we replay
+AeroShield's own detector and verifier classes (ONNX backends, laptop CPU) over
+the test images with the seed-0 thresholds (Table~\ref{tab:deploy}). At
+$640\times640$ the replay keeps 244 true and 109 false positives, against 245
+and 111 for the evaluation pipeline. It reproduces 89\% of the reference boxes
+at IoU 0.5, and 180 of the 189 images keep the same number of boxes. The
+residual differences come from letterboxing and NMS in OpenCV versus
+Ultralytics. At the Nano's $512\times288$ input, which letterboxes the mostly
+square test images to 288 pixels high, recall falls to 0.933 with 0.31 false
+positives per image. Thresholds for the deployed resolution should be
+re-selected on validation at that resolution, which we have not yet done.
+
+\begin{table}[t]
+\centering
+\caption{Host replay of the AeroShield onboard code (seed 0) and compute cost.
+GFLOPs $=2\times$ multiply--accumulates. Verifier cost is
+$0.43$\,GFLOPs per crop, and only borderline proposals are cropped.}
+\label{tab:deploy}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & Evaluated & \multicolumn{2}{c}{AeroShield replay} \\
+\cmidrule(lr){3-4}
+Input & $640^2$ & $640^2$ & $512{\times}288$ \\
+\midrule
+TP / FP (253 GT) & 245 / 111 & 244 / 109 & 236 / 58 \\
+$P$ / $R$ & 0.688 / 0.968 & 0.691 / 0.964 & 0.803 / 0.933 \\
+FP / image & 0.587 & 0.577 & 0.307 \\
+Crops scored / image & -- & 1.68 & 1.02 \\
+Detector GFLOPs & 28.4 & 28.4 & 10.2 \\
+Verifier share of compute & -- & 2.5\% & 4.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because only borderline proposals reach the verifier, its compute cost is small.
+A 224-pixel MobileNetV3 crop costs 0.43\,GFLOPs, against 28.4\,GFLOPs for the
+detector at 640 and 10.2 at $512\times288$. Its cost is incurred only when a
+borderline box exists. On-device latency needs the device: for context, the
+earlier single-stage YOLOv8m build ran at a median of 263--687\,ms per inference
+call on the bench Nano. That figure was logged only on frames with a detection
+and with power mode unrecorded, and it is not a measurement of the models
+evaluated here.

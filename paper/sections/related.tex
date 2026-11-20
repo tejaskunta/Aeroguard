@@ -1,71 +1,49 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Landmine and UXO detection.} The physical sensing literature is
-large and predates deep learning by decades: metal detectors, ground-penetrating
-radar, infrared and multispectral sensing, and combinations thereof
-\citep{siegel2002landmine,kasban2010comparative}. What matters for this paper is
-a distinction that the computer-vision literature often blurs. Subsurface sensing
-asks whether a buried object is present; visible-band aerial imaging asks whether
-a surface object or marker is visible. The two tasks have different base rates,
-different failure modes, and different false-alarm costs. We therefore restrict
-every claim to the visible-surface task and treat buried-object performance as
-out of scope rather than as a gap to be estimated. The humanitarian scale of the
-problem is documented annually by the Landmine Monitor \citep{icbl2023landmine};
-we mention it to motivate careful evaluation, not to claim operational utility.
+\paragraph{UAV landmine detection}
+Ground-penetrating radar, metal detection and other subsurface sensors remain the
+basis of clearance \citep{siegel2002landmine,kasban2010comparative}. Airborne
+imaging is used for survey. Nikulin \textit{et al.} detected PFM-1
+``butterfly'' mines with UAV thermal imaging \citep{nikulin2018pfm1}, and Baur
+\textit{et al.} automated this with Faster R-CNN \citep{baur2020scatterable}.
+Their gap between partially and completely withheld test sets is an early
+warning about split design in this domain. Bajić and Potočnik detected
+unexploded ordnance in UAV thermal images with YOLOv5 \citep{bajic2023uxo}.
+Vivoli \textit{et al.} detected surface mines in RGB imagery with YOLOv8
+\citep{vivoli2024suland}. The refined SULAND\_v2 benchmark adds an annotation
+audit, out-of-distribution test data and nine detector families
+\citep{lekhak2026sulandv2}. Agrawal-Chung and Moin compared detectors on a
+drone flyby dataset \citep{agrawalchung2024flyby}. AMLID provides paired RGB and
+long-wave infrared drone imagery of 21 mine types \citep{gallagher2025amlid}.
+Our base paper, Heuschmid \textit{et al.} \citep{heuschmid2025thermal},
+classifies whole thermal images with MobileNetV3-Large. These works either
+classify whole images or apply a single-stage detector. None adds an
+object-level verification stage, and none reports seed-level variation or
+validation-only operating points for a deployed system.
 
-\paragraph{Detectors.} The YOLO family \citep{redmon2018yolov3,jocher2023ultralytics}
-remains the default for small-object aerial detection because of its latency at
-moderate resolution. Alternatives include anchor-free and transformer-based
-detectors \citep{tian2019fcos,carion2020detr,zhao2024rtdetr} and two-stage
-region proposals \citep{ren2015faster}, with focal loss
-\citep{lin2017focal} addressing foreground imbalance. Our contribution is not a
-detector. We deliberately use the most standard available baseline, because the
-point is that evaluation choices dominate architecture choices at this scale. The
-lightweight classifier in our second stage is MobileNetV3-Large
-\citep{howard2019mobilenetv3} ($3{,}119{,}535$ parameters, torchvision
-\texttt{mobilenet\_v3\_large} with ImageNet weights), chosen for cost rather than
-novelty.
+\paragraph{Two-stage false-positive reduction}
+Cascades that pass candidate detections to a second classifier are a
+long-standing way to trade a little recall for many fewer false alarms
+\citep{viola2001cascade,cai2018cascade}. In computer-aided diagnosis, a candidate
+detector followed by a CNN false-positive-reduction stage is standard practice
+for pulmonary nodules \citep{setio2016nodule}. In UAV imagery, Kellenberger
+\textit{et al.} showed that hard-negative mining and false-positive handling are
+decisive under heavy class imbalance \citep{kellenberger2018mammals}. Our
+verifier follows this tradition, with two changes: a protection rule that keeps
+the verifier from removing confident detections, and selection of its thresholds
+on validation data against a recall-matched baseline.
 
-\paragraph{Leakage and reproducibility.} That machine-learning results can be
-inflated by information leaking across train and evaluation splits is now well
-documented, both as a general methodological failure
-\citep{kapoor2023leakage,kapoor2024reforms,roberts2021pitfalls} and in specific
-benchmarks \citep{recht2019imagenet,barz2020train}. The canonical defence is
-group-aware splitting, so that no group---scene, patient, site, or source
-document---spans the boundary; and once the split is fixed, the estimator used to
-turn it into a number is itself a choice, since cross-validation and bootstrap
-schemes of the same data do not agree with each other \citep{kohavi1995study}. In
-image corpora, groups
-must be recovered from pixels when filenames are unreliable: perceptual hashing
-\citep{zauner2010phash} proposes near-duplicate candidates, and a pixel-space
-distance such as MSE or SSIM \citep{wang2004ssim} separates true re-exports from
-terrain-texture coincidences. Our audit follows exactly this two-stage pattern,
-and we report the threshold at which the two methods disagree. Publicly shared
-detection datasets frequently originate as re-exports of the same source
-collection, which is why base-key collisions matter independently of pixels.
-
-\paragraph{Evaluation beyond mAP.} The mismatch between average precision and
-deployed behaviour is an old observation in detection. \citet{hoiem2012diagnosing}
-argued for error diagnosis over single scores; \citet{dollar2012pedestrian}
-popularised log-average miss rate at a fixed false-positive-per-image budget
-precisely because average precision hides the low-false-alarm regime. Our
-protocol adopts false-positives-per-image at a recall-first operating point as the
-primary quantity, and reports mAP only as a secondary, comparable-to-the-literature
-number. We also follow the recommendation to report intervals rather than point
-estimates: paired image bootstrap for comparisons on the same images
-\citep{efron1993bootstrap}, and source-cluster resampling where the effective
-sample size is the number of acquisition sources, not the number of images.
-Agreement statistics use Cohen's $\kappa$ \citep{cohen1960kappa} for image-level
-decisions. Dataset and model documentation follow the datasheet and model-card
-conventions \citep{gebru2021datasheets,mitchell2019modelcards}.
-
-\paragraph{Attribution methods.} Grad-CAM \citep{selvaraju2017gradcam} and its
-variants \citep{chattopadhyay2018gradcampp} are widely used to argue that a model
-``looks at the right thing''. The evidence that saliency maps can be insensitive
-to model parameters \citep{adebayo2018sanity}, and that deletion-style tests are
-the appropriate falsification \citep{samek2017evaluating}, means attribution
-should be treated as a diagnostic and never as proof of correctness. The
-Clever Hans literature \citep{lapuschkin2019unmasking} is the cautionary case: a
-classifier can be accurate for the wrong reason. We use Grad-CAM in that
-falsification role only, and we report where it fails.
+\paragraph{Leakage and evaluation}
+Data leakage inflates reported performance across machine-learning-based science
+\citep{kapoor2023leakage,kapoor2024reforms}. Augmenting or oversampling before
+splitting is a documented mechanism \citep{vandewiele2021oversampling}.
+Near-duplicates between training and test sets have been found in CIFAR
+\citep{barz2020train}, and slice-level splits inflate medical-imaging accuracy
+\citep{yagis2021leakage}. Spatially autocorrelated samples inflate CNN
+assessment in drone imagery \citep{kattenborn2022spatial}. We follow the
+REFORMS recommendations \citep{kapoor2024reforms}: thresholds are chosen on
+validation only, uncertainty is reported with a paired image bootstrap
+\citep{efron1993bootstrap}, and results are given across seeds. Saliency maps
+are treated as evidence of where a model looks, not of correctness
+\citep{selvaraju2017gradcam,adebayo2018sanity}.

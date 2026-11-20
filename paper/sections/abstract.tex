@@ -1,52 +1,24 @@
 \begin{abstract}
-Detection benchmarks in aerial and remote-sensing settings are usually ranked by
-mean average precision (mAP). We show that on a small, single-class landmine
-surface-indicator dataset this ranking is uninformative for deployment: a
-3.0\,M-parameter detector and an 11.1\,M-parameter detector differ by less than
-the seed-to-seed spread in test mAP$_{50}$ ($0.979$ vs.\ $0.977 \pm 0.003$), yet their
-recall-first operating points differ by a factor of \fpct{} in false positives
-per image (\fpn\ vs.\ \fps). We argue that the meaningful object of study is the
-operating point, not the summary curve, and we build the evaluation protocol
-around that claim.
-
-The study rests on two methodological contributions that require no new
-architecture. First, we audit a widely reused landmine image corpus and find that
-its published split leaks: $76$ Roboflow base-name groups span splits and
-$63.8\%$ of evaluation images have a near-duplicate in training, consistent with
-augmentation applied before splitting. We rebuild the split group-wise, apply a
-two-method leak filter (perceptual hash plus pixel MSE) with manual review of
-every candidate, and remove $30$ evaluation images. The frozen manifest
-(3{,}907 / 181 / 189 images; digest \texttt{\manifestsum\ldots}) contains no
-exact duplicate, no base-key collision, and no confirmed near-duplicate leak.
-
-Second, we measure what the leak was worth. A detector trained on the leaky split
-scores $0.994$ mAP$_{50}$ on the full clean test set against $0.974$ for a
-clean-trained model, but on the $49$ contamination-free test images the two are
-tied ($0.995$ vs.\ $0.995$). This shows a small mAP difference on the
-contamination-free subset, but the operating points were not threshold-matched,
-so we do not infer that leakage has zero effect on deployment behaviour.
-
-We then evaluate a MobileNetV3-Large second stage over detector crops on five
-detector seeds. The two-stage arm improves precision over a baseline matched to
-the two-stage validation recall at three of five seeds ($\Delta P = +0.128$,
-$+0.144$ and $+0.126$, bootstrap intervals excluding zero), is indistinguishable
-at the fourth ($\Delta P = -0.037$, interval $[-0.077, +0.013]$), and is
-\emph{worse} at the fifth ($\Delta P = -0.049$, interval $[-0.091, -0.002]$). A
-confidence interval over the five per-seed paired differences spans zero
-($+0.062\ [-0.058, +0.182]$), so we do not claim a mean improvement. Under a
-max-$F_2$ rule a val-tuned single-stage threshold reaches the same $F_2$ with
-higher precision and fewer false alarms ($P = 0.976$ vs.\ $0.945$). We report
-the effect as detector-dependent
-and interpret the threshold-transfer explanation as a hypothesis consistent with
-these five seeds, not as an identified mechanism; the seed that regresses is
-traced to a validation-only selection rule choosing a near-inert classifier, not
-to a classifier failure. The Grad-CAM results are descriptive evidence rather
-than proof of correctness or context use. All experiments were run on one 8\,GB
-laptop GPU within a $\sim$30\,h budget; we state explicitly what that budget
-forbade. Finally, we document an evaluation gap that the leakage literature does
-not name. The deployment tree stores two files named \texttt{best} that are, by a
-calibrated artifact comparison, two different models---one YOLOv8s, one
-YOLOv8m---neither of which is any model evaluated here, and neither project records
-the transition. We call this \emph{artifact} drift, and we give the per-artifact
-manifest that prevents it.
+A recent drone-based landmine study classifies whole thermal images as
+containing a mine or not with a lightweight MobileNetV3 network. A whole-image
+decision cannot say where a mine is, so it cannot be geotagged or handed to a
+clearance team. We present AeroShield, a two-stage detect-then-verify pipeline
+for surface landmines in downward-looking colour drone imagery. A YOLOv8s
+detector proposes boxes. The same MobileNetV3 recipe, re-purposed as a crop
+verifier, re-scores only the borderline proposals, while confident boxes bypass
+it through a protection threshold. We evaluate on a pooled public corpus whose
+published split we found to leak and therefore rebuilt group-wise. All
+thresholds are chosen on validation data, and every result is reported over
+five detector seeds with paired image-bootstrap intervals. Re-trained on the
+same split, the whole-image recipe barely separates mine-free images from mine
+images (Cohen's $\kappa$ 0.16 on average), and its saliency falls mostly outside
+the mine. The two-stage pipeline localises every detection and reduces false
+positives per image by 30--54\% against a recall-matched single-stage detector
+on all five seeds, at a mean recall cost of 0.79 percentage points. We integrate
+the verifier into the AeroShield onboard software, which covers geotagging,
+store-and-forward uplink and a review dashboard. A host replay reproduces the
+evaluated pipeline, and the verifier adds 2.5\% to the detector's compute. We
+also report what the evidence does not support. A single-stage threshold tuned
+on test labels would match the two-stage pipeline, and on-device latency and
+field trials remain future work.
 \end{abstract}

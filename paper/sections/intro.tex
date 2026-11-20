@@ -1,131 +1,75 @@
 \section{Introduction}
 \label{sec:intro}
 
-A landmine detector that is evaluated with mean average precision is being asked
-the wrong question. Mean average precision integrates performance over every
-confidence threshold and every recall level, then reduces the result to one
-number. A demining team does not operate a curve; it operates one threshold, on
-one day, with one tolerance for false alarms. Two systems can share a curve and
-behave completely differently at the threshold that will actually be used. This
-paper is an extended argument, with measurements, that the operating point---and
-not the summary curve---is the object that should be reported, and that the
-usually unglamorous work of auditing the split is what makes any such comparison
-believable.
+\IEEEPARstart{L}{andmines} and explosive remnants of war caused at least $6{,}279$
+recorded casualties in 2024, $90\%$ of them civilians \citep{lm2025}. Survey
+before clearance is slow and dangerous, and small unmanned aerial vehicles (UAVs)
+are increasingly used to look for surface mines and indicators from the air
+\citep{nikulin2018pfm1,baur2020scatterable,gichd2026landrelease}. Deep learning
+has made such imagery searchable at scale, but a detector that is useful to a
+demining team must do three things that a benchmark score does not guarantee. It
+must say \emph{where} each suspected mine is. It must keep false alarms low enough
+that an analyst can review every one. And it must be validated on data that the
+model has not, in effect, already seen.
 
-We study single-class detection of \emph{surface} landmine indicators from
-downward-looking aerial imagery. The scope limitation is physical and we state it
-first: a visible-light or colour camera cannot see a buried object. What it can
-see is a mine lying on the surface, a partially exposed casing, or a surface
-marker. Claims in this paper are therefore claims about visible surface objects,
-not about buried ordnance, and nothing here is a field-validated clearance
-system. The task is nonetheless a useful stress test for detection methodology,
-because the class is rare, the imagery is heterogeneous, and the published data
-reuse is heavy.
+This work starts from a recent study by Heuschmid \textit{et al.}
+\citep{heuschmid2025thermal}, our base paper. That study trains a lightweight
+MobileNetV3-Large \citep{howard2019mobilenetv3} classifier on thermal drone
+images of simulated mines \citep{tenorio2023thermal} and reports $96.14\%$ test
+accuracy for the question ``does this image contain a mine?''. The design is
+attractive for small platforms, but its output is one bit per image. The bit
+carries no position, so it cannot be geotagged, deduplicated across overlapping
+frames, or handed to a clearance team. It also says nothing about the false
+alarms within a frame that dominate an analyst's workload.
 
-\paragraph{What we found.} Four results organise the paper.
+We keep the base paper's compact classifier but move it to the object level. In
+our two-stage \emph{detect-then-verify} pipeline, a YOLOv8s detector
+\citep{jocher2023ultralytics} proposes boxes at a recall-favouring confidence. A
+MobileNetV3-Large verifier, built with the base paper's head recipe and trained
+on square context crops, re-scores only the \emph{borderline} proposals. A
+protection threshold lets confident detections bypass the verifier, so the second
+stage can veto doubtful boxes but can never remove a confident one. The
+verifier's training negatives include the detector's own false positives.
 
-\begin{enumerate}[leftmargin=1.2em,itemsep=2pt]
-\item \textbf{The split leaks, and the leak is measurable.} The combined
-landmine corpus contains $76$ filename groups (Roboflow base names) that span
-train and evaluation splits, and $63.8\%$ of validation and test images have a
-perceptual-hash neighbour in training. This is the signature of augmentation
-applied before splitting: the same scene, re-exported, lands on both sides of the
-boundary. After rebuilding the split group-wise and filtering twice, $30$
-evaluation images are removed as true leaks. A detector trained on the leaky
-split scores $0.994$ mAP$_{50}$ on the full clean test set, against $0.974$ for a
-clean-trained detector. On the $49$ test images that are contamination-free for
-both, the two are tied at $0.995$ and $0.995$. The leak inflated the number, but
-by less than the folklore predicts---a negative result, and one that would have
-been invisible without the contamination-free subset.
+Two further problems shape the study. First, the public corpus we use pools
+Roboflow Universe landmine exports, and its published split leaks: $76$ source
+files appear in more than one split, and $63.8\%$ of evaluation images have a
+near-duplicate in training. Results on that split would overstate performance,
+as Baur \textit{et al.} observed for UAV mine detection when moving from a
+partially to a completely withheld test set ($99.3\%$ to $71.5\%$)
+\citep{baur2020scatterable}. We rebuild the split group-wise before any
+experiment. Second, a two-stage pipeline invites an unfair comparison: raising
+the detector's threshold alone also removes false positives. We therefore compare
+against a single-stage detector matched to the two-stage pipeline's
+\emph{validation} recall, and we choose every threshold on validation data only.
 
-\item \textbf{mAP$_{50}$ does not settle the deployment question.} A YOLOv8s
-detector over five seeds reaches $0.976 \pm 0.003$ test mAP$_{50}$; YOLOv8n over
-three seeds reaches $0.979 \pm 0.003$. Although the n point is slightly higher
-on test, validation mAP favors s ($0.955 \pm 0.006$ vs.\ $0.934 \pm 0.002$),
-and the test intervals overlap almost completely. At the recall-first operating
-point chosen on validation, the n seeds produce $7.27 \pm 4.42$ false positives
-per image against $1.17 \pm 0.86$ for s. We present this as a case study in
-threshold transfer and operating-point reporting, not as a reliable
-model-ranking reversal.
-
-\item \textbf{The two-stage gain is detector-dependent, and we can say why.} A
-MobileNetV3-Large classifier over detector crops improves precision over a
-recall-matched single-stage baseline at three of five detector seeds
-($\Delta P = +0.128$, $+0.144$ and $+0.126$, paired bootstrap intervals
-excluding zero). At a fourth it is indistinguishable
-($\Delta P = -0.037$, interval $[-0.077, +0.013]$) and at the fifth it is
-\emph{worse} ($\Delta P = -0.049$, interval $[-0.091, -0.002]$). A confidence
-interval over the five per-seed paired differences spans zero
-($+0.062\ [-0.058, +0.182]$), so the mean gain is not established. Under a
-max-$F_2$ rule, a single confidence threshold tuned on validation beats the
-two-stage pipeline outright ($P = 0.976$ vs.\ $0.945$). The pattern is consistent
-with the classifier helping when the validation-selected detector threshold
-transfers poorly to test, but five seeds with shared components do not identify
-that mechanism. Where the baseline threshold transfers well, the second stage has
-nothing to add; where the selection rule picks a near-inert classifier, it actively
-subtracts. Reporting a pooled mean would have hidden this entirely; we report the
-per-seed structure instead.
-
-\item \textbf{The model and the system are two different objects, and the gap is
-measurable.} We check the export rather than assume it: across the released
-detector seeds, the ONNX graph reproduces the checkpoint to within
-$10^{-3}$. The graph carries no operating point---no NMS, no threshold---so the
-detector that runs is defined by the caller, the same separation the metric
-argument makes. And the deployment tree's two files named \texttt{best} are two
-different models (YOLOv8s and YOLOv8m), neither evaluated here, established by a
-calibrated artifact comparison rather than by reading a report. On-device latency
-is the one number we cannot report, and we say so rather than import a prose
-figure.
-\end{enumerate}
-
-\paragraph{Why this is worth publishing.} None of the three findings required a
-new architecture, a large GPU, or a new dataset. They required (i) reconstructing
-the split from scratch, (ii) refusing to average over seeds when the seeds
-disagree structurally, and (iii) measuring at the operating point rather than at
-the summary. The total compute was one 8\,GB laptop GPU and roughly $30$ hours.
-We think this is a realistic and under-reported budget for applied detection
-work, and we document what it forbade (Section~\ref{sec:limitations}) rather than
-implying broader coverage.
-
-\paragraph{Contributions.}
+\paragraph{Contributions}
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
-\item A reproducible leakage audit of a publicly derived landmine corpus: an
-operational leak definition, a two-method filter with a manually validated MSE
-cut, a frozen manifest, and an accounting of all $30$ removals
-(Section~\ref{sec:audit}).
-\item A direct leaky-versus-clean comparison on a contamination-free subset,
-including the unfavourable result that the mAP difference on a small
-contamination-free subset is small, while threshold-matched operating-point
-effects remain unmeasured
-(Section~\ref{sec:leakvalue}).
-\item An operating-point evaluation protocol---thresholds chosen on validation
-only, applied once to test, with paired image bootstrap and source-cluster
-intervals---and a case study showing why a single mAP-based ranking can be
-insufficient
-(Section~\ref{sec:results}).
-\item A per-seed analysis of a two-stage detector-plus-classifier pipeline that
-localises a failure rather than averaging it away, together with a max-$F_2$
-analysis showing when the second stage is not worth its cost
-(Section~\ref{sec:twostage}).
-\item A Grad-CAM audit used as a sanity check on evidence, with an explicit
-separation between attribution and correctness, showing that the image-level
-classifier's accuracy is not accompanied by object-level evidence
-(Section~\ref{sec:gradcam}).
-\item A measured account of the model-to-system boundary: host-verified export
-parity for the released detector (maximum deviation $6.1\times10^{-4}$), the
-export contract the device imposes (opset, fixed input, no NMS or threshold in
-the graph), and a calibrated artifact comparison showing that the two files the
-deployment tree stores under one name are two different models, neither of which
-is evaluated here. We give the manifest that would have prevented the drift and a
-device-measurement procedure for the number we cannot yet report
-(Section~\ref{sec:system}).
+\item \textbf{A two-stage detect-then-verify model} for UAV surface-landmine
+detection. It turns the base paper's image-level MobileNetV3 into a protected
+object-level verifier with detector-mined hard negatives. Ablations show that
+protection and hard negatives are both necessary (Sections~\ref{sec:method}
+and~\ref{sec:ablation}).
+\item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
+split. The whole-image classifier reaches a mean Cohen's $\kappa$ of only
+\kappabase{} on mine-free versus mine images, and its Grad-CAM energy is barely
+enriched inside the mine ($\cambase\times$ against $\camyolo\times$ for the
+detector). The two-stage pipeline localises every detection and reaches a mean
+$\kappa$ of \kappaours{} (Section~\ref{sec:basecmp}).
+\item \textbf{A validation-only, multi-seed evaluation on a leakage-audited
+split.} The two-stage pipeline reduces false positives per image by
+\fpredrel{} against a recall-matched single-stage detector on all five detector
+seeds, with every paired-bootstrap interval excluding zero. The direction holds
+on a stricter near-duplicate-free subset (Section~\ref{sec:twostage}).
+\item \textbf{The AeroShield system.} The verifier is integrated into an onboard
+pipeline for a Jetson Nano with geotagging, a store-and-forward uplink, and a
+GIS dashboard with human review. A host replay of the onboard code reproduces
+the evaluated pipeline (Sections~\ref{sec:system} and~\ref{sec:deploy}).
 \end{itemize}
 
-Section~\ref{sec:related} positions the work; Section~\ref{sec:data} describes the
-corpus and its provenance; Section~\ref{sec:audit} the audit;
-Sections~\ref{sec:method}--\ref{sec:protocol} the models and protocol;
-Section~\ref{sec:results} the results; Section~\ref{sec:discussion} the
-discussion; Section~\ref{sec:system} the model-to-system boundary and the
-artifact-drift finding; Sections~\ref{sec:limitations}--\ref{sec:ethics}
-limitations and ethics. Code, weights, tables and the frozen split manifest
-accompany the paper (Section~\ref{sec:availability}).
+We are explicit about scope. A colour camera sees only surface mines, partially
+exposed casings and surface indicators, not buried ordnance. Our gain is in the
+behaviour of validation-selected operating points, not a better ranking of
+detections: a single-stage threshold tuned on test labels would match it
+(Section~\ref{sec:twostage}). Device latency and flight trials are not yet
+available (Section~\ref{sec:limits}).

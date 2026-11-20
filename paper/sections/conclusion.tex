@@ -1,0 +1,28 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+AeroShield turns a whole-image MobileNetV3 landmine classifier into an
+object-level verifier behind a YOLOv8s detector. It protects confident
+detections and learns from the detector's own mistakes. We evaluated it on a
+leakage-audited split with validation-only thresholds and five seeds. The
+two-stage pipeline localises every detection and lowers false positives per
+image by \fpredrel{} against a recall-matched single-stage detector, at under
+one point of recall. The base paper's recipe, re-trained on the same data,
+cannot separate mine-free images and does not look at the mine. The verifier is
+integrated into an onboard pipeline with geotagging, store-and-forward uplink
+and human review, and a host replay reproduces the evaluated model. Next steps
+are on-device latency and power on a working Nano, threshold re-selection at the
+deployed resolution, flight trials with real GNSS, and a thermal variant to
+reach shallow buried mines.
+
+\section*{Data and Code Availability}
+Images are not redistributed because the source licences were not recorded. The
+split manifest (SHA-256 \texttt{\manifestsum\ldots}), the removed-image list,
+audit files, all weights, ONNX exports with hashes, and the scripts that produce
+every reported number are released with the paper. The weights follow the
+upstream Ultralytics AGPL-3.0 licence.
+
+\section*{Use of AI Tools}
+AI-assisted tools were used for code review, analysis scripting and language
+editing. The authors designed the study, checked every reported number against
+the released scripts and outputs, and take full responsibility for the content.
