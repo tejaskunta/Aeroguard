@@ -3,7 +3,7 @@
 Two-column IEEE journal format (`IEEEtran`, `\documentclass[journal]`), built
 with `pdflatex` + BibTeX. Current build: `main.pdf` 8 pages and `supplement.pdf`
 2 pages, zero errors, zero undefined references, zero overfull boxes. Set
-`nonymousfalse` in `main.tex` and fill the author block for a named copy.
+`\anonymousfalse` in `main.tex` and fill the author block for a named copy.
 
 ```bash
 bash paper/build.sh   # -> main.pdf and supplement.pdf (no make needed)
