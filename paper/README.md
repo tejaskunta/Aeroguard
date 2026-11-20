@@ -1,13 +1,13 @@
 # Manuscript
 
-Two-column IEEE conference format (`IEEEtran`, `\documentclass[conference]`),
-built with `pdflatex` + BibTeX. Current build: 16 pages, zero errors, zero
-undefined references, zero overfull boxes.
+Two-column IEEE journal format (`IEEEtran`, `\documentclass[journal]`), built
+with `pdflatex` + BibTeX. Current build: `main.pdf` 8 pages and `supplement.pdf`
+2 pages, zero errors, zero undefined references, zero overfull boxes. Set
+`nonymousfalse` in `main.tex` and fill the author block for a named copy.
 
 ```bash
-cd paper
-make            # -> main.pdf
-make clean
+bash paper/build.sh   # -> main.pdf and supplement.pdf (no make needed)
+cd paper && make      # alternative where GNU make exists (main.pdf only)
 ```
 
 Requires a TeX distribution providing `IEEEtran.cls` and `IEEEtranN.bst`, plus

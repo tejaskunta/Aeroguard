@@ -4,17 +4,27 @@ Research code + models + reports for the SafeMine / AeroGuard landmine-detection
 project. YOLOv8s detector + MobileNetV3 two-stage pipeline, trained and evaluated
 under a frozen leakage-free split with a strict val-only threshold protocol.
 
-**Scope:** RGB/thermal imagery detects **visible landmine-like objects and surface
-indicators only** — buried objects are invisible to the camera (design constraint).
+**Scope:** colour (RGB) imagery detects **visible landmine-like objects and surface
+indicators only**; buried objects are invisible to the camera. The `lwir` source
+names in the corpus are RGB, not thermal.
 
-## Results (frozen v2 test, n=189)
+Manuscript: `paper/main.pdf` (two-stage model + AeroShield system, IEEE journal
+format) and `paper/supplement.pdf`. Submission notes:
+`reports/AeroShield paper submission strategy.md`.
 
-| System | Metric | Value |
-|---|---|---|
-| YOLOv8s (3 seeds) | test mAP50 | **0.977 ± 0.003** |
-| Two-stage arm C (seed 0) | FP/img @ R≈0.96 | **0.153** (vs YOLO-only 0.407) |
-| Two-stage C−B bootstrap | Δprecision 95% CI | [0.065, 0.186] (excludes 0) |
-| Grad-CAM saliency | energy enrichment | 86× YOLO vs 1.8× MNv3 baseline |
+## Results (frozen v2 test, n=189 images, 253 boxes)
+
+| System | Metric | Value | Source |
+|---|---|---|---|
+| YOLOv8s (5 seeds) | test mAP50 | **0.976 ± 0.003** | `paper_results/yolo/s_seed*/test.json` |
+| Two-stage vs recall-matched single stage (5 seeds, val-only thresholds) | FP/img reduction | **30–54%**, paired CI excludes 0 at 5/5 seeds; recall cost 0–3 of 253 boxes | `paper_results/analysis/twostage_rule_a.md` |
+| Same, strict near-duplicate-free subset (117 images) | FP/img lower | 5/5 seeds (CI excludes 0 at 3/5) | `paper_results/analysis/strict_subset_robustness.md` |
+| Base-paper recipe (whole-image MNv3) vs two-stage | image kappa | 0.16 vs 0.77 | `paper_results/analysis/base_paper_comparison.md` |
+| Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 | 86x vs 1.8x | `paper_results/gradcam/e6_summary.json` |
+
+A single-stage threshold tuned on test labels would match the two-stage pipeline
+at 4/5 seeds: the gain is in validation-selected operating points, not ranking
+(see the paper, Sec. VI-B).
 
 ## Repository map
 
