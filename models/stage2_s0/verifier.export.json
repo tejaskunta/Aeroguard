@@ -1,0 +1,19 @@
+{
+  "weights": "models/stage2_s0/best.pt",
+  "weights_sha256": "671e70f902cb3bcc8e27edf21666593e8b91830a143a00a264e5144cdd5813a2",
+  "onnx": "models/stage2_s0/verifier.onnx",
+  "onnx_sha256": "92058f2b60cd2b845b6e05f7ff03bf319cdb4f4cf9a8525dda40e0bcbfa77496",
+  "opset": 12,
+  "input": [
+    null,
+    3,
+    224,
+    224
+  ],
+  "output": "logit (apply sigmoid)",
+  "preprocess": "RGB uint8 -> /255 -> ImageNet mean/std (mnv3_shared.preprocess_uint8)",
+  "parity_n_crops": 64,
+  "parity_max_abs_sigmoid_diff": 1.3262033462524414e-06,
+  "onnxruntime": "1.28.0",
+  "torch": "2.6.0+cu124"
+}
