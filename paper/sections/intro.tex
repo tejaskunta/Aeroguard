@@ -50,8 +50,8 @@ data.
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
 \item \textbf{A two-stage detect-then-verify model} for UAV surface-landmine
 detection. It re-uses the base paper's compact MobileNetV3 recipe as a protected
-object-level verifier trained with detector-mined hard negatives. Single-seed
-ablations indicate that protection is essential and that the mined negatives
+object-level verifier trained with detector-mined hard negatives. Five-seed
+ablations show that protection is essential and that the mined negatives
 help (Sections~\ref{sec:method} and~\ref{sec:ablation}).
 \item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
 split. With only 20 mine-free training images, the whole-image classifier
@@ -62,7 +62,9 @@ localise mines (Section~\ref{sec:basecmp}).
 deployable threshold selection.} Against a single-stage detector matched to its
 validation recall, the two-stage pipeline lowers false positives per image by
 \fpredrel{} on all five detector seeds, with every image-bootstrap interval
-excluding zero (three of five when capture sessions are resampled as units). The advantage survives re-drawing the split: over 20 grouped
+excluding zero (three of five when capture sessions are resampled as units).
+A replication that selects no checkpoint on validation wins at four of five
+seeds. The advantage survives re-drawing the split: over 20 grouped
 re-partitions of the evaluation images, the two-stage pipeline has fewer false
 positives in \rpwin{} of 100 seed--split runs, with a median reduction of
 \rpmedrel{}. We report the oracle, classifier-off, near-duplicate and per-source

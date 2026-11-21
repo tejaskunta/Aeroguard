@@ -171,46 +171,67 @@ zero in \rpsig{}. The median change is $-0.17$ FP/img, a median reduction of
 at most 3.2. The advantage is not universal. C is significantly worse in
 \rpworse{} of runs, six of these at seed~2, whose single-stage baseline is
 already the cleanest (C wins at 55\% of splits for seed~2, 75--95\% for the
-others; Supplement Table~S6). Detector checkpoints and verifier early stopping
-were selected on the original validation images and could not be re-selected.
-On the new-test images that come from the original test set, which never
-influenced any choice, C still has fewer false positives in 78\% of runs.
+others; Supplement Table~S6). On the new-test images that come from the
+original test set, which never influenced any choice, C still has fewer false
+positives in 78\% of runs.
+
+\paragraph{Selection-free replication}
+The evaluated pipelines keep two choices made on the original validation
+images, the detector checkpoint (best or final epoch) and the verifier's
+early-stopping epoch, and seeds 0--2 share the verifier's training crops. We
+therefore rebuilt all five pipelines without them: the final-epoch detector for
+every seed, and a verifier trained on that seed's own crops for a fixed 30
+epochs, keeping the final weights. Seed~0 is unchanged, since its evaluated
+pipeline already used the final epochs. Under the same rule, C has fewer false
+positives than B at four of five seeds, by 20--54\%, and every one of those
+intervals excludes zero (Supplement Table~S9). Seed~3 fails. Selection sets
+$\tau=0.01$, so the verifier vetoes almost nothing, and C runs the detector at a
+lower threshold than B (0.045 against 0.13). On test it finds two more mines but
+has $+0.31$ [$+0.13$, $+0.51$] more false positives per image. The guard did not
+fall back, because this configuration had fewer false positives on validation.
+Over the 20 re-partitions, the selection-free pipelines do better than the
+evaluated ones: C has fewer false positives in 84\% of runs and is
+significantly worse in 6\%, with a median reduction of 30\%, and it wins in 19
+of 20 splits when averaged over seeds.
 
 \subsection{Ablations}
 \label{sec:ablation}
 
-Table~\ref{tab:ablation} varies one design choice at a time for the seed-0
-pipeline under the original rule; each variant is a single training run with
-$\tau$ re-chosen on validation. Removing protection is the most harmful change:
-the verifier then vetoes confident true detections, the selection rule
-compensates with a very low $\tau$, and false positives rise about 4.5-fold at
-the same recall, to more than the single-stage baseline's 0.407. The same holds
-at seeds 1 and 2, where FP/img rises from 0.275 to 0.487 and from 0.497 to
-1.222. Without detector-mined hard negatives, FP/img is 0.254 against 0.153,
-so the verifier keeps about 60\% of its reduction but loses 0.056 precision.
-Crop context and size matter less. A 160-pixel crop is marginally better than
-224 (interval touching zero), and 0\% or 40\% context is slightly worse than
-20\%. These are single-seed results.
+Table~\ref{tab:ablation} removes protection or the hard negatives from each of
+the five selection-free pipelines and re-runs the whole validation selection,
+so each variant is compared with its own recall-matched single-stage baseline.
+Without protection, the verifier can veto confident true detections. The
+selection compensates with a very low $\tau$, and the pipeline beats
+single-stage at only one seed, with a mean of 1.41 false positives per image
+against 0.55 for the full pipeline. Without detector-mined hard negatives it
+wins at two seeds, and the mean rises to 0.77. At seed~3 all three variants
+fail, for the reason given above. Crop geometry matters less: in single-seed
+runs under the original rule, 160- or 320-pixel crops and 0\% or 40\% context
+changed precision by $-0.027$ to $+0.017$ against the 224-pixel, 20\%-context
+reference.
 
 \begin{table}[t]
 \centering
-\caption{Ablations, seed 0, original rule ($c_0=0.05$, $\pi=0.4$; the
-single-stage comparator B has $P$ 0.762, $R$ 0.972, 0.407 FP/img). $\Delta P$ is
-a paired bootstrap against the reference.}
+\caption{Ablations over the five selection-free pipelines. Each variant is
+re-selected on validation. Entries are C's test FP/img and, in brackets, C$-$B
+against that variant's own recall-matched single-stage baseline; $^\dagger$:
+paired 95\% interval includes zero (all others exclude it).}
 \label{tab:ablation}
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{cccc}
 \toprule
-Variant & $P$ & $R$ & FP/img & $\Delta P$ [95\% CI] \\
+Seed & Full & No protection & No hard negatives \\
 \midrule
-Reference (224 px, 20\%, hard neg.) & 0.894 & 0.964 & 0.153 & -- \\
-No protection ($\pi=\infty$) & 0.654 & 0.964 & 0.683 & -- \\
-No hard negatives & 0.837 & 0.972 & 0.254 & $-0.056$ [$-0.084$, $-0.028$] \\
-Crop 160 px & 0.911 & 0.972 & 0.127 & $+0.017$ [$0.000$, $+0.036$] \\
-Crop 320 px & 0.868 & 0.964 & 0.196 & $-0.025$ [$-0.049$, $-0.006$] \\
-Context 0\% & 0.866 & 0.968 & 0.201 & $-0.027$ [$-0.043$, $-0.011$] \\
-Context 40\% & 0.868 & 0.964 & 0.196 & $-0.025$ [$-0.042$, $-0.011$] \\
+0 & 0.587 ($-0.376$) & 1.238 ($-0.228$) & 0.656 ($-0.307$) \\
+1 & 0.910 ($-0.233$) & 2.661 ($+1.519$) & 1.201 ($+0.058$)$^\dagger$ \\
+2 & 0.407 ($-0.238$) & 1.836 ($+1.190$) & 0.926 ($+0.280$) \\
+3 & 0.651 ($+0.312$) & 0.651 ($+0.312$) & 0.725 ($+0.386$) \\
+4 & 0.175 ($-0.201$) & 0.651 ($+0.259$) & 0.349 ($-0.026$)$^\dagger$ \\
+\midrule
+Mean FP/img & 0.546 & 1.407 & 0.771 \\
+Mean recall & 0.975 & 0.978 & 0.982 \\
+C beats B & 4 / 5 & 1 / 5 & 2 / 5 \\
 \bottomrule
 \end{tabular}}
 \end{table}

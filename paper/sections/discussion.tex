@@ -15,17 +15,17 @@ and another small CNN may do as well.
 A verifier that can veto any detection will eventually veto confident true
 mines, especially in cluttered multi-mine scenes. Protection restricts it to the
 borderline band, where the detector's own confidence is least informative.
-Without protection, the pipeline is worse than the single-stage baseline.
-Without detector-mined hard negatives, it keeps only part of its benefit
-(Table~\ref{tab:ablation}). These are single-seed ablations under the original
-rule.
+Without protection, the pipeline beats the single-stage baseline at only one of
+five seeds. Without detector-mined hard negatives, it wins at two
+(Table~\ref{tab:ablation}).
 
 \paragraph{What the gain means}
 The two-stage pipeline does not rank detections better than the detector alone:
 a single-stage threshold tuned on test labels has fewer false positives at four
 of five seeds (Fig.~\ref{fig:oppoints}). What it does give is a
 validation-selected recall-first operating point that reached test with fewer
-false alarms on every seed we trained. This held even though the single-stage
+false alarms on every evaluated seed, and on four of five in the selection-free
+replication. This held even though the single-stage
 comparator varied widely across seeds, from 0.33 to 1.20 false positives per
 image. Thresholds in practice are chosen on held-out data, never on the images
 being surveyed, so this transfer behaviour is what an analyst's workload
@@ -60,13 +60,12 @@ tested this way. Near-duplicate
 filtering is imperfect (Section~\ref{sec:data}). We mitigate this with a strict
 subset but cannot rule it out.
 \item \textbf{Protocol.} The selection rule for $c_0$ was revised after a
-test-set failure, and the original rule's results are reported. Seeds 0--2 share
-the verifier's training crops, so the effective replication is closer to four
-independent pipelines than five. Image-level intervals overstate precision for the
-session-clustered \texttt{Jan} images; with sessions as units, the intervals of
-two of five seeds include zero. The re-partition test could not re-select detector checkpoints
-or verifier early stopping, which used the original validation images. Some verifiers, including seed 0's, reached their best
-validation loss at the 30-epoch cap and might improve with longer training.
+test-set failure, and the original rule's results are reported. The evaluated
+pipelines chose detector checkpoints and verifier early stopping on the original
+validation images, and seeds 0--2 share verifier crops. A replication without
+either wins at four of five seeds, not five. Image-level intervals overstate
+precision for the session-clustered \texttt{Jan} images; with sessions as units,
+the intervals of two of five seeds include zero.
 \item \textbf{Base-paper comparison.} We re-train the base paper's recipe on our
 data rather than test our pipeline on its thermal data, and the split's 20
 mine-free training images handicap any whole-image classifier. A tile-level
