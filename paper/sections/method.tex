@@ -116,14 +116,23 @@ We deploy it because it is the one chosen consistently by the stated
 recall-first rule.
 
 \subsection{Base-paper baseline}
+\label{sec:basemethod}
 We re-train the base paper's recipe \citep{heuschmid2025thermal} on our split.
 The input is the whole image at $224\times224$, with the same head and
 augmentation (rotation $\pm10^\circ$, zoom 10\%, brightness $0.7$--$1.0$,
-flips). Training freezes the trunk for 20 epochs of 25 steps with batch 32 and
+flips). Training freezes the trunk for 20 epochs of 25 steps with batch 64 and
 learning rate $10^{-4}$, then fine-tunes the last layers (the deepest blocks,
 about 50 layers) for 10 epochs at $2\times10^{-5}$. The class weights are
 recomputed for our 3{,}887:20 imbalance. The decision threshold is the
-recall-first point on validation. We use three seeds.
+recall-first point on validation. We use three seeds. (Our first runs used
+batch 32 and separated fewer negatives, mean image $\kappa$ 0.16; we report the
+published batch size.) Because whole images give the classifier almost no
+negatives, we also train a tile variant that gives it many: each image is cut
+into a $3\times3$ grid of overlapping square tiles of side $\min(H,W)/2$, a tile
+is positive if it holds a box centre and at least half of that box, and negative
+if it holds less than 10\% of every box. The same network is trained on these
+224-pixel tiles (15{,}103 positive, 14{,}014 negative) for a fixed 30 epochs,
+and its threshold is chosen recall-first on validation.
 
 \subsection{Metrics and statistics}
 Detections are matched greedily to ground truth at IoU 0.5 in order of

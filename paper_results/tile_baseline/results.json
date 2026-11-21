@@ -1,0 +1,118 @@
+{
+ "script": "src/baseline/tile_baseline.py",
+ "tiling": "3x3 grid, side min(H,W)/2, resized to 224",
+ "seeds": [
+  {
+   "seed": 0,
+   "thr": 0.495,
+   "val": {
+    "box_coverage": 0.9761336515513126,
+    "fp_tiles_per_image": 0.14917127071823205,
+    "hot_tiles_per_image": 4.281767955801105,
+    "flagged_area_frac_mean": 0.5781767955801105,
+    "img_tp": 172,
+    "img_fp": 1,
+    "img_fn": 2,
+    "img_tn": 6,
+    "img_accuracy": 0.9834254143646409,
+    "img_balanced_accuracy": 0.922824302134647,
+    "img_kappa": 0.7913945447560513
+   },
+   "test": {
+    "box_coverage": 0.9565217391304348,
+    "fp_tiles_per_image": 0.1746031746031746,
+    "hot_tiles_per_image": 4.354497354497354,
+    "flagged_area_frac_mean": 0.5953042328042327,
+    "img_tp": 179,
+    "img_fp": 3,
+    "img_fn": 5,
+    "img_tn": 2,
+    "img_accuracy": 0.9576719576719577,
+    "img_balanced_accuracy": 0.6864130434782609,
+    "img_kappa": 0.3121019108280249
+   },
+   "test_tile_area_frac_mean": 0.24735449735449735,
+   "test_box_area_frac_median": 0.0048632812500000065
+  },
+  {
+   "seed": 1,
+   "thr": 0.44,
+   "val": {
+    "box_coverage": 0.9737470167064439,
+    "fp_tiles_per_image": 0.143646408839779,
+    "hot_tiles_per_image": 4.337016574585635,
+    "flagged_area_frac_mean": 0.5860497237569061,
+    "img_tp": 173,
+    "img_fp": 1,
+    "img_fn": 1,
+    "img_tn": 6,
+    "img_accuracy": 0.988950276243094,
+    "img_balanced_accuracy": 0.9256978653530377,
+    "img_kappa": 0.8513957307060759
+   },
+   "test": {
+    "box_coverage": 0.9525691699604744,
+    "fp_tiles_per_image": 0.17989417989417988,
+    "hot_tiles_per_image": 4.343915343915344,
+    "flagged_area_frac_mean": 0.5936507936507935,
+    "img_tp": 179,
+    "img_fp": 2,
+    "img_fn": 5,
+    "img_tn": 3,
+    "img_accuracy": 0.9629629629629629,
+    "img_balanced_accuracy": 0.7864130434782608,
+    "img_kappa": 0.44341607067732364
+   },
+   "test_tile_area_frac_mean": 0.24735449735449735,
+   "test_box_area_frac_median": 0.0048632812500000065
+  },
+  {
+   "seed": 2,
+   "thr": 0.505,
+   "val": {
+    "box_coverage": 0.9713603818615751,
+    "fp_tiles_per_image": 0.09392265193370165,
+    "hot_tiles_per_image": 4.193370165745856,
+    "flagged_area_frac_mean": 0.5680939226519337,
+    "img_tp": 171,
+    "img_fp": 0,
+    "img_fn": 3,
+    "img_tn": 7,
+    "img_accuracy": 0.9834254143646409,
+    "img_balanced_accuracy": 0.9913793103448276,
+    "img_kappa": 0.8151174668028606
+   },
+   "test": {
+    "box_coverage": 0.9565217391304348,
+    "fp_tiles_per_image": 0.14814814814814814,
+    "hot_tiles_per_image": 4.28042328042328,
+    "flagged_area_frac_mean": 0.5862433862433861,
+    "img_tp": 179,
+    "img_fp": 1,
+    "img_fn": 5,
+    "img_tn": 4,
+    "img_accuracy": 0.9682539682539683,
+    "img_balanced_accuracy": 0.8864130434782609,
+    "img_kappa": 0.5563380281690139
+   },
+   "test_tile_area_frac_mean": 0.24735449735449735,
+   "test_box_area_frac_median": 0.0048632812500000065
+  }
+ ],
+ "mean_test": {
+  "box_coverage": 0.9552042160737813,
+  "fp_tiles_per_image": 0.16754850088183418,
+  "hot_tiles_per_image": 4.326278659611993,
+  "flagged_area_frac_mean": 0.5917328042328042,
+  "img_balanced_accuracy": 0.7864130434782609,
+  "img_kappa": 0.4372853365581208
+ },
+ "sd_test": {
+  "box_coverage": 0.0022820168742672823,
+  "fp_tiles_per_image": 0.017008202400340306,
+  "hot_tiles_per_image": 0.04006284547301806,
+  "flagged_area_frac_mean": 0.004825323580387221,
+  "img_balanced_accuracy": 0.09999999999999998,
+  "img_kappa": 0.12223342292139495
+ }
+}

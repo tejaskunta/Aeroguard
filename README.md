@@ -19,9 +19,11 @@ format) and `paper/supplement.pdf`. Submission notes:
 | YOLOv8s (5 seeds) | test mAP50 | **0.976 ± 0.003** | `paper_results/yolo/s_seed*/test.json` |
 | Two-stage vs recall-matched single stage (5 seeds, val-only thresholds) | FP/img reduction | **30–54%**, paired CI excludes 0 at 5/5 seeds; recall cost 0–3 of 253 boxes | `paper_results/analysis/twostage_rule_a.md` |
 | Same comparison over 20 grouped val/test re-partitions (100 runs) | share of runs with fewer FP/img | **78%** (median reduction 30%; significantly worse in 13%) | `paper_results/analysis/twostage_repartition.md` |
+| Base-paper recipe (batch 64) vs tile variant vs detectors, same test split | localisation | whole-image: none (image kappa 0.55); tiles: 59% of each frame flagged for 95.5% of mines; detector boxes cover ~2% of the frame | `paper_results/analysis/base_paper_comparison.md`, `paper_results/tile_baseline/results.md` |
+| Selection-free replication (final-epoch detectors, own-crop verifiers, fixed 30 epochs) | FP/img lower | **4/5 seeds** (seed 3 significantly worse: tau=0.01 disables the verifier); re-partitions 84% of runs, 6% significantly worse | `paper_results/analysis/indep_pipelines.md` |
 | Same, strict near-duplicate-free subset (117 images) | FP/img lower | 5/5 seeds (CI excludes 0 at 3/5) | `paper_results/analysis/strict_subset_robustness.md` |
 | Base-paper recipe (whole-image MNv3) vs two-stage | image kappa | 0.16 vs 0.77 | `paper_results/analysis/base_paper_comparison.md` |
-| Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 | 86x vs 1.8x | `paper_results/gradcam/e6_summary.json` |
+| Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 (batch 64) | 86x vs 1.9x | `paper_results/gradcam/e6_b64/e6_summary.json` |
 
 A single-stage threshold tuned on test labels would match the two-stage pipeline
 at 4/5 seeds: the gain is in validation-selected operating points, not ranking

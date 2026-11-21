@@ -13,37 +13,45 @@ Table~\ref{tab:base} compares the base paper's whole-image classifier,
 re-trained on our split, with our single-stage detector and our two-stage
 pipeline. To compare on the base paper's own terms, we reduce the detectors to
 image decisions: an image is positive if any box is kept. Our split has only 20
-mine-free training images, and under a recall-first threshold the base recipe
-calls almost every image a mine. Its frozen first stage has $\kappa\approx0$,
-and the full recipe recognises at most one of the five mine-free test images
-(mean $\kappa$ \kappabase{} over three seeds). The detection systems separate the
-classes better, but with five negatives these image-level figures are coarse.
-At seeds 0 and 1 the two-stage pipeline's image $\kappa$ is in fact below the
-single-stage detector's. The substantive difference is the first row: only the
-detection systems say where the mines are.
+mine-free training images. The base recipe's frozen first stage calls every
+test image a mine ($\kappa=0$). After fine-tuning, it recognises two or three of
+the five mine-free test images (mean $\kappa$ \kappabase{} over three seeds),
+close to the single-stage detector. With five negatives these image-level
+figures are coarse, and at seeds 0 and 1 the two-stage pipeline's image $\kappa$
+is below the single-stage detector's. The substantive difference is
+localisation. The whole-image classifier says nothing about where the mine is.
+The tile variant (Section~\ref{sec:basemethod}) does localise, but only to a tile
+covering 25\% of the frame, while the median mine box covers 0.5\%. To find
+95.5\% of the test mines at its validation-chosen threshold, it flags 4.3 of
+its nine overlapping tiles per image, 59\% of the frame on average. The
+detectors find 97\% of the mines with boxes that together cover about 2\% of
+the frame.
 
 \begin{table}[t]
 \centering
-\caption{Base-paper recipe vs.\ our systems on the same test split (mean $\pm$
-s.d.\ over seeds). Image-level metrics treat an image as positive if any box is
-kept and rest on only five mine-free test images. Object-level metrics require
-boxes.}
+\caption{Base-paper recipe (batch 64, as published) vs.\ our systems on the same
+test split (mean $\pm$ s.d.\ over seeds; seeds in brackets). Image-level metrics
+treat an image as positive if any box or tile is kept and rest on only five
+mine-free test images. For the tile variant, ``recall'' is the share of mines
+whose centre lies in a flagged tile, and false positives are flagged tiles
+holding less than 10\% of any box.}
 \label{tab:base}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
- & \multicolumn{2}{c}{Base recipe \citep{heuschmid2025thermal}} & \multicolumn{2}{c}{Ours} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & frozen (1) & full (3) & 1-stage (5) & 2-stage (5) \\
+ & \multicolumn{3}{c}{Base recipe \citep{heuschmid2025thermal}} & \multicolumn{2}{c}{Ours} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+ & frozen (1) & full (3) & tiles (3) & 1-stage (5) & 2-stage (5) \\
 \midrule
-Localises mines & no & no & yes & yes \\
-Image bal.\ acc. & 0.50 & $0.56\pm0.06$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
-Image $\kappa$ & $-0.01$ & $0.16\pm0.15$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
-Image recall & 0.99 & $0.99\pm0.01$ & $0.99\pm0.01$ & $0.99\pm0.01$ \\
-Box precision & -- & -- & $0.66\pm0.11$ & $0.77\pm0.08$ \\
-Box recall & -- & -- & $0.975\pm0.005$ & $0.967\pm0.007$ \\
-FP / image & -- & -- & $0.72\pm0.36$ & $0.40\pm0.17$ \\
+Localisation unit & -- & -- & 25\% of frame & box & box \\
+Image bal.\ acc. & 0.50 & $0.73\pm0.06$ & $0.79\pm0.10$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
+Image $\kappa$ & $0.00$ & $0.55\pm0.10$ & $0.44\pm0.12$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
+Image recall & 1.00 & $0.99\pm0.00$ & $0.97\pm0.00$ & $0.99\pm0.01$ & $0.99\pm0.01$ \\
+Box precision & -- & -- & -- & $0.66\pm0.11$ & $0.77\pm0.08$ \\
+Box recall & -- & -- & $0.955\pm0.002$ & $0.975\pm0.005$ & $0.967\pm0.007$ \\
+FP / image & -- & -- & $0.17\pm0.02$ & $0.72\pm0.36$ & $0.40\pm0.17$ \\
+Frame flagged / image & whole & whole & 59\% & 2.2\% & 2.0\% \\
 \bottomrule
 \end{tabular}}
 \end{table}

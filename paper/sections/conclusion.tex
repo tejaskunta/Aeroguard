@@ -14,15 +14,15 @@ A replication that selects no checkpoint on validation wins at four of five
 seeds.
 The gain lies in how validation-selected operating points transfer to test, not
 in better ranking. The base paper's recipe,
-re-trained on the same data, recognises almost none of the mine-free images,
-and its saliency is only weakly concentrated on the mine. The verifier is
+re-trained on the same data, gives no location, its saliency is only weakly
+concentrated on the mine, and a tile-level variant must flag 59\% of each frame
+to find 96\% of the mines. The verifier is
 integrated into an onboard pipeline with geotagging, store-and-forward uplink
 and human review, and a host replay closely reproduces the evaluated model.
 Next steps are:
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
 \item a guard that also rejects configurations in which the verifier is
 effectively disabled, the failure seen at seed~3;
-\item testing a tile-level whole-image baseline;
 \item measuring on-device latency and power on a working Nano;
 \item flight trials with real GNSS;
 \item a thermal variant to reach shallow buried mines.

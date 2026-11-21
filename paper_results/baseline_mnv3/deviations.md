@@ -10,7 +10,7 @@ Base paper = Heuschmid et al., IEEE Access 2025 (plan Appendix A). Implementatio
 | Task | image-level binary (1 = image has >=1 GT box) | same (`label = 1 if any box`) |
 | Backbone | MobileNetV3-Large, ImageNet weights, no top | `torchvision` MobileNet_V3_Large, IMAGENET1K_V2 |
 | Head | GAP -> Dense 128 + ReLU -> Dropout 0.3 -> Dense 1 + sigmoid | identical (`mnv3_shared.MineClassifier`) |
-| Stage A | base frozen, BCE, Adam lr 1e-4, 20 epochs x 25 steps x batch 32 | identical; class weights from train [97.675, 0.5026] |
+| Stage A | base frozen, BCE, Adam lr 1e-4, 20 epochs x 25 steps x batch 64 (verified against the published paper, 2026-11-21) | identical in `A_224_b64_seed0` / `AB_224_b64_seed0..2` (primary); class weights from train [97.675, 0.5026] |
 | Augmentation | rotation ±10°, zoom ≤10%, brightness 0.7–1.0, h+v flips | identical (`_augment`) |
 | Input | whole image resized to 224×224 | `preprocess_uint8`: RGB, /255, ImageNet mean/std |
 
@@ -36,4 +36,13 @@ Base paper = Heuschmid et al., IEEE Access 2025 (plan Appendix A). Implementatio
    the 20-image negative class barely exists in train (3887:20). Stage B is the
    only variant that separates negatives; AB_224 is the primary row
    (seeds 0/1/2 mean±std in T3).
-5. Seeds: 0/1/2 as required by plan rule 4 (per-seed `metrics.json` here).
+5. **Batch size corrected (2026-11-21).** The first runs (`A_224_seed0`,
+   `AB_224_seed0..2`) used batch 32, from the research plan; the published paper
+   uses 64. The batch-64 runs are the faithful recipe and the paper's primary
+   rows: AB test image balanced accuracy 0.73 +/- 0.06, kappa 0.55 +/- 0.10,
+   2-3 of 5 mine-free test images recognised (batch 32: 0.56, 0.16, at most 1).
+   The batch-32 runs are kept as a sensitivity check
+   (`paper_results/analysis/base_paper_comparison.md`). The Grad-CAM head-to-head
+   was re-run with `AB_224_b64_seed0` (`paper_results/gradcam/e6_b64/`): base
+   in-box enrichment 1.90x (batch 32: 1.82x); YOLO unchanged at 86.0x.
+6. Seeds: 0/1/2 as required by plan rule 4 (per-seed `metrics.json` here).

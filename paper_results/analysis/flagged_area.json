@@ -1,0 +1,42 @@
+{
+ "script": "scripts/flagged_area.py",
+ "seeds": [
+  {
+   "seed": 0,
+   "B_kept": 429,
+   "C_kept": 356,
+   "B_area_mean": 0.019658296776827053,
+   "C_area_mean": 0.019431090985656416
+  },
+  {
+   "seed": 1,
+   "B_kept": 475,
+   "C_kept": 350,
+   "B_area_mean": 0.021716925404059194,
+   "C_area_mean": 0.0201965816437252
+  },
+  {
+   "seed": 2,
+   "B_kept": 309,
+   "C_kept": 287,
+   "B_area_mean": 0.019042758840732477,
+   "C_area_mean": 0.018775140671502977
+  },
+  {
+   "seed": 3,
+   "B_kept": 371,
+   "C_kept": 322,
+   "B_area_mean": 0.027433371569113754,
+   "C_area_mean": 0.0219564125020668
+  },
+  {
+   "seed": 4,
+   "B_kept": 330,
+   "C_kept": 288,
+   "B_area_mean": 0.02073778586412864,
+   "C_area_mean": 0.019977016549892524
+  }
+ ],
+ "B_area_mean_over_seeds": 0.021717827690972226,
+ "C_area_mean_over_seeds": 0.02006724847056878
+}

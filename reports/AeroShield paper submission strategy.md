@@ -8,8 +8,8 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 
 | Claim | Evidence | Where |
 |---|---|---|
-| A YOLOv8s detector plus a MobileNetV3 crop verifier with a *protection threshold* (confident boxes skip the verifier). The verifier's training negatives include the detector's own false positives. | Ablations: removing protection makes FP/img about 4.5x worse; removing hard negatives costs 0.056 precision. | Sec. IV, Table IV |
-| The base paper's whole-image recipe, re-trained on the same split (only 20 mine-free training images), recognises at most 1 of 5 mine-free test images. Its saliency is only weakly concentrated on the mine. | Image κ 0.16 (base) vs 0.77 (ours). Grad-CAM in-box enrichment 1.82x vs 86x; the resolution caveat and the crop verifier's own 2.13x are stated. | Table II, Fig. 4 |
+| A YOLOv8s detector plus a MobileNetV3 crop verifier with a *protection threshold* (confident boxes skip the verifier). The verifier's training negatives include the detector's own false positives. | Five-seed ablations (selection-free pipelines, full re-selection per variant): two-stage beats its matched single-stage at 4/5 seeds; without protection 1/5 (mean 1.41 vs 0.55 FP/img); without hard negatives 2/5 (0.77). | Sec. IV, Table IV |
+| The base paper's whole-image recipe, re-trained on the same split at its published batch size 64, gives no location and its saliency is only weakly concentrated on the mine; a tile-level variant must flag 59% of each frame to find 95.5% of mines. | Image κ 0.55 (base) vs 0.73/0.77 (ours) — close at image level, so the claim is localisation. Grad-CAM in-box enrichment 1.90x vs 86x; the resolution caveat and the crop verifier's own 2.13x are stated. | Table II, Fig. 4 |
 | With every threshold chosen on validation, the two-stage pipeline cuts false positives per image by **30–54% on all 5 seeds** against a single-stage detector matched to its *validation* recall, at a mean 0.8 (max 1.2) points of recall. | Paired-bootstrap CIs exclude zero on 5/5 seeds; seed-level mean -0.32 FP/img, t-interval [-0.58, -0.06]. | Table III, Fig. 5 |
 | The advantage survives re-drawing the val/test split: over 20 grouped, source-stratified re-partitions (100 seed-split runs, full validation-only re-selection each time), two-stage has fewer FP/img in **78%** of runs (CI excludes zero in 69%), median reduction **30%**; it is significantly *worse* in 13% (6 of 13 at seed 2). | `src/analysis/twostage_repartition.py`; checkpoints/verifier early stopping not re-selected. | Sec. VI-B 'Robustness to the split', Supp. Table S6 |
 | The result is stated with its limits. | A test-tuned single-stage threshold has *fewer* false positives on 4/5 seeds. The stage-1 rule was revised after a test failure (original rule: 3/5 seeds). Jan supplies most of the reduction (37–95%); without Jan it is small at 2 seeds. The classifier-off control is inadmissible under the recall rule. On a strict near-duplicate-free subset the direction holds on 5/5 seeds, with CIs excluding zero on 3/5. | Sec. VI-B, supplement |
@@ -28,16 +28,16 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 4. **Base-paper details.** Spend 15 minutes with the open-access IEEE PDF to confirm the recipe details used in Sec. IV-E: the last-50-layer fine-tune, batch size and augmentation. They currently come from the team's research plan, Appendix A.
 5. **AeroShield `jetson/live_detect.py`.** The new `--verifier/--protect/--tau` flags were added to this file, but it also has your own uncommitted changes. It was therefore left **uncommitted**: review it and commit it with your work.
 6. **Known gaps.**
-   - `paper_results/leaky_v1/threshold_matched.json` has no producing script committed. The paper calls it descriptive.
-   - Thresholds have not been re-selected at the deployed 512×288 resolution, which is why recall falls to 0.933 there.
-   - `paper_results/split_v2/removed_leaks.csv` lists only 17 of the 30 removed images and has no reason column, so the paper no longer claims to release it. Rebuild it from the audit if you want to release it.
+   - ~~`threshold_matched.json` has no producing script.~~ Fixed: `src/analysis/leaky_threshold_matched.py` regenerates it.
+   - ~~512×288 thresholds not re-selected.~~ Done: re-selection does not recover recall (the loss is in input size), so AeroShield now defaults to 640×640.
+   - ~~Removed-leaks list incomplete.~~ Rebuilt: `paper_results/split_v2/removed_leaks_full.csv` (30 rows, with reasons).
 
 ### Experiments that would most strengthen the paper (from the independent review, not done today)
-1. ~~**Re-partition test.**~~ **Done** (2026-11-21): 78% of 100 runs favour two-stage, median -30% FP/img, 13% significantly worse. See `paper_results/analysis/twostage_repartition.md`. Remaining stronger version: re-train detector + verifier inside each re-partition (GPU).
-2. **Tile-level base-paper baseline.** MobileNetV3 on 224-px tiles, with mine-free tiles as negatives. This is a fairer competitor than the whole-image recipe.
+1. ~~**Re-partition test.**~~ **Done** (2026-11-21): 78% of 100 runs favour two-stage, median -30% FP/img, 13% significantly worse. See `paper_results/analysis/twostage_repartition.md`. Selection-free replication also **done**: with final-epoch detectors and own-crop verifiers trained for a fixed 30 epochs (no checkpoint chosen on validation), two-stage wins at 4/5 seeds (seed 3 fails, significantly worse) and in 84% of re-partition runs (6% significantly worse). See `paper_results/analysis/indep_pipelines.md`.
+2. ~~**Tile-level base-paper baseline.**~~ **Done**: 3x3 overlapping tiles, 3 seeds. It reaches 95.5% mine coverage only by flagging 59% of each frame (detector boxes: ~2%). Also re-ran the whole-image recipe at the paper's true batch size 64: it now recognises 2-3 of 5 mine-free test images (kappa 0.55), so the paper no longer says it 'recognises almost none'; the comparison rests on localisation.
 3. **Cheaper false-positive fixes.** Retrain the detector with the mined false-positive crops as background images, and try score calibration (temperature/Platt) on val.
-4. **Ablations at 3+ seeds under the revised rule.**
-5. **Session-cluster bootstrap and a pin-masking (shortcut) test.**
+4. ~~**Ablations at 3+ seeds under the revised rule.**~~ **Done**: five seeds, main-text Table IV.
+5. ~~**Session-cluster bootstrap and a pin-masking (shortcut) test.**~~ **Done**: Supplement Tables S7 and S8 (session CIs exclude zero at 3/5 seeds; the verifier does not use pins).
 6. **Strict cross-source re-split** instead of the post-hoc strict subset.
 
 ## 3. Where to submit

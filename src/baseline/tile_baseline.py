@@ -129,11 +129,25 @@ def score_split(model, split, device):
     return recs
 
 
+def flagged_area(hot, tiles):
+    """Share of the image covered by the union of the hot tiles (tiles overlap by half)."""
+    if not hot:
+        return 0.0
+    w, h = max(t[2] for t in tiles), max(t[3] for t in tiles)
+    m = np.zeros((h // 4 + 1, w // 4 + 1), bool)
+    for t in hot:
+        m[t[1] // 4:t[3] // 4, t[0] // 4:t[2] // 4] = True
+    return float(m[:h // 4, :w // 4].mean())
+
+
 def metrics(recs, thr):
-    found = n_box = fp_tiles = 0
+    found = n_box = fp_tiles = hot_tiles = 0
+    area = []
     itp = ifp = ifn = itn = 0
     for r in recs:
         hot = [t for t, s in zip(r["tiles"], r["scores"]) if s >= thr]
+        hot_tiles += len(hot)
+        area.append(flagged_area(hot, r["tiles"]))
         for b in r["boxes"]:
             n_box += 1
             found += any(centre_in(b, t) for t in hot)
@@ -146,6 +160,7 @@ def metrics(recs, thr):
     tnr = itn / (itn + ifp) if itn + ifp else 0.0
     pe = ((itp + ifp) * (itp + ifn) + (itn + ifn) * (itn + ifp)) / (n * n)
     return {"box_coverage": found / max(1, n_box), "fp_tiles_per_image": fp_tiles / n,
+            "hot_tiles_per_image": hot_tiles / n, "flagged_area_frac_mean": float(np.mean(area)),
             "img_tp": itp, "img_fp": ifp, "img_fn": ifn, "img_tn": itn,
             "img_accuracy": acc, "img_balanced_accuracy": (tpr + tnr) / 2,
             "img_kappa": (acc - pe) / (1 - pe) if pe < 1 else 0.0}
@@ -176,15 +191,19 @@ def evaluate(seeds):
         row["test_box_area_frac_median"] = float(np.median([a for r in test for a in r["area_frac"]]))
         out["seeds"].append(row)
         print(json.dumps({k: v for k, v in row.items()}, indent=1), flush=True)
-    keys = ("box_coverage", "fp_tiles_per_image", "img_balanced_accuracy", "img_kappa")
+    keys = ("box_coverage", "fp_tiles_per_image", "hot_tiles_per_image", "flagged_area_frac_mean",
+            "img_balanced_accuracy", "img_kappa")
     out["mean_test"] = {k: float(np.mean([r["test"][k] for r in out["seeds"]])) for k in keys}
+    out["sd_test"] = {k: float(np.std([r["test"][k] for r in out["seeds"]], ddof=1)) for k in keys}
     (TB / "results.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     L = ["# Tile-level base-paper baseline", "",
-         "| seed | thr (val) | test box coverage | test FP tiles/img | img TP/FP/FN/TN | img bal. acc | img kappa |",
-         "|---|---|---|---|---|---|---|"]
+         "| seed | thr (val) | test box coverage | test FP tiles/img | hot tiles/img | flagged area | "
+         "img TP/FP/FN/TN | img bal. acc | img kappa |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for r in out["seeds"]:
         t = r["test"]
         L.append(f"| {r['seed']} | {r['thr']:.3f} | {t['box_coverage']:.3f} | {t['fp_tiles_per_image']:.3f} | "
+                 f"{t['hot_tiles_per_image']:.2f} | {100*t['flagged_area_frac_mean']:.0f}% | "
                  f"{t['img_tp']}/{t['img_fp']}/{t['img_fn']}/{t['img_tn']} | {t['img_balanced_accuracy']:.3f} | {t['img_kappa']:.3f} |")
     L += ["", f"A tile covers {100*out['seeds'][0]['test_tile_area_frac_mean']:.0f}% of the image; the median test "
           f"mine box covers {100*out['seeds'][0]['test_box_area_frac_median']:.2f}%."]

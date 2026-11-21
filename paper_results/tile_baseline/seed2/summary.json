@@ -1,0 +1,30 @@
+{
+  "config": {
+    "crops": "paper_results/tile_baseline/tiles",
+    "ratio": 1.0,
+    "seed": 2,
+    "epochs": 30,
+    "patience": 6,
+    "batch": 64,
+    "lr": 2e-05,
+    "max_pos_per_epoch": 2048,
+    "select": "last",
+    "exclude_kind": ""
+  },
+  "best_epoch": 30,
+  "best_val_loss": 0.1478016306949498,
+  "val_auc": 0.9857671184520536,
+  "val_f1_at_0.5": 0.9350649350649352,
+  "val_precision_at_0.5": 0.9622641509433962,
+  "val_recall_at_0.5": 0.9093610698365527,
+  "train_crops": {
+    "pos_pool": 15103,
+    "neg_pool": 14014,
+    "pos_per_epoch": 2048,
+    "neg_per_epoch": 2048
+  },
+  "val_crops": {
+    "pos": 673,
+    "neg": 724
+  }
+}

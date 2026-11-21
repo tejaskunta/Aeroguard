@@ -3,8 +3,10 @@
 
 \paragraph{Why verify instead of classify}
 A compact classifier on a whole frame answers a question a clearance team cannot
-act on. On our data it also has almost nothing to learn from, because nearly
-every training image contains a mine (Table~\ref{tab:base}). The same network
+act on. On our data it also has few negatives to learn from, because nearly
+every training image contains a mine. Cutting images into tiles supplies
+negatives but still leaves an analyst searching more than half of each frame
+(Table~\ref{tab:base}). The same network
 applied to crops has a well-posed task, telling a mine from the things the
 detector confuses with mines, and plenty of examples of each. We use the base
 paper's recipe for the verifier because it is compact and already proven on
@@ -68,9 +70,9 @@ precision for the session-clustered \texttt{Jan} images; with sessions as units,
 the intervals of two of five seeds include zero.
 \item \textbf{Base-paper comparison.} We re-train the base paper's recipe on our
 data rather than test our pipeline on its thermal data, and the split's 20
-mine-free training images handicap any whole-image classifier. A tile-level
-classifier would be a stronger baseline for localisation and remains to be
-tested.
+mine-free training images handicap any whole-image classifier. Our tile variant
+is one way to localise with that classifier, not the strongest possible one;
+finer or sliding tiles would localise better at a higher cost.
 \item \textbf{System.} The bench Nano failed before the two-stage models were
 redeployed. There is no on-device latency, power or field measurement for them,
 and bench GNSS was simulated. The faster $512\times288$ input loses about three

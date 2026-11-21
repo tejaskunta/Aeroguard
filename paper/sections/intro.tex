@@ -54,10 +54,10 @@ object-level verifier trained with detector-mined hard negatives. Five-seed
 ablations show that protection is essential and that the mined negatives
 help (Sections~\ref{sec:method} and~\ref{sec:ablation}).
 \item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
-split. With only 20 mine-free training images, the whole-image classifier
-recognises at most one of the five mine-free test images, and its Grad-CAM
-energy is only weakly concentrated on the mine. Unlike it, both detection systems
-localise mines (Section~\ref{sec:basecmp}).
+split. The whole-image classifier gives no location, and its Grad-CAM energy is
+only weakly concentrated on the mine. A tile-level variant localises, but must
+flag 59\% of each frame to find 96\% of the mines, while the detectors' boxes
+cover about 2\% (Section~\ref{sec:basecmp}).
 \item \textbf{Evidence that two-stage beats single-stage detection under
 deployable threshold selection.} Against a single-stage detector matched to its
 validation recall, the two-stage pipeline lowers false positives per image by

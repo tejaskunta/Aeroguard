@@ -8,9 +8,10 @@ paper's own terms we also reduce them to image decisions (an image is positive i
 at least one box is kept). Object-level metrics exist only for our systems.
 
 Inputs (all committed, no GPU):
-  paper_results/baseline_mnv3/{A_224_seed0,AB_224_seed0..2}/metrics.json
+  paper_results/baseline_mnv3/{A_224_b64_seed0,AB_224_b64_seed0..2}/metrics.json  (batch 64, primary)
+  paper_results/baseline_mnv3/{A_224_seed0,AB_224_seed0..2}/metrics.json          (batch 32, sensitivity)
   paper_results/analysis/twostage_rule_a.json      (src/analysis/twostage_rule_a.py)
-  paper_results/gradcam/e6_summary.json            (src/gradcam/phase6_e6_headtohead.py)
+  paper_results/gradcam/e6_b64/e6_summary.json     (src/gradcam/phase6_e6_headtohead.py, batch-64 baseline)
 Outputs: paper_results/analysis/base_paper_comparison.{json,md}
 """
 from __future__ import annotations
@@ -49,10 +50,14 @@ def mean_sd(rows, k):
 
 
 def main():
-    base = {}
-    for tag in ("A_224_seed0", "AB_224_seed0", "AB_224_seed1", "AB_224_seed2"):
-        m = jload(PR / "baseline_mnv3" / tag / "metrics.json")["test"]["thr_recall_first"]
-        base[tag] = {**img_metrics(m["tp"], m["fp"], m["fn"], m["tn"]), "threshold": m["threshold"]}
+    # Primary: the base paper's batch size 64 (A_224_b64_*, AB_224_b64_*). The earlier
+    # batch-32 runs (A_224_seed0, AB_224_seed*) are kept as a sensitivity check.
+    base, base_b32 = {}, {}
+    for tags, dst in ((("A_224_b64_seed0", "AB_224_b64_seed0", "AB_224_b64_seed1", "AB_224_b64_seed2"), base),
+                      (("A_224_seed0", "AB_224_seed0", "AB_224_seed1", "AB_224_seed2"), base_b32)):
+        for tag in tags:
+            m = jload(PR / "baseline_mnv3" / tag / "metrics.json")["test"]["thr_recall_first"]
+            dst[tag] = {**img_metrics(m["tp"], m["fp"], m["fn"], m["tn"]), "threshold": m["threshold"]}
 
     ra = jload(OUT / "twostage_rule_a.json")
     ours = {"single_stage_B": [], "two_stage_C": []}
@@ -64,13 +69,19 @@ def main():
                         "fp_per_image": t["fp_per_image"]})
             ours[key].append(row)
 
-    e6 = jload(PR / "gradcam" / "e6_summary.json")
-    ab = [base[f"AB_224_seed{i}"] for i in range(3)]
+    e6 = jload(PR / "gradcam" / "e6_b64" / "e6_summary.json")
+    ab = [base[f"AB_224_b64_seed{i}"] for i in range(3)]
+    ab32 = [base_b32[f"AB_224_seed{i}"] for i in range(3)]
+    s0 = base["AB_224_b64_seed0"]
     summary = {
-        "test_images": base["AB_224_seed0"]["tp"] + base["AB_224_seed0"]["fp"]
-        + base["AB_224_seed0"]["fn"] + base["AB_224_seed0"]["tn"],
-        "test_negative_images": base["AB_224_seed0"]["fp"] + base["AB_224_seed0"]["tn"],
+        "test_images": s0["tp"] + s0["fp"] + s0["fn"] + s0["tn"],
+        "test_negative_images": s0["fp"] + s0["tn"],
+        "base_batch_size": 64,
         "base_AB_mean_sd": {k: mean_sd(ab, k) for k in ("accuracy", "balanced_accuracy", "kappa", "recall")},
+        "base_AB_max_tn": max(r["tn"] for r in ab),
+        "base_A_frozen": base["A_224_b64_seed0"],
+        "base_AB_b32_mean_sd": {k: mean_sd(ab32, k) for k in ("accuracy", "balanced_accuracy", "kappa", "recall")},
+        "base_AB_b32_max_tn": max(r["tn"] for r in ab32),
         "ours_two_stage_mean_sd": {k: mean_sd(ours["two_stage_C"], k) for k in
                                    ("accuracy", "balanced_accuracy", "kappa", "recall",
                                     "obj_precision", "obj_recall", "fp_per_image")},
@@ -84,7 +95,7 @@ def main():
         "gradcam_n_pairs": e6["n_pairs_both_positive"],
     }
     res = {"script": "src/analysis/base_paper_comparison.py", "summary": summary,
-           "base_paper_recipe": base, "ours": ours}
+           "base_paper_recipe": base, "base_paper_recipe_batch32": base_b32, "ours": ours}
     (OUT / "base_paper_comparison.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 
     f = lambda x: f"{x:.3f}"
@@ -94,8 +105,8 @@ def main():
          "exist only for detection-based systems.", "",
          "| system | thr (val) | img acc | img bal. acc | kappa | img recall | obj P | obj R | FP/img |",
          "|---|---|---|---|---|---|---|---|---|"]
-    for tag, m in base.items():
-        L.append(f"| base recipe {tag} | {m['threshold']:.3f} | {f(m['accuracy'])} | {f(m['balanced_accuracy'])} | "
+    for tag, m in list(base.items()) + list(base_b32.items()):
+        L.append(f"| base recipe {tag}{'' if 'b64' in tag else ' (batch 32)'} | {m['threshold']:.3f} | {f(m['accuracy'])} | {f(m['balanced_accuracy'])} | "
                  f"{f(m['kappa'])} | {f(m['recall'])} | n/a | n/a | n/a |")
     for key, label in (("single_stage_B", "YOLOv8s single-stage (B)"), ("two_stage_C", "two-stage (C)")):
         for r in ours[key]:
