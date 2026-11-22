@@ -1,0 +1,79 @@
+{
+ "script": "src/analysis/xsrc_scale.py",
+ "detector": "runs\\detect\\runs\\detect\\det_xsrc_A\\weights\\last.pt",
+ "b_conf": 0.305,
+ "rows": [
+  {
+   "grid": 1,
+   "median_mine_px_at_input": 16.492391457881414,
+   "conf_0.05": {
+    "recall": 0.0790011350737798,
+    "precision": 0.8083623693379791,
+    "fp_per_image": 0.17780172413793102,
+    "recall_Jan": 0.07336956521739131,
+    "recall_May": 0.079807941863483
+   },
+   "conf_0.305": {
+    "recall": 0.064472190692395,
+    "precision": 0.8685015290519877,
+    "fp_per_image": 0.09267241379310345,
+    "recall_Jan": 0.057065217391304345,
+    "recall_May": 0.06553335063586815
+   }
+  },
+  {
+   "grid": 2,
+   "median_mine_px_at_input": 32.98478291576283,
+   "conf_0.05": {
+    "recall": 0.10454029511918275,
+    "precision": 0.5992192582953806,
+    "fp_per_image": 0.6637931034482759,
+    "recall_Jan": 0.09601449275362318,
+    "recall_May": 0.10576174409551
+   },
+   "conf_0.305": {
+    "recall": 0.09091940976163451,
+    "precision": 0.6971279373368147,
+    "fp_per_image": 0.375,
+    "recall_Jan": 0.07880434782608696,
+    "recall_May": 0.09265507396833636
+   }
+  },
+  {
+   "grid": 3,
+   "median_mine_px_at_input": 49.477174373644246,
+   "conf_0.05": {
+    "recall": 0.15380249716231556,
+    "precision": 0.6293543892243382,
+    "fp_per_image": 0.8599137931034483,
+    "recall_Jan": 0.13768115942028986,
+    "recall_May": 0.15611212042564235
+   },
+   "conf_0.305": {
+    "recall": 0.13541430192962542,
+    "precision": 0.7305572565829761,
+    "fp_per_image": 0.47413793103448276,
+    "recall_Jan": 0.12228260869565218,
+    "recall_May": 0.13729561380742278
+   }
+  },
+  {
+   "grid": 4,
+   "median_mine_px_at_input": 65.96956583152566,
+   "conf_0.05": {
+    "recall": 0.211577752553916,
+    "precision": 0.6478971150503997,
+    "fp_per_image": 1.0915948275862069,
+    "recall_Jan": 0.18478260869565216,
+    "recall_May": 0.21541655852582403
+   },
+   "conf_0.305": {
+    "recall": 0.19069239500567536,
+    "precision": 0.7506702412868632,
+    "fp_per_image": 0.6012931034482759,
+    "recall_Jan": 0.16304347826086957,
+    "recall_May": 0.19465351674020243
+   }
+  }
+ ]
+}

@@ -534,8 +534,31 @@ B (\texttt{ds1}) & 471 & 0.767 / 0.961 / 0.304 & 0.766 / 0.949 / 0.301 & $-0.002
 
 In fold A recall stays below 0.09 even at confidence 0.005. The held-out mines
 span a median 16.5 pixels against 65.2 in the training sources' validation
-images, so the failure is mainly one of scale: the detector never saw mines that
-small. Fold B, whose held-out mines are larger than its training sources'
+images. To separate scale from appearance, we cut each held-out image into
+$n\times n$ tiles with 15\% overlap, upscale each to 640, add the full frame and
+merge with NMS (Table~\ref{tab:xscale}). At $n=4$ the mines reach training size,
+yet recall rises only from 0.06 to 0.19 at the fold's threshold: scale explains a
+small part of the failure, and the \texttt{Jan} and \texttt{May} mines and
+backgrounds look unlike anything in \texttt{ds0} and \texttt{ds1}.
+
+\begin{table}[h]
+\centering
+\caption{Fold A detector on the held-out \texttt{Jan}+\texttt{May} images,
+zoomed with $n\times n$ tiles. Source:
+\texttt{paper\_results/analysis/xsrc\_scale.json}.}
+\label{tab:xscale}
+\begin{tabular}{ccccc}
+\toprule
+Tiles & Median mine (px) & Recall @0.05 & Recall @0.305 & FP/img @0.305 \\
+\midrule
+$1\times1$ & 16 & 0.079 & 0.064 & 0.093 \\
+$2\times2$ & 33 & 0.105 & 0.091 & 0.375 \\
+$3\times3$ & 49 & 0.154 & 0.135 & 0.474 \\
+$4\times4$ & 66 & 0.212 & 0.191 & 0.601 \\
+\bottomrule
+\end{tabular}
+\end{table}
+ Fold B, whose held-out mines are larger than its training sources'
 (median 125.8 against 28.4 pixels), transfers well: recall 0.96 at 0.30 FP/img.
 In both folds the verifier changes almost nothing.
 
@@ -565,7 +588,8 @@ batch-64 baseline (Fig.~4 and the enrichment figures),
 \texttt{src/analysis/score\_fusion.py},
 \texttt{scripts/build\_gpu\_datasets.py}, \texttt{scripts/run\_queue3.sh} and
 \texttt{src/analysis/gpu\_improvements.py} (Tables~\ref{tab:hardneg} and
-\ref{tab:xsrc}), \texttt{scripts/fetch\_empty\_ground.py},
+\ref{tab:xsrc}), \texttt{src/analysis/xsrc\_scale.py} (Table~\ref{tab:xscale}),
+\texttt{scripts/fetch\_empty\_ground.py},
 \texttt{src/analysis/empty\_ground.py}, \texttt{scripts/run\_domain\_neg.sh} and
 \texttt{src/analysis/domain\_negatives.py} (Table~\ref{tab:ground}),
 \texttt{src/analysis/tiled\_inference.py} (Table~\ref{tab:tiled}). None needs

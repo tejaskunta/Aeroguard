@@ -69,7 +69,7 @@ The teacher has not yet named the journal. The paper is in IEEE two-column forma
 | "RGB cannot see buried mines; the base paper is thermal." | Stated in the scope note, the limitations, and the base-paper comparison. |
 | "No on-device latency or flight test." | Stated plainly. Laptop CPU timings, FLOPs and the host replay are given instead; the Jetson is no longer mentioned. |
 | "Your hard-negative single-stage detector beats your two-stage system." | On the main split, yes, and the paper says so; over 20 re-partitions it beats the old two-stage pipeline in only 43% of runs, and the verifier still helps the new detector in 73%. |
-| "Simulation says 16 px is fine, but fold A fails at 16.5 px." | Addressed by the zoom test (Sec. VI-E): see `xsrc_scale.md`. |
+| "Simulation says 16 px is fine, but fold A fails at 16.5 px." | Zoom test: tiling the held-out images 4x4 brings mines to training size (66 px) but recall only reaches 0.19-0.21, so the failure is appearance shift, not scale; altitude guidance is limited to mine types seen in training. |
 
 ## 5. Cover-letter template
 

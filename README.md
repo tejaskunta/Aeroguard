@@ -29,7 +29,7 @@ format) and `paper/supplement.pdf`. Submission notes:
 | Detector re-trained with hard negatives (seeds 0-2) | single-stage FP/img | main split 0.96->0.12, 1.14->0.29, 0.65->0.12; but over 20 re-partitions below the old detector in only 63% of runs and below the old two-stage in 43% | `paper_results/analysis/{gpu_improvements,hardneg_matched}.md` |
 | Mine-free public drone imagery (483 images, frozen thresholds) | FP/img B / C | grass 0.65 / 0.68, soil 0.12 / 0.08 | `paper_results/analysis/empty_ground.md` |
 | Verifier + mine-free negatives from half of those sites | grass FP/img on the other half | 0.50 -> 0.44, test recall unchanged | `paper_results/analysis/domain_negatives.md` |
-| Strict cross-source split | recall | held-out Jan+May 0.06 (mines 16.5 px vs 65 px in training); held-out ds1 0.96; verifier neutral in both | `paper_results/analysis/{gpu_improvements,xsrc_scale}.md` |
+| Strict cross-source split | recall | held-out Jan+May 0.06 (mines 16.5 px vs 65 px in training), only 0.19 when zoomed to training size (appearance, not scale); held-out ds1 0.96; verifier neutral in both | `paper_results/analysis/{gpu_improvements,xsrc_scale}.md` |
 | Boundary guard / learned fusion / tiling | see paper Table V | guard halves significant losses (post hoc); fusion beats B not C; tiling helps only very small mines | `paper_results/analysis/{guard_veto,score_fusion,tiled_inference}.md` |
 | Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 (batch 64) | 86x vs 1.9x | `paper_results/gradcam/e6_b64/e6_summary.json` |
 

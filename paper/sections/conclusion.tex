@@ -13,14 +13,12 @@ validation-selected operating points transfer, not from better ranking, it is
 concentrated in one source, and it disappears across sources and on mine-free
 grass. Training the detector on its own false positives halves false alarms at
 a fixed threshold, but its gain at the deployed recall is just as
-split-dependent. The base paper's recipe gives no location, and a tile variant
-flags 59\% of each frame. Around the model, AeroShield geotags with an error
+split-dependent. Around the model, AeroShield geotags with an error
 budget whose propagation is checked by simulation, lost none of 15{,}000
 detections under simulated network faults, and states how high to fly for a
-given mine size. Next steps are latency and power on embedded hardware,
-flight trials with RTK GNSS to check the altitude and geotag figures, mine-free
-negatives from the target terrain, and a thermal variant for shallow buried
-mines.
+given mine size. Next steps are embedded latency and power, flight trials
+with RTK GNSS, mine-free negatives from the target terrain, and a thermal
+variant for shallow buried mines.
 
 \section*{Data and Code Availability}
 Images are not redistributed because the source licences were not recorded; the

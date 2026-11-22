@@ -264,31 +264,28 @@ Table~\ref{tab:improve} lists further changes, each re-selected on validation
 with the same rule (details in Supplement Tables S11--S15). On the detector
 side, we re-trained YOLOv8s with the same recipe on a training list that repeats
 the 1{,}899 training images on which the seed-0 epoch-20 checkpoint made false
-positives and adds 580 mined false-positive crops as background images; no
-validation or test image enters the list. At a fixed confidence of 0.05 the new
-detectors cut \texttt{Jan} false alarms by a third to two thirds on both
-validation and test, at equal recall. On the main split, single-stage false
-positives fall by \hnrel{} (\hnrange{}), almost all on the ten \texttt{Jan} test
-images, and the verifier then removes only \hnver{} more. The re-partitions
-temper both readings. At the re-selected operating point the new detector has
-fewer false positives than the original in \hnrpB{} of runs and fewer than the
-original two-stage pipeline in only \hnrpC{}: near the recall ceiling, a slightly
-lower maximum recall forces a much lower threshold. The verifier still lowers
-false positives on top of it in \hnrpV{}\hnmatch{}. Detector hard negatives
-help, but at 0.97 recall neither they nor the verifier give a guaranteed gain.
+positives and adds 580 mined false-positive crops as background images. At a
+fixed confidence of 0.05 the new detectors cut \texttt{Jan} false alarms by a
+third to two thirds on validation and test at equal recall. On the main split,
+single-stage false positives fall by \hnrel{} (\hnrange{}), almost all on the
+ten \texttt{Jan} test images, and the verifier removes only \hnver{} more. Over
+the re-partitions, the re-selected new detector has fewer false positives than
+the original in \hnrpB{} of runs and than the original two-stage pipeline in only
+\hnrpC{}: a slightly lower maximum recall forces a much lower threshold. The
+verifier still helps it in \hnrpV{}\hnmatch{}.
 
 Mine-free ground is the main data gap of the test set, which has five mine-free
 images. On 483 public mine-free drone images (grassland at about 12\,m
 \citep{rumexdrone2026} and a bare-soil cotton field at 5\,m
 \citep{krestenitis2022cofly}), the frozen pipelines raise 0.65--0.68 false alarms
-per image on grass, mostly round flower heads, stones and leaves that the
-verifier accepts, and 0.08--0.12 on soil, where C is lower at four of five seeds.
+per image on grass (flower heads, stones, leaves) and 0.08--0.12 on soil, where C is lower at four of five seeds.
 Adding crops from half of the sites as verifier negatives cuts false alarms on the
 other grass sites by 13\%, with test recall unchanged; it does not remove them.
 In a strict cross-source split, a pipeline trained only on \texttt{ds0} and
 \texttt{ds1} finds 6\% of the mines in the 928 \texttt{Jan} and \texttt{May}
-images. Their median mine spans 16.5 pixels against 65 in the training sources,
-so this is the size limit above more than a terrain failure\xsrcB{}
+images. Their mines are four times smaller than in training (16.5 against 65
+pixels), but zooming them to training size with $4\times4$ tiles lifts recall
+only to 0.21, so the failure is mostly appearance, not scale\xsrcB{}
 
 \begin{table}[t]
 \centering
