@@ -183,12 +183,15 @@ def _read_gt(label_path, w, h):
 
 
 def build_records(yolo_weights, cls_weights, images_dir, labels_dir, conf=0.05, pad=0.2,
-                  imgsz=640, crop_size=224, device=None, save_crops=None):
+                  imgsz=640, crop_size=224, device=None, save_crops=None, proposer=None,
+                  names=None):
     """Model glue: YOLO proposals + MobileNetV3-Large crop scores.
 
     Uses the shared constructor and normalisation path (plan §Phase 5.2 /
     ground rule 10): mnv3_shared.build_mnv3_large + mnv3_shared.preprocess_uint8.
     pad=0.2 matches the training-crop rule (20% context).
+    proposer(yolo, img, conf, imgsz, device) -> (boxes Nx4, confs N) replaces the single
+    full-frame YOLO call when given (e.g. tiled inference); names restricts the images.
     """
     import cv2
     import torch
@@ -204,7 +207,8 @@ def build_records(yolo_weights, cls_weights, images_dir, labels_dir, conf=0.05, 
     clf.eval().to(device)
 
     exts = (".jpg", ".jpeg", ".png", ".bmp")
-    names = sorted(f for f in os.listdir(images_dir) if f.lower().endswith(exts))
+    if names is None:
+        names = sorted(f for f in os.listdir(images_dir) if f.lower().endswith(exts))
     if save_crops:
         os.makedirs(save_crops, exist_ok=True)
     records = []
@@ -212,9 +216,12 @@ def build_records(yolo_weights, cls_weights, images_dir, labels_dir, conf=0.05, 
         img = cv2.imread(os.path.join(images_dir, name))
         h, w = img.shape[:2]
         gt = _read_gt(os.path.join(labels_dir, os.path.splitext(name)[0] + ".txt"), w, h)
-        res = yolo.predict(img, conf=conf, imgsz=imgsz, verbose=False)[0]
-        boxes = res.boxes.xyxy.cpu().numpy() if len(res.boxes) else np.zeros((0, 4))
-        confs = res.boxes.conf.cpu().numpy() if len(res.boxes) else np.zeros(0)
+        if proposer is not None:
+            boxes, confs = proposer(yolo, img, conf, imgsz, device)
+        else:
+            res = yolo.predict(img, conf=conf, imgsz=imgsz, verbose=False, device=device)[0]
+            boxes = res.boxes.xyxy.cpu().numpy() if len(res.boxes) else np.zeros((0, 4))
+            confs = res.boxes.conf.cpu().numpy() if len(res.boxes) else np.zeros(0)
         crops = []
         for (x1, y1, x2, y2) in boxes:
             bw, bh = x2 - x1, y2 - y1

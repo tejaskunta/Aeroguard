@@ -1,10 +1,12 @@
 \documentclass[journal,onecolumn]{IEEEtran}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \setcounter{secnumdepth}{2}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 
 \begin{document}
 \title{Supplementary Material for\\
@@ -17,6 +19,21 @@ All numbers are produced by committed scripts from saved per-image predictions;
 the script and output file are named under each table. Test set: 189 images,
 253 boxes. $P$/$R$ are box precision and recall at IoU 0.5; FP/img is false
 positives per image.
+
+\section{Operating points}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/twostage_operating_points.pdf}
+\caption{False positives per image vs.\ box recall on test for each detector
+seed. The lines trace every threshold of the single-stage detector and of the
+two-stage family at the chosen $(c_0,\pi)$. They use test labels and are shown
+only for context. The markers are the deployed, validation-selected points B
+and C. Near the deployed recall, the single-stage curve lies at or below the
+two-stage curve for four of five seeds. The gain comes from where validation
+selection places each system, not from a better ranking.}
+\label{fig:oppoints}
+\end{figure}
 
 \section{Original protocol (fixed $c_0=0.05$)}
 The first protocol fed stage 2 with proposals at a fixed confidence $0.05$ for
@@ -260,6 +277,217 @@ above zero in 6\%, the median reduction is 30\% (interquartile range 15--53\%),
 the mean recall change is $-0.27$ points (worst $-2.8$), and averaged over seeds
 C wins in 19 of 20 splits.
 
+\section{Degraded images}
+
+\begin{table}[h]
+\centering
+\caption{Evaluated pipelines (five seeds) on degraded test images, thresholds frozen
+from clean validation: motion blur (9-pixel horizontal kernel), JPEG quality 30,
+half exposure, Gaussian noise ($\sigma=10$ grey levels). ``CI $<0$'': seeds whose
+paired image-bootstrap interval of C$-$B in FP/img lies below zero. Source:
+\texttt{paper\_results/analysis/corruption\_robustness.json}.}
+\label{tab:corruption}
+\begin{tabular}{lcccccc}
+\toprule
+Degradation & C fewer FP & CI $<0$ & Recall B & Recall C & FP/img B & FP/img C \\
+\midrule
+None (Table~III) & 5/5 & 5/5 & 0.975 & 0.967 & 0.720 & 0.402 \\
+Motion blur & 5/5 & 4/5 & 0.653 & 0.640 & 0.252 & 0.098 \\
+JPEG $q=30$ & 5/5 & 5/5 & 0.949 & 0.945 & 0.612 & 0.249 \\
+Half exposure & 5/5 & 5/5 & 0.968 & 0.964 & 0.415 & 0.221 \\
+Noise $\sigma=10$ & 5/5 & 5/5 & 0.962 & 0.957 & 0.719 & 0.326 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A guard against a degenerate verifier threshold}
+
+The selection-free seed~3 failure (main text, selection-free replication) chose
+$\tau=0.01$, the bottom of the search grid. We tested two post-hoc fallbacks to
+single-stage, applied on validation only. A veto-share rule (fall back if $\tau$
+removes fewer than 10\% of the borderline validation proposals) does not catch
+seed~3, whose $\tau=0.01$ still removes 22\%, and slightly lowers the win rate. A
+boundary rule (fall back if $\tau$ lands on either edge of its grid, 0.01 or 1.0)
+does.
+
+\begin{table}[h]
+\centering
+\caption{Effect of the boundary rule over the 20 grouped re-partitions (100
+seed--split runs per model set). Source:
+\texttt{paper\_results/analysis/guard\_veto.json}.}
+\label{tab:guard}
+\begin{tabular}{lccccc}
+\toprule
+Model set & Rule & Fallbacks & C fewer FP & C sig.\ worse & Median reduction \\
+\midrule
+Evaluated & none & 0 & 78\% & 13\% & 30\% \\
+Evaluated & boundary & 9 & 75\% & 9\% & 30\% \\
+Selection-free & none & 0 & 84\% & 6\% & 30\% \\
+Selection-free & boundary & 8 & 81\% & 3\% & 30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the main split the boundary rule changes nothing for the evaluated models and
+turns selection-free seed~3 into a fallback, leaving four wins and no significant
+loss. It trades about three points of wins for halving the significant losses.
+Because it was designed after seeing seed~3, we report it as a safeguard, not as
+part of the headline result.
+
+\section{Learned score fusion}
+
+Instead of rule~(1), a logistic regression on validation proposals with features
+$(\mathrm{logit}\,s, \mathrm{logit}\,p, \mathrm{logit}\,s\cdot\mathrm{logit}\,p)$
+gives a fused score, thresholded under the same recall budget (arm F). F has fewer
+false positives than its recall-matched single-stage baseline at 5/5 evaluated and
+4/5 selection-free seeds, and in 75\% of the selection-free re-partitions (7\%
+significantly worse). It does not beat the protected rule: against C, F is
+significantly worse in 55\% of re-partitions and better in 16\%, although it
+avoids the seed-3 failure (0.344 against 0.651 FP/img). The hand-written protected
+rule is therefore not the weak point of the pipeline. Source:
+\texttt{paper\_results/analysis/score\_fusion.json}.
+
+\section{Detector-side hard negatives}
+
+The detector was re-trained with the main recipe (YOLOv8s, 75 epochs, batch 8,
+640 pixels, patience 20, final weights) on a training list that repeats the
+training images on which the epoch-20 checkpoint of that seed made false
+positives and adds the mined false-positive crops as background images (5{,}806
+entries, 1{,}899 repeats, 580 background crops; no validation or test image, and
+no image identical to one). It is paired with the same seed's selection-free
+verifier, which was trained on the old detector's crops, and compared with the
+selection-free pipeline of that seed under the same rule.
+
+\begin{table}[h]
+\centering
+\caption{Hard-negative detector vs.\ selection-free pipeline, same seed.
+Source: \texttt{paper\_results/analysis/gpu\_improvements.json}.}
+\label{tab:hardneg}
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{2}{c}{B: single-stage $P$ / $R$ / FP} & \multicolumn{2}{c}{C: two-stage $P$ / $R$ / FP} & \multicolumn{2}{c}{C$-$B FP/img} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Seed & base & hard neg. & base & hard neg. & base & hard neg. \\
+\midrule
+0 & 0.576 / 0.976 / 0.963 & 0.919 / 0.984 / 0.116 & 0.688 / 0.968 / 0.587 & 0.961 / 0.972 / 0.053 & $-0.376$ & $-0.063$ \\
+1 & 0.533 / 0.976 / 1.143 & 0.818 / 0.976 / 0.291 & 0.590 / 0.980 / 0.910 & 0.818 / 0.960 / 0.286 & $-0.233$ & $-0.005$ \\
+%HNROW2
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mine-free ground from public imagery}
+
+The test set has five mine-free images. We therefore ran the five
+selection-free pipelines, thresholds frozen from our validation set, on 483
+mine-free drone images from two CC BY 4.0 collections, resized to 640 pixels
+on the long side: 300 grassland images at about 12\,m from RumexDrone
+(doi:10.5281/zenodo.18662099) and 183 images of early-season cotton on bare
+soil at 5\,m from CoFly-WeedDB (doi:10.5281/zenodo.6697343). Every kept box is a
+false positive. On grass, most of C's false alarms are accepted by the verifier
+(seed 0: 337 of 370): dandelion heads, round stones and round leaves.
+
+To test whether such data helps, each collection was split in two (RumexDrone by
+site: Halden, Wallenwil and T\"anikon flights vs.\ the other sites; CoFly-WeedDB
+by the first and second half of its frames). Every detector proposal ($s\ge0.02$)
+on the first half was added to that seed's verifier training negatives (seed 4:
+212 grass and 43 soil crops), the verifier was re-trained with the
+selection-free recipe, and the rule was re-selected on our validation set.
+
+\begin{table}[h]
+\centering
+\caption{Top: mine-free public imagery, frozen thresholds, mean over five seeds.
+Bottom: verifier with mine-free negatives from the first halves; FP/img of C on
+the held-out halves and recall on our test set. Sources:
+\texttt{paper\_results/analysis/\{empty\_ground,domain\_negatives\}.json}.}
+\label{tab:ground}
+\begin{tabular}{lcccccc}
+\toprule
+Collection & Images & FP/img B & FP/img C & Images with alarm B / C & C lower (seeds) & CI excl.\ 0 \\
+\midrule
+RumexDrone (grass) & 300 & 0.651 & 0.677 & 29\% / 28\% & 3/5 & 1/5 \\
+CoFly-WeedDB (soil) & 183 & 0.123 & 0.079 & 8\% / 5\% & 4/5 & 2/5 \\
+\midrule
+ & Seed & \multicolumn{2}{c}{Held-out grass C FP/img} & Held-out soil C FP/img & \multicolumn{2}{c}{Test recall C} \\
+ & & base & + negatives & base / + neg. & base & + neg. \\
+\midrule
+ & 0 & 0.368 & 0.298 & 0.043 / 0.054 & 0.968 & 0.972 \\
+ & 1 & 1.474 & 1.281 & 0.250 / 0.120 & 0.980 & 0.972 \\
+ & 2 & 0.184 & 0.202 & 0.054 / 0.054 & 0.972 & 0.980 \\
+ & 3 & 0.281 & 0.263 & 0.054 / 0.054 & 0.988 & 0.988 \\
+ & 4 & 0.211 & 0.149 & 0.043 / 0.022 & 0.968 & 0.968 \\
+ & mean & 0.504 & 0.439 & 0.089 / 0.061 & 0.975 & 0.976 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The added negatives lower false alarms on the held-out grass sites at four of
+five seeds (13\% on average) without changing test recall. The two-stage
+advantage on our test set changes from $-0.15$ to $-0.10$ FP/img on average, and
+seed 3 still fails.
+
+\section{Tiled inference}
+
+The detector runs on the full frame and on four overlapping tiles (60\% of each
+side), each resized to 640 pixels; boxes are merged with NMS and the verifier
+scores the merged proposals. Thresholds are re-selected on tiled validation
+records (seeds 0--2).
+
+\begin{table}[h]
+\centering
+\caption{Tiled vs.\ plain inference for C. Rows 1--3: real test set (20 test
+mines are smaller than 16 pixels). Rows 4--9: simulated altitude, shrink factor
+$s$. Source: \texttt{paper\_results/analysis/tiled\_inference.json}.}
+\label{tab:tiled}
+\begin{tabular}{cccccc}
+\toprule
+Seed & Test images & Recall plain / tiled & Recall $<$16\,px plain / tiled & FP/img plain / tiled & C$-$B FP/img plain / tiled \\
+\midrule
+0 & real & 0.968 / 0.968 & 0.75 / 0.75 & 0.587 / 0.862 & $-0.376$ / $-0.529$ \\
+1 & real & 0.968 / 0.972 & 0.75 / 0.80 & 0.556 / 0.683 & $-0.646$ / $-1.037$ \\
+2 & real & 0.960 / 0.960 & 0.70 / 0.70 & 0.233 / 0.598 & $-0.101$ / $+0.000$ \\
+0 & $s=0.5$ & 0.909 / 0.909 & & 0.175 / 0.254 & \\
+0 & $s=0.35$ & 0.688 / 0.810 & & 0.249 / 0.222 & \\
+1 & $s=0.5$ & 0.897 / 0.921 & & 0.206 / 0.265 & \\
+1 & $s=0.35$ & 0.628 / 0.775 & & 0.286 / 0.159 & \\
+2 & $s=0.5$ & 0.877 / 0.905 & & 0.026 / 0.132 & \\
+2 & $s=0.35$ & 0.589 / 0.755 & & 0.074 / 0.095 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tiling pays when mines are very small (shrink 0.35: recall $+0.12$ to $+0.17$)
+and costs false alarms at the original scale, where few mines are that small.
+
+\section{Strict cross-source split}
+
+Fold A trains the detector and its own-crop verifier (fixed 30 epochs) on
+\texttt{ds0} and \texttt{ds1} only (3{,}031 training and 139 validation images)
+and tests once on all 928 \texttt{Jan} and \texttt{May} images. Fold B trains on
+\texttt{ds0}, \texttt{Jan} and \texttt{May} and tests on the 471 \texttt{ds1}
+images.
+
+\begin{table}[h]
+\centering
+\caption{Strict cross-source split, one seed, thresholds selected on the
+training sources' validation images. Source:
+\texttt{paper\_results/analysis/gpu\_improvements.json}.}
+\label{tab:xsrc}
+\begin{tabular}{lccccc}
+\toprule
+Fold (test) & Images & B $P$ / $R$ / FP & C $P$ / $R$ / FP & C$-$B FP/img [95\% CI] & Median mine (px) \\
+\midrule
+A (\texttt{Jan}+\texttt{May}) & 928 & 0.869 / 0.064 / 0.093 & 0.874 / 0.064 / 0.087 & $-0.005$ [$-0.011$, $-0.001$] & 16.5 vs.\ 65.2 \\
+%XSRCROWB
+\bottomrule
+\end{tabular}
+\end{table}
+
+In fold A recall stays below 0.09 even at confidence 0.005. The held-out mines
+span a median 16.5 pixels against 65.2 in the training sources' validation
+images, so the failure is mainly one of scale: the detector never saw mines that
+small.
+
 \section{Reproduction}
 \begingroup\sloppy
 Each table is regenerated by: \texttt{src/analysis/twostage\_rule\_a.py}
@@ -278,8 +506,18 @@ Table~IV),
 batch-64 baseline (Fig.~4 and the enrichment figures),
 \texttt{src/evaluation/compute\_cost.py} and the AeroShield
 \texttt{scripts/replay\_twostage.py} (main-text Table~V),
-\texttt{src/reporting/make\_twostage\_figure.py} (main-text Fig.~5),
-\texttt{scripts/export\_stage2\_onnx.py} (verifier export and parity). None needs
+\texttt{src/reporting/make\_twostage\_figure.py} (Fig.~S1),
+\texttt{scripts/export\_stage2\_onnx.py} (verifier export and parity),
+\texttt{src/analysis/\{recall\_by\_size,altitude\_sim\}.py} (main-text Fig.~5),
+\texttt{src/analysis/corruption\_robustness.py} (Table~\ref{tab:corruption}),
+\texttt{src/analysis/guard\_veto.py} (Table~\ref{tab:guard}),
+\texttt{src/analysis/score\_fusion.py},
+\texttt{scripts/build\_gpu\_datasets.py}, \texttt{scripts/run\_queue3.sh} and
+\texttt{src/analysis/gpu\_improvements.py} (Tables~\ref{tab:hardneg} and
+\ref{tab:xsrc}), \texttt{scripts/fetch\_empty\_ground.py},
+\texttt{src/analysis/empty\_ground.py}, \texttt{scripts/run\_domain\_neg.sh} and
+\texttt{src/analysis/domain\_negatives.py} (Table~\ref{tab:ground}),
+\texttt{src/analysis/tiled\_inference.py} (Table~\ref{tab:tiled}). None needs
 the GPU except the export, the replay and the model training in
 \texttt{run\_indep\_models.sh}.\par\endgroup
 \end{document}

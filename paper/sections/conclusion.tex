@@ -1,42 +1,31 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-AeroShield turns a whole-image MobileNetV3 landmine classifier into an
-object-level verifier behind a YOLOv8s detector. It protects confident
-detections and learns from the detector's own mistakes. We evaluated it on a
-leakage-audited split with validation-selected thresholds and five seeds.
-Against a single-stage detector matched to its validation recall, the two-stage
-pipeline lowers false positives per image by \fpredrel{} on every seed, at a mean
-recall cost of 0.8 points (at most 1.2). Over 20 grouped re-partitions of the
-evaluation images it still has fewer false positives in \rpwin{} of runs, with a
-median reduction of \rpmedrel{}, though it is significantly worse in \rpworse{}.
-A replication that selects no checkpoint on validation wins at four of five
-seeds.
-The gain lies in how validation-selected operating points transfer to test, not
-in better ranking. The base paper's recipe,
-re-trained on the same data, gives no location, its saliency is only weakly
-concentrated on the mine, and a tile-level variant must flag 59\% of each frame
-to find 96\% of the mines. The verifier is
-integrated into an onboard pipeline with geotagging, store-and-forward uplink
-and human review, and a host replay closely reproduces the evaluated model.
-Next steps are:
-\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
-\item a guard that also rejects configurations in which the verifier is
-effectively disabled, the failure seen at seed~3;
-\item measuring on-device latency and power on a working Nano;
-\item flight trials with real GNSS;
-\item a thermal variant to reach shallow buried mines.
-\end{itemize}
+AeroShield turns a whole-image MobileNetV3 landmine classifier into a protected
+crop verifier behind a YOLOv8s detector. On a leakage-audited split with
+validation-selected thresholds, it lowers false positives per image by
+\fpredrel{} against a recall-matched single-stage detector at all five seeds
+(four of five without validation-selected checkpoints) and has fewer in
+\rpwin{} of 100 grouped re-partitions. Its recall cost, under one point, falls
+entirely on mines smaller than 16 pixels. The gain comes from how
+validation-selected operating points transfer, not from better ranking, and
+training the detector on its own false positives is the larger lever
+(\hnrel{} fewer false alarms), after which the verifier adds little. The base
+paper's recipe gives no location, and a tile variant flags 59\% of each frame.
+Around the model, AeroShield geotags with a validated error budget, lost none of
+15{,}000 detections under injected network faults, and states how high to fly
+for a given mine size. Next steps are latency and power on embedded hardware,
+flight trials with RTK GNSS to check the altitude and geotag figures, mine-free
+negatives from the target terrain, and a thermal variant for shallow buried
+mines.
 
 \section*{Data and Code Availability}
 Images are not redistributed because the source licences were not recorded. The
 split manifest (SHA-256 \texttt{\manifestsum\ldots}),
-audit files (including the 30 removed evaluation images with the rule that
-removed each), all weights, ONNX exports with hashes, and the scripts that produce
-every reported number are released with the paper. The weights follow the
-upstream Ultralytics AGPL-3.0 licence.
+audit files, weights (AGPL-3.0, as Ultralytics), ONNX exports and the scripts
+behind every number are released with the paper.
 
 \section*{Use of AI Tools}
 AI-assisted tools were used for code review, analysis scripting and language
-editing. The authors designed the study, checked every reported number against
-the released scripts and outputs, and take full responsibility for the content.
+editing. The authors designed the study, checked every number against the
+released outputs, and take full responsibility for the content.

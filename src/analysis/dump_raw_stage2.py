@@ -27,6 +27,7 @@ def main() -> int:
     ap.add_argument("--pad", type=float, default=0.2)
     ap.add_argument("--crop-size", type=int, default=224)
     ap.add_argument("--splits", default="valid,test")
+    ap.add_argument("--data", default=str(DATA), help="dataset root with <split>/images and <split>/labels")
     ap.add_argument("--imgsz", default="640",
                     help="detector input: 640, or H,W such as 288,512 (deployed rectangle)")
     args = ap.parse_args()
@@ -34,8 +35,9 @@ def main() -> int:
     outd.mkdir(parents=True, exist_ok=True)
     names = {"valid": "raw_preds_val.json", "test": "raw_preds_test.json"}
     for split in args.splits.split(","):
-        recs = ts.build_records(args.yolo, args.cls, str(DATA / split / "images"),
-                                str(DATA / split / "labels"), conf=args.conf,
+        data = Path(args.data)
+        recs = ts.build_records(args.yolo, args.cls, str(data / split / "images"),
+                                str(data / split / "labels"), conf=args.conf,
                                 pad=args.pad, crop_size=args.crop_size,
                                 imgsz=[int(v) for v in args.imgsz.split(",")] if "," in args.imgsz
                                 else int(args.imgsz))

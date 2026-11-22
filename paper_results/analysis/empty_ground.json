@@ -1,0 +1,185 @@
+{
+ "script": "src/analysis/empty_ground.py",
+ "rows": [
+  {
+   "dataset": "rumex",
+   "seed": 0,
+   "n_images": 300,
+   "B_fp_per_image": 1.0266666666666666,
+   "C_fp_per_image": 1.2333333333333334,
+   "B_images_with_alarm": 0.44,
+   "C_images_with_alarm": 0.4633333333333333,
+   "dFP": 0.20666666666666678,
+   "dFP_ci95": [
+    0.11,
+    0.30333333333333334
+   ]
+  },
+  {
+   "dataset": "rumex",
+   "seed": 1,
+   "n_images": 300,
+   "B_fp_per_image": 1.3033333333333332,
+   "C_fp_per_image": 1.2933333333333332,
+   "B_images_with_alarm": 0.46,
+   "C_images_with_alarm": 0.42,
+   "dFP": -0.010000000000000009,
+   "dFP_ci95": [
+    -0.12333333333333334,
+    0.10341666666666621
+   ]
+  },
+  {
+   "dataset": "rumex",
+   "seed": 2,
+   "n_images": 300,
+   "B_fp_per_image": 0.18666666666666668,
+   "C_fp_per_image": 0.19,
+   "B_images_with_alarm": 0.11,
+   "C_images_with_alarm": 0.11,
+   "dFP": 0.003333333333333327,
+   "dFP_ci95": [
+    -0.016666666666666666,
+    0.023333333333333334
+   ]
+  },
+  {
+   "dataset": "rumex",
+   "seed": 3,
+   "n_images": 300,
+   "B_fp_per_image": 0.44666666666666666,
+   "C_fp_per_image": 0.41,
+   "B_images_with_alarm": 0.2733333333333333,
+   "C_images_with_alarm": 0.25333333333333335,
+   "dFP": -0.03666666666666668,
+   "dFP_ci95": [
+    -0.08,
+    0.0033333333333333335
+   ]
+  },
+  {
+   "dataset": "rumex",
+   "seed": 4,
+   "n_images": 300,
+   "B_fp_per_image": 0.29,
+   "C_fp_per_image": 0.26,
+   "B_images_with_alarm": 0.17666666666666667,
+   "C_images_with_alarm": 0.15666666666666668,
+   "dFP": -0.02999999999999997,
+   "dFP_ci95": [
+    -0.06,
+    -0.0033333333333333335
+   ]
+  },
+  {
+   "dataset": "cofly",
+   "seed": 0,
+   "n_images": 183,
+   "B_fp_per_image": 0.10382513661202186,
+   "C_fp_per_image": 0.09289617486338798,
+   "B_images_with_alarm": 0.06557377049180328,
+   "C_images_with_alarm": 0.060109289617486336,
+   "dFP": -0.010928961748633878,
+   "dFP_ci95": [
+    -0.04371584699453552,
+    0.02185792349726776
+   ]
+  },
+  {
+   "dataset": "cofly",
+   "seed": 1,
+   "n_images": 183,
+   "B_fp_per_image": 0.30601092896174864,
+   "C_fp_per_image": 0.13114754098360656,
+   "B_images_with_alarm": 0.16939890710382513,
+   "C_images_with_alarm": 0.07103825136612021,
+   "dFP": -0.17486338797814208,
+   "dFP_ci95": [
+    -0.273224043715847,
+    -0.09289617486338798
+   ]
+  },
+  {
+   "dataset": "cofly",
+   "seed": 2,
+   "n_images": 183,
+   "B_fp_per_image": 0.0273224043715847,
+   "C_fp_per_image": 0.02185792349726776,
+   "B_images_with_alarm": 0.02185792349726776,
+   "C_images_with_alarm": 0.02185792349726776,
+   "dFP": -0.005464480874316939,
+   "dFP_ci95": [
+    -0.02185792349726776,
+    0.01092896174863388
+   ]
+  },
+  {
+   "dataset": "cofly",
+   "seed": 3,
+   "n_images": 183,
+   "B_fp_per_image": 0.0546448087431694,
+   "C_fp_per_image": 0.06557377049180328,
+   "B_images_with_alarm": 0.04918032786885246,
+   "C_images_with_alarm": 0.03278688524590164,
+   "dFP": 0.010928961748633885,
+   "dFP_ci95": [
+    -0.0273224043715847,
+    0.0546448087431694
+   ]
+  },
+  {
+   "dataset": "cofly",
+   "seed": 4,
+   "n_images": 183,
+   "B_fp_per_image": 0.12568306010928962,
+   "C_fp_per_image": 0.08196721311475409,
+   "B_images_with_alarm": 0.10382513661202186,
+   "C_images_with_alarm": 0.07103825136612021,
+   "dFP": -0.043715846994535526,
+   "dFP_ci95": [
+    -0.08196721311475409,
+    -0.01092896174863388
+   ]
+  }
+ ],
+ "summary": {
+  "rumex": {
+   "B_fp_per_image": 0.6506666666666667,
+   "C_fp_per_image": 0.6773333333333333,
+   "B_images_with_alarm": 0.292,
+   "C_images_with_alarm": 0.2806666666666667,
+   "C_fewer_fp_seeds": 3,
+   "C_fewer_ci_excl_zero": 1,
+   "n_images": 300
+  },
+  "cofly": {
+   "B_fp_per_image": 0.12349726775956285,
+   "C_fp_per_image": 0.07868852459016393,
+   "B_images_with_alarm": 0.0819672131147541,
+   "C_images_with_alarm": 0.051366120218579225,
+   "C_fewer_fp_seeds": 4,
+   "C_fewer_ci_excl_zero": 2,
+   "n_images": 183
+  }
+ },
+ "provenance": {
+  "rumex": {
+   "dataset": "RumexDrone Image Dataset",
+   "licence": "CC BY 4.0",
+   "doi": "10.5281/zenodo.18662099",
+   "citation": "Nasser, H.-R., Schrag, F. D., Anken, T., Sax, M. & Stoop, R. L. (2026). RumexDrone Image Dataset. Zenodo.",
+   "url": "https://zenodo.org/records/18662099/files/AGS_Multiple_Fields_Embeddings.tar.gz?download=1",
+   "stride": 2,
+   "files": null
+  },
+  "cofly": {
+   "dataset": "CoFly-WeedDB",
+   "licence": "CC BY 4.0",
+   "doi": "10.5281/zenodo.6697343",
+   "citation": "Krestenitis, M. et al. (2022). CoFly-WeedDB: A UAV image dataset for weed detection and species identification. Data in Brief, 108575.",
+   "url": "https://zenodo.org/records/6697343/files/CoFly-WeedDB.zip?download=1",
+   "stride": 2,
+   "files": null
+  }
+ }
+}

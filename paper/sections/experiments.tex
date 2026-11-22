@@ -60,15 +60,13 @@ Saliency points the same way (Fig.~\ref{fig:gradcam}). On 182 test images that
 both models call positive, we divide the share of Grad-CAM energy inside the mine
 box by the box's share of the image. The median of this enrichment is
 $\camyolo\times$ for the detector and $\cambase\times$ for the whole-image
-classifier, and the mean paired difference is $147$ [$125$, $170$]. The two maps
-differ in resolution: the detector's comes from stride-8 to stride-32 features at
-640 pixels, the classifier's from a $7\times7$ map at 224 pixels. A small box
-therefore caps the classifier's enrichment, and our own crop verifier, looking
-at mine-centred crops, scores only $2.13\times$. We read the result as the
-whole-image classifier's evidence being only weakly concentrated on the mine.
-This is consistent with it having learnt scene-level regularities from a
-training set in which almost every image contains a mine. Grad-CAM shows where a
-model looks, not whether it is right \citep{adebayo2018sanity}.
+classifier, and the mean paired difference is $147$ [$125$, $170$]. The
+classifier's $7\times7$ map at 224 pixels caps its enrichment on small boxes
+(our crop verifier scores only $2.13\times$), so we read the result only as its
+evidence being weakly concentrated on the mine, consistent with scene-level
+cues learnt from a training set in which almost every image has a mine.
+Grad-CAM shows where a model looks, not whether it is right
+\citep{adebayo2018sanity}.
 
 \begin{figure*}[t]
 \centering
@@ -105,7 +103,7 @@ whether the result depends on that imbalance.
 
 Under the original rule with a fixed $c_0=0.05$, C beat B at three seeds and was
 worse at two (seeds 2 and 4; Supplement Table~S1). Under the revised rule the
-direction is the same at all five seeds. Fig.~\ref{fig:oppoints} shows the
+direction is the same at all five seeds. Supplement Fig.~S1 shows the
 deployed points in context.
 
 \begin{table*}[t]
@@ -131,19 +129,6 @@ Seed & $c_0$ & $(\pi,\tau)$ & conf & $P$ / $R$ & FP/img & $P$ / $R$ & FP/img & $
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/twostage_operating_points.pdf}
-\caption{False positives per image vs.\ box recall on test for each detector
-seed. The lines trace every threshold of the single-stage detector and of the
-two-stage family at the chosen $(c_0,\pi)$. They use test labels and are shown
-only for context. The markers are the deployed, validation-selected points B
-and C. Near the deployed recall, the single-stage curve lies at or below the
-two-stage curve for four of five seeds. The gain comes from where validation
-selection places each system, not from a better ranking.}
-\label{fig:oppoints}
-\end{figure*}
-
 \paragraph{What the gain is and is not}
 Three checks bound the claim.
 (i)~\emph{Oracle.} If test labels chose the single-stage threshold at C's test
@@ -154,11 +139,9 @@ does not rank detections better. It gives a validation-selected operating point
 that transfers to test with fewer false alarms. In deployment, validation data
 are all one has for choosing thresholds, but the size of this transfer effect
 depends on how alike the validation and test sets are.
-(ii)~\emph{Classifier off.} Keeping only proposals with $s\ge\pi$, which drops
-every borderline box, is not admissible under the recall-first rule because it
-loses 2.4--3.8 recall points on validation. The trade on test is nevertheless
-worth stating. Compared with it, C recovers 3, 1, 0, 5 and 0 extra mines at the
-price of 99, 84, 10, 55 and 23 extra false positives at seeds 0--4.
+(ii)~\emph{Classifier off.} Keeping only proposals with $s\ge\pi$ loses
+2.4--3.8 recall points on validation, so the recall-first rule rejects it; on
+test, C recovers 0--5 more mines than it at 10--99 more false positives.
 (iii)~\emph{Near-duplicates.} On the strict 117-image subset of
 Section~\ref{sec:data}, C has fewer false positives than B on all five seeds,
 and recall is unchanged at four of them. The interval excludes zero at three
@@ -180,8 +163,7 @@ at most 3.2. The advantage is not universal. C is significantly worse in
 \rpworse{} of runs, six of these at seed~2, whose single-stage baseline is
 already the cleanest (C wins at 55\% of splits for seed~2, 75--95\% for the
 others; Supplement Table~S6). On the new-test images that come from the
-original test set, which never influenced any choice, C still has fewer false
-positives in 78\% of runs.
+original test set, C still has fewer false positives in 78\% of runs.
 
 \paragraph{Selection-free replication}
 The evaluated pipelines keep two choices made on the original validation
@@ -192,11 +174,10 @@ every seed, and a verifier trained on that seed's own crops for a fixed 30
 epochs, keeping the final weights. Seed~0 is unchanged, since its evaluated
 pipeline already used the final epochs. Under the same rule, C has fewer false
 positives than B at four of five seeds, by 20--54\%, and every one of those
-intervals excludes zero (Supplement Table~S9). Seed~3 fails. Selection sets
-$\tau=0.01$, so the verifier vetoes almost nothing, and C runs the detector at a
-lower threshold than B (0.045 against 0.13). On test it finds two more mines but
-has $+0.31$ [$+0.13$, $+0.51$] more false positives per image. The guard did not
-fall back, because this configuration had fewer false positives on validation.
+intervals excludes zero (Supplement Table~S9). Seed~3 fails: selection sets
+$\tau=0.01$, so the verifier vetoes little and C runs the detector lower than B
+(0.045 against 0.13), finding two more mines at $+0.31$ [$+0.13$, $+0.51$]
+FP/img; the guard did not fire because validation favoured this setting.
 Over the 20 re-partitions, the selection-free pipelines do better than the
 evaluated ones: C has fewer false positives in 84\% of runs and is
 significantly worse in 6\%, with a median reduction of 30\%, and it wins in 19
@@ -213,10 +194,8 @@ selection compensates with a very low $\tau$, and the pipeline beats
 single-stage at only one seed, with a mean of 1.41 false positives per image
 against 0.55 for the full pipeline. Without detector-mined hard negatives it
 wins at two seeds, and the mean rises to 0.77. At seed~3 all three variants
-fail, for the reason given above. Crop geometry matters less: in single-seed
-runs under the original rule, 160- or 320-pixel crops and 0\% or 40\% context
-changed precision by $-0.027$ to $+0.017$ against the 224-pixel, 20\%-context
-reference.
+fail, for the reason given above. Crop size (160--320 pixels) and context
+(0--40\%) changed precision by at most 0.03 in single-seed runs.
 
 \begin{table}[t]
 \centering
@@ -244,7 +223,94 @@ C beats B & 4 / 5 & 1 / 5 & 2 / 5 \\
 \end{tabular}}
 \end{table}
 
-\subsection{Deployment replay and cost}
+\subsection{Mine size, flight altitude and image quality}
+\label{sec:altitude}
+
+All of the verifier's recall cost falls on very small mines. Pooled over the five
+seeds, recall on test mines smaller than 16 pixels (square root of box area) is
+0.83 for B and 0.72 for C (C$-$B $-0.11$ [$-0.20$, $-0.04$]); in every larger
+size bin the two arms find the same mines, with recall of at least 0.97. To see
+how far this extends, we shrank the content of every test image by factors of
+0.75, 0.5, 0.35 and 0.25, as if flying higher, and scored both arms with their
+thresholds frozen from clean validation (Fig.~\ref{fig:altitude}). C keeps fewer
+false positives than B at every scale, and its recall stays within 0.03 of B's.
+Recall falls steeply below 16 pixels (0.93 at 16--24, 0.84 at 12--16 and 0.55 at
+8--12 pixels). Under AeroShield's pinhole model, a mine of diameter $D$ spans
+$D\,W/(2h\tan(\mathrm{HFOV}/2))$ pixels at altitude $h$. For its camera (HFOV
+62.2$^\circ$, 1280 pixels wide) the 16-pixel limit means flying no higher than
+\altlb{}\,m for a 12\,cm mine (2.7\,m for 8\,cm) when the frame is letterboxed to
+the $640\times640$ input, and twice as high when the full frame is cut into two
+640-pixel tiles. The simulation pads with grey and downsamples, so these limits
+are conservative; they should be checked in flight. The same frozen pipelines
+were run on degraded test images (motion blur, JPEG quality 30, half exposure,
+sensor noise). C has fewer false positives than B at all five seeds under every
+degradation, with recall within 0.013 of B, but motion blur cuts both arms' recall
+to 0.65 (Supplement Table~S10): blur, not compression or light, is the image
+problem to avoid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/altitude_envelope.pdf}
+\caption{Simulated altitude, five seeds, thresholds frozen from clean
+validation. Left: recall by mine size at the detector input, pooled over seeds
+and shrink factors. Right: false positives per image against the median mine
+size of each shrink factor.}
+\label{fig:altitude}
+\end{figure}
+
+\subsection{What else lowers false alarms}
+\label{sec:improve}
+
+Table~\ref{tab:improve} lists further changes, each re-selected on validation
+with the same rule (details in Supplement Tables S11--S15). The largest gain is on the
+detector side. We re-trained YOLOv8s with the same recipe on a training list
+that repeats the training images on which its epoch-20 checkpoint made false
+positives and adds the mined false-positive crops as background images; no
+validation or test image enters this list. Single-stage false positives per
+image fall by \hnrel{} at unchanged recall (\hnrange{}). The verifier, still
+trained on the old detector's crops, then removes only \hnver{} more: it matters
+most when the detector is weak, and hard negatives belong in the detector first.
+
+Mine-free ground is the main data gap of the test set, which has five mine-free
+images. On 483 public mine-free drone images (grassland at about 12\,m
+\citep{rumexdrone2026} and a bare-soil cotton field at 5\,m
+\citep{krestenitis2022cofly}), the frozen pipelines raise 0.65--0.68 false alarms
+per image on grass, mostly round flower heads, stones and leaves that the
+verifier accepts, and 0.08--0.12 on soil, where C is lower at four of five seeds.
+Adding crops from half of the sites as verifier negatives cuts false alarms on the
+other grass sites by 13\%, with test recall unchanged; it does not remove them.
+In a strict cross-source split, a pipeline trained only on \texttt{ds0} and
+\texttt{ds1} finds 6\% of the mines in the 928 \texttt{Jan} and \texttt{May}
+images. Their median mine spans 16.5 pixels against 65 in the training sources,
+so this is the size limit above more than a terrain failure\xsrcB{}
+
+\begin{table}[t]
+\centering
+\caption{Further changes and checks (Supplement Tables S11--S15). Each change is
+re-selected on validation; FP: false positives per image. The guard (fall back
+to single-stage if $\tau$ hits the edge of its grid) was designed after seeing
+seed~3 and is reported only as a safeguard.}
+\label{tab:improve}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.55cm}c>{\raggedright\arraybackslash}p{4.75cm}}
+\toprule
+Change & Seeds & Result on test \\
+\midrule
+Detector hard negatives & \hnseeds{} & B FP \hntab{}; recall within 0.01 \\
+Verifier + public mine-free negatives & 5 & FP on unseen grass sites 0.50$\to$0.44; test recall unchanged \\
+Boundary guard on $\tau$ & 5$\times$20 & C significantly worse in 6\%$\to$3\% of re-partitions; wins 84\%$\to$81\% \\
+Learned score fusion & 5$\times$20 & beats B in 75\% of re-partitions, worse than C in 55\% \\
+Full frame + 4 tiles & 3 & recall $<$16\,px: $+$0.00--0.05 on test, $+$0.12--0.17 at shrink 0.35; more FP on test \\
+\midrule
+\multicolumn{3}{l}{\emph{Checks without a change}} \\
+Mine-free ground (483 images) & 5 & FP B / C: grass 0.65 / 0.68, soil 0.12 / 0.08 \\
+Strict cross-source split & 1 & \xsrctab{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{System validation}
 \label{sec:deploy}
 
 To check that the onboard software runs the evaluated model, we replay
@@ -254,18 +320,11 @@ $640\times640$ the replay closely reproduces the evaluation pipeline: 244 true
 and 109 false positives against 245 and 111. It matches 89\% of the reference
 boxes at IoU 0.5, and 180 of the 189 images keep the same number of boxes. The
 residual differences come from letterboxing and NMS in OpenCV versus
-Ultralytics. At the Nano's $512\times288$ input, the mostly square test images
-are letterboxed to 288 pixels high. There, only 69\% of the reference boxes are
-matched, and recall falls to 0.933 with 0.31 false positives per image, below
-the 0.97 recall target. Re-selecting every threshold on validation at
-$512\times288$ does not fix this. The recall target cannot be reached on
-validation even at confidence 0.005, so the rule drives $c_0$ to that floor. The
-replay then reaches recall 0.929 with 1.54 false positives per image. The
-two-stage pipeline still beats its recall-matched single-stage baseline at that
-input on all five seeds, but the loss is in the detector's input size, not in
-its thresholds. AeroShield therefore defaults to the $640\times640$ input
-(a ``survey'' profile with the thresholds above) and keeps $512\times288$ only
-as a documented fast mode.
+Ultralytics. In the $512\times288$ fast mode, the mostly square test images
+are letterboxed to 288 pixels high, and recall falls to 0.933. Re-selecting the
+thresholds at that input does not help (recall 0.929 at 1.54 FP/img), because
+the mines fall below the 16-pixel limit of Section~\ref{sec:altitude}, so
+AeroShield defaults to $640\times640$.
 
 \begin{table}[t]
 \centering
@@ -287,16 +346,36 @@ Reference boxes matched & -- & 89\% & 69\% \\
 Crops scored / image & -- & 1.68 & 1.02 \\
 Detector GFLOPs & 28.4 & 28.4 & 10.2 \\
 Verifier share of compute & -- & 2.5\% & 4.3\% \\
+Detector, laptop CPU (ms) & -- & 60.0 & 22.4 \\
+Verifier added (ms/frame) & -- & 3.1 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Because only borderline proposals reach the verifier, its compute cost is small.
-A 224-pixel MobileNetV3 crop costs 0.43\,GFLOPs, against 28.4\,GFLOPs for the
-detector at 640 and 10.2 at $512\times288$, and it is paid only when a borderline
-box exists. FLOPs are not latency: small-batch classifier calls carry fixed
-overheads that FLOPs do not capture, and on-device timing needs the device. For
-context only, the earlier single-stage YOLOv8m build had daily median inference
-times of 250--688\,ms per call on the bench Nano. These were logged only on
-frames with a detection, with power mode unrecorded, and they are not a
-measurement of the models evaluated here.
+\paragraph{Cost} Only borderline proposals reach the verifier. A 224-pixel
+MobileNetV3 crop costs 0.43\,GFLOPs, against 28.4\,GFLOPs for the detector at
+640. On a laptop CPU with ONNX Runtime limited to four threads, the detector
+takes 60\,ms per frame at 640 and 22\,ms at $512\times288$ (median of 200 warm
+runs). The verifier takes 2.0\,ms for one crop and 3.5\,ms for two, so at the
+measured 1.68 crops per frame it adds about 3\,ms, or 5\% of the detector's
+time. These are laptop timings; an embedded board will be slower in absolute
+terms, but the verifier's share depends mainly on the two networks' relative
+cost.
+
+\paragraph{Geotagging} A Monte Carlo check (20{,}000 draws per altitude, AeroShield
+camera) perturbs the GNSS fix, relative altitude, heading and box centre by the
+module's default 1$\sigma$ errors and compares the resulting position error with
+the reported budget. Empirical and predicted RMS errors agree to within 0.3\% at
+every altitude from 3 to 30\,m, and 63\% and 98\% of errors fall within one and
+two times the reported value, as for a circular Gaussian. The budget is
+dominated by GNSS: at 10\,m with RTK-grade positioning it falls from 2.5 to
+0.4\,m. This validates the error propagation, not the sensor figures themselves.
+
+\paragraph{Uplink} We drove the real uplink client against an in-process fake
+server that drops requests, returns errors, loses acknowledgements, hangs, goes
+offline in bursts, refuses credentials for a stretch, and is restarted mid-run
+(three runs of 5{,}000 detections). The original client lost 273 of the 15{,}000
+detections: it dropped refused records, re-sent spooled ones only at the next
+start, and abandoned a send running at shutdown. After fixing these paths, none
+was lost: 14{,}929 reached the server and the 71 refused records were kept for an
+operator. Idempotent IDs absorbed 1{,}010 re-sends without a duplicate.

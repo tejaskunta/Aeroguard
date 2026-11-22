@@ -112,3 +112,11 @@ paper/*.blg
 # tile-level baseline images (regenerate with src/baseline/tile_baseline.py build)
 paper_results/tile_baseline/tiles/
 paper_results/stage2_indep/**/crops/**/*.jpg
+paper_results/altitude_sim/
+paper_results/corruption/
+paper_results/tiled/
+paper_results/empty_ground/
+paper_results/gpu_datasets/
+paper_results/domain_neg/
+paper_results/xsrc/*/crops/**/*.jpg
+paper_results/gpu_done/

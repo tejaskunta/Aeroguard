@@ -53,6 +53,9 @@ detection. It re-uses the base paper's compact MobileNetV3 recipe as a protected
 object-level verifier trained with detector-mined hard negatives. Five-seed
 ablations show that protection is essential and that the mined negatives
 help (Sections~\ref{sec:method} and~\ref{sec:ablation}).
+\item \textbf{A leakage audit of a public UAV landmine corpus} and a group-wise
+re-split, released with the audit files, so that later work on this corpus can
+be evaluated without train--test contamination (Section~\ref{sec:data}).
 \item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
 split. The whole-image classifier gives no location, and its Grad-CAM energy is
 only weakly concentrated on the mine. A tile-level variant localises, but must
@@ -64,16 +67,23 @@ validation recall, the two-stage pipeline lowers false positives per image by
 \fpredrel{} on all five detector seeds, with every image-bootstrap interval
 excluding zero (three of five when capture sessions are resampled as units).
 A replication that selects no checkpoint on validation wins at four of five
-seeds. The advantage survives re-drawing the split: over 20 grouped
-re-partitions of the evaluation images, the two-stage pipeline has fewer false
-positives in \rpwin{} of 100 seed--split runs, with a median reduction of
-\rpmedrel{}. We report the oracle, classifier-off, near-duplicate and per-source
-checks that bound this claim (Section~\ref{sec:twostage}).
-\item \textbf{The AeroShield onboard software.} The verifier is integrated into
-a Jetson Nano pipeline with geotagging, a store-and-forward uplink and a GIS
-dashboard with human review. A host replay of the onboard code closely
-reproduces the evaluated pipeline (Sections~\ref{sec:system}
-and~\ref{sec:deploy}).
+seeds. Over 20 grouped re-partitions, it has fewer false positives in \rpwin{}
+of 100 runs (median reduction \rpmedrel{}). The verifier costs no recall on mines of 16 pixels or more: every
+mine it loses is smaller (Section~\ref{sec:twostage}). Re-training the detector
+on its own false positives is the larger lever, removing \hnrel{} of them
+(Section~\ref{sec:improve}).
+\item \textbf{Flight-altitude guidance.} Shrinking the test images to simulate
+higher flight shows that recall holds above 0.9 down to \altpx{} pixels per mine
+and falls steeply below. With AeroShield's camera this means flying no higher than \altlb{}\,m
+for a 12\,cm mine at the $640\times640$ input, or \alttile{}\,m if the full frame
+is cut into $640$-pixel tiles (Section~\ref{sec:altitude}).
+\item \textbf{Tested, hardware-independent onboard software.} The verifier runs
+inside AeroShield's onboard module with geotagging, a store-and-forward uplink
+and a GIS dashboard with human review. A Monte Carlo check confirms the geotag
+error budget.
+Fault injection found three ways the uplink could lose detections; after the
+fix, none of 15{,}000 detections was lost under dropped links, lost
+acknowledgements and restarts (Sections~\ref{sec:system} and~\ref{sec:deploy}).
 \end{itemize}
 
 We are explicit about scope. A colour camera sees only surface mines, partially
@@ -83,6 +93,5 @@ detections: a single-stage threshold tuned on test labels has fewer false
 positives at four of five seeds (Section~\ref{sec:twostage}). The advantage is
 not universal: in \rpworse{} of the re-partitioned runs the two-stage pipeline is
 significantly worse. The stage-1 threshold rule was revised after a test-set
-failure, and we report both rules.
-Device latency and flight trials are not yet available
+failure, and we report both rules. No flight trial has been carried out yet
 (Section~\ref{sec:limits}).
