@@ -1,0 +1,7 @@
+{
+  "pos": 11089,
+  "neg_random_bg": 10335,
+  "neg_yolo_fp": 5374,
+  "neg_empty_image": 20,
+  "neg_total": 15729
+}

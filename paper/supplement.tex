@@ -478,7 +478,7 @@ training sources' validation images. Source:
 Fold (test) & Images & B $P$ / $R$ / FP & C $P$ / $R$ / FP & C$-$B FP/img [95\% CI] & Median mine (px) \\
 \midrule
 A (\texttt{Jan}+\texttt{May}) & 928 & 0.869 / 0.064 / 0.093 & 0.874 / 0.064 / 0.087 & $-0.005$ [$-0.011$, $-0.001$] & 16.5 vs.\ 65.2 \\
-%XSRCROWB
+B (\texttt{ds1}) & 471 & 0.767 / 0.961 / 0.304 & 0.766 / 0.949 / 0.301 & $-0.002$ [$-0.028$, $+0.023$] & 125.8 vs.\ 28.4 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -486,7 +486,10 @@ A (\texttt{Jan}+\texttt{May}) & 928 & 0.869 / 0.064 / 0.093 & 0.874 / 0.064 / 0.
 In fold A recall stays below 0.09 even at confidence 0.005. The held-out mines
 span a median 16.5 pixels against 65.2 in the training sources' validation
 images, so the failure is mainly one of scale: the detector never saw mines that
-small.
+small. Fold B, whose held-out mines are larger than its training sources'
+(median 125.8 against 28.4 pixels), transfers well: recall 0.96 at 0.30 FP/img.
+In both folds the verifier changes almost nothing, consistent with its gain
+depending on thresholds chosen on validation data from the test distribution.
 
 \section{Reproduction}
 \begingroup\sloppy
