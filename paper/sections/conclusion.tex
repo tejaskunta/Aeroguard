@@ -6,21 +6,26 @@ crop verifier behind a YOLOv8s detector. On a leakage-audited split with
 validation-selected thresholds, it lowers false positives per image by
 \fpredrel{} against a recall-matched single-stage detector at all five seeds
 (four of five without validation-selected checkpoints) and has fewer in
-\rpwin{} of 100 grouped re-partitions. Its recall cost, under one point, falls
-entirely on mines smaller than 16 pixels. The gain comes from how
-validation-selected operating points transfer, not from better ranking, and
-training the detector on its own false positives is the larger lever
-(\hnrel{} fewer false alarms), after which the verifier adds little. The base
-paper's recipe gives no location, and a tile variant flags 59\% of each frame.
-Around the model, AeroShield geotags with a validated error budget, lost none of
-15{,}000 detections under injected network faults, and states how high to fly
-for a given mine size. Next steps are latency and power on embedded hardware,
+\rpwin{} of 100 grouped re-partitions, with a recall cost under one point that
+falls entirely on mines smaller than 16 pixels. The verifier helps when
+validation resembles the survey: its gain comes from how
+validation-selected operating points transfer, not from better ranking, it is
+concentrated in one source, and it disappears across sources and on mine-free
+grass. Training the detector on its own false positives halves false alarms at
+a fixed threshold, but its gain at the deployed recall is just as
+split-dependent. The base paper's recipe gives no location, and a tile variant
+flags 59\% of each frame. Around the model, AeroShield geotags with an error
+budget whose propagation is checked by simulation, lost none of 15{,}000
+detections under simulated network faults, and states how high to fly for a
+given mine size. Next steps are latency and power on embedded hardware,
 flight trials with RTK GNSS to check the altitude and geotag figures, mine-free
 negatives from the target terrain, and a thermal variant for shallow buried
 mines.
 
 \section*{Data and Code Availability}
-Images are not redistributed because the source licences were not recorded. The
+Images are not redistributed because the source licences were not recorded; the
+manifest names each image's Roboflow export and base key, so holders of the
+exports can rebuild the split byte for byte. The
 split manifest (SHA-256 \texttt{\manifestsum\ldots}),
 audit files, weights (AGPL-3.0, as Ultralytics), ONNX exports and the scripts
 behind every number are released with the paper.

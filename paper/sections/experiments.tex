@@ -45,8 +45,8 @@ holding less than 10\% of any box.}
  & frozen (1) & full (3) & tiles (3) & 1-stage (5) & 2-stage (5) \\
 \midrule
 Localisation unit & -- & -- & 25\% of frame & box & box \\
-Image bal.\ acc. & 0.50 & $0.73\pm0.06$ & $0.79\pm0.10$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
-Image $\kappa$ & $0.00$ & $0.55\pm0.10$ & $0.44\pm0.12$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
+Image bal.\ acc.\ (5 neg.) & 0.50 & $0.73\pm0.06$ & $0.79\pm0.10$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
+Image $\kappa$ (5 neg.) & $0.00$ & $0.55\pm0.10$ & $0.44\pm0.12$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
 Image recall & 1.00 & $0.99\pm0.00$ & $0.97\pm0.00$ & $0.99\pm0.01$ & $0.99\pm0.01$ \\
 Box precision & -- & -- & -- & $0.66\pm0.11$ & $0.77\pm0.08$ \\
 Box recall & -- & -- & $0.955\pm0.002$ & $0.975\pm0.005$ & $0.967\pm0.007$ \\
@@ -175,9 +175,8 @@ epochs, keeping the final weights. Seed~0 is unchanged, since its evaluated
 pipeline already used the final epochs. Under the same rule, C has fewer false
 positives than B at four of five seeds, by 20--54\%, and every one of those
 intervals excludes zero (Supplement Table~S9). Seed~3 fails: selection sets
-$\tau=0.01$, so the verifier vetoes little and C runs the detector lower than B
-(0.045 against 0.13), finding two more mines at $+0.31$ [$+0.13$, $+0.51$]
-FP/img; the guard did not fire because validation favoured this setting.
+$\tau=0.01$, so the verifier vetoes little and C runs the detector lower than B,
+at $+0.31$ [$+0.13$, $+0.51$] FP/img; validation favoured this setting.
 Over the 20 re-partitions, the selection-free pipelines do better than the
 evaluated ones: C has fewer false positives in 84\% of runs and is
 significantly worse in 6\%, with a median reduction of 30\%, and it wins in 19
@@ -262,14 +261,21 @@ size of each shrink factor.}
 \label{sec:improve}
 
 Table~\ref{tab:improve} lists further changes, each re-selected on validation
-with the same rule (details in Supplement Tables S11--S15). The largest gain is on the
-detector side. We re-trained YOLOv8s with the same recipe on a training list
-that repeats the training images on which its epoch-20 checkpoint made false
-positives and adds the mined false-positive crops as background images; no
-validation or test image enters this list. Single-stage false positives per
-image fall by \hnrel{} at unchanged recall (\hnrange{}). The verifier, still
-trained on the old detector's crops, then removes only \hnver{} more: it matters
-most when the detector is weak, and hard negatives belong in the detector first.
+with the same rule (details in Supplement Tables S11--S15). On the detector
+side, we re-trained YOLOv8s with the same recipe on a training list that repeats
+the 1{,}899 training images on which the seed-0 epoch-20 checkpoint made false
+positives and adds 580 mined false-positive crops as background images; no
+validation or test image enters the list. At a fixed confidence of 0.05 the new
+detectors cut \texttt{Jan} false alarms by a third to two thirds on both
+validation and test, at equal recall. On the main split, single-stage false
+positives fall by \hnrel{} (\hnrange{}), almost all on the ten \texttt{Jan} test
+images, and the verifier then removes only \hnver{} more. The re-partitions
+temper both readings. At the re-selected operating point the new detector has
+fewer false positives than the original in \hnrpB{} of runs and fewer than the
+original two-stage pipeline in only \hnrpC{}: near the recall ceiling, a slightly
+lower maximum recall forces a much lower threshold. The verifier still lowers
+false positives on top of it in \hnrpV{}\hnmatch{}. Detector hard negatives
+help, but at 0.97 recall neither they nor the verifier give a guaranteed gain.
 
 Mine-free ground is the main data gap of the test set, which has five mine-free
 images. On 483 public mine-free drone images (grassland at about 12\,m
@@ -297,7 +303,7 @@ seed~3 and is reported only as a safeguard.}
 \toprule
 Change & Seeds & Result on test \\
 \midrule
-Detector hard negatives & \hnseeds{} & B FP \hntab{}; recall within 0.01 \\
+Detector hard negatives & \hnseeds{} & main split: B FP \hntab{}; re-partitions: below original B in \hnrpB{}, original C in \hnrpC{} \\
 Verifier + public mine-free negatives & 5 & FP on unseen grass sites 0.50$\to$0.44; test recall unchanged \\
 Boundary guard on $\tau$ & 5$\times$20 & C significantly worse in 6\%$\to$3\% of re-partitions; wins 84\%$\to$81\% \\
 Learned score fusion & 5$\times$20 & beats B in 75\% of re-partitions, worse than C in 55\% \\
@@ -352,24 +358,18 @@ Verifier added (ms/frame) & -- & 3.1 & -- \\
 \end{tabular}
 \end{table}
 
-\paragraph{Cost} Only borderline proposals reach the verifier. A 224-pixel
-MobileNetV3 crop costs 0.43\,GFLOPs, against 28.4\,GFLOPs for the detector at
-640. On a laptop CPU with ONNX Runtime limited to four threads, the detector
-takes 60\,ms per frame at 640 and 22\,ms at $512\times288$ (median of 200 warm
-runs). The verifier takes 2.0\,ms for one crop and 3.5\,ms for two, so at the
-measured 1.68 crops per frame it adds about 3\,ms, or 5\% of the detector's
-time. These are laptop timings; an embedded board will be slower in absolute
-terms, but the verifier's share depends mainly on the two networks' relative
-cost.
+\paragraph{Cost} On a laptop CPU (ONNX Runtime, four threads, median of 200
+warm runs) the detector takes 60\,ms per frame at 640; the verifier takes
+2.0\,ms per crop, so at 1.68 crops per frame it adds about 3\,ms (5\%). An
+embedded board will be slower, but this share depends mainly on the two
+networks' relative cost (0.43 against 28.4\,GFLOPs).
 
-\paragraph{Geotagging} A Monte Carlo check (20{,}000 draws per altitude, AeroShield
-camera) perturbs the GNSS fix, relative altitude, heading and box centre by the
-module's default 1$\sigma$ errors and compares the resulting position error with
-the reported budget. Empirical and predicted RMS errors agree to within 0.3\% at
-every altitude from 3 to 30\,m, and 63\% and 98\% of errors fall within one and
-two times the reported value, as for a circular Gaussian. The budget is
-dominated by GNSS: at 10\,m with RTK-grade positioning it falls from 2.5 to
-0.4\,m. This validates the error propagation, not the sensor figures themselves.
+\paragraph{Geotagging} A Monte Carlo check (20{,}000 draws per altitude) perturbs
+the GNSS fix, relative altitude, heading and box centre by the module's default
+1$\sigma$ errors. Empirical and reported RMS errors agree within 0.3\% from 3 to
+30\,m, with 63\% and 98\% of errors inside one and two times the reported value.
+GNSS dominates: at 10\,m, RTK-grade positioning cuts the budget from 2.5 to
+0.4\,m. This checks the propagation, not the sensor figures.
 
 \paragraph{Uplink} We drove the real uplink client against an in-process fake
 server that drops requests, returns errors, loses acknowledgements, hangs, goes

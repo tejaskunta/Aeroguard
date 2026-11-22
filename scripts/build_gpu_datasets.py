@@ -14,7 +14,7 @@ xsrc_A   -> paper_results/gpu_datasets/xsrc_A/      (strict cross-source, fold A
 xsrc_B   -> paper_results/gpu_datasets/xsrc_B/      (fold B)
     Train/valid from ds0 + Jan + May; test = every ds1 image.
 
-    python scripts/build_gpu_datasets.py hardneg|xsrc_A|xsrc_B
+    python scripts/build_gpu_datasets.py hardneg|randrep|xsrc_A|xsrc_B
 """
 import csv
 import random
@@ -73,6 +73,34 @@ def hardneg():
     print(f"hardneg: {n_train} train images incl. {len(hard)} duplicated hard images, + {len(bg)} background crops")
 
 
+def randrep():
+    """Control for hardneg: same list size, but the repeated train images are drawn at random
+    (same number) and the background images are random background crops (kind=random_bg),
+    not mined false positives. Isolates *which* images/crops are added from *how many*."""
+    dst = OUT / "randrep"
+    if dst.exists():
+        shutil.rmtree(dst)
+    for split in ("train", "valid", "test"):
+        for img in sorted((V2 / split / "images").iterdir()):
+            copy_pair(img, split, dst, split)
+    rows = list(csv.DictReader(open(ROOT / "paper_results/stage2/crops/manifest.csv", encoding="utf-8")))
+    n_hard = len({r["source_image"] for r in rows if r["split"] == "train" and r["kind"] == "yolo_fp"})
+    n_fp = len([r for r in rows if r["split"] == "train" and r["kind"] == "yolo_fp"])
+    rng = random.Random(1)
+    train = sorted((V2 / "train" / "images").iterdir())
+    for img in rng.sample(train, n_hard):
+        copy_pair(img, "train", dst, "train", new_name=f"{img.stem}__dup{img.suffix}")
+    n_train = len(list((dst / "train" / "images").iterdir()))
+    cap = min(int(0.10 * n_train), n_fp)
+    bg_rows = [r for r in rows if r["split"] == "train" and r["kind"] == "random_bg"]
+    for i, r in enumerate(rng.sample(bg_rows, cap)):
+        p = Path(r["path"])
+        shutil.copy2(p, dst / "train" / "images" / f"bgrand_{i:05d}{p.suffix}")
+        (dst / "train" / "labels" / f"bgrand_{i:05d}.txt").write_text("")
+    yaml(dst)
+    print(f"randrep: {n_train} train images incl. {n_hard} random duplicates, + {cap} random background crops")
+
+
 def xsrc(fold: str, test_sources):
     dst = OUT / f"xsrc_{fold}"
     if dst.exists():
@@ -95,6 +123,6 @@ def xsrc(fold: str, test_sources):
 
 
 if __name__ == "__main__":
-    {"hardneg": hardneg,
+    {"hardneg": hardneg, "randrep": randrep,
      "xsrc_A": lambda: xsrc("A", {"Jan_lwir", "May_lwir"}),
      "xsrc_B": lambda: xsrc("B", {"ds1"})}[sys.argv[1]]()

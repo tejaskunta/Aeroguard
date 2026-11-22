@@ -85,11 +85,12 @@ confident detection, and its cost grows only with the number of doubtful boxes.
 All thresholds are fixed on the validation split before the test set is scored.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 \item $c_0$ is the detector's own recall-first deploy confidence, selected on
-that detector's validation predictions with a target box recall of 0.97.
-\item For each $\pi\in\{0.4,0.6,0.8,\infty\}$, $\tau$ is the largest value whose
-validation recall stays within 0.5 percentage points of stage 1 alone at $c_0$.
-The pair with the lowest validation false positives per image (FP/img) is
-chosen.
+that detector's validation predictions with a target box recall of 0.97
+(searched in steps of 0.005).
+\item For each $\pi\in\{0.4,0.6,0.8,\infty\}$, $\tau$ is the largest value on a
+0.01 grid whose validation recall stays within 0.5 percentage points of stage 1
+alone at $c_0$. The pair with the lowest validation false positives per image
+(FP/img) is chosen; $\pi=0.4$, the lowest value, won at every seed.
 \item \emph{Guard}: if that pair does not lower validation FP/img, stage 2 is
 switched off. The guard was introduced with the revised rule described below
 and did not fire under it. Under the original rule, validation already

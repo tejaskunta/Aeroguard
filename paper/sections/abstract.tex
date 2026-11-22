@@ -1,24 +1,24 @@
 \begin{abstract}
-Drone landmine surveys produce false alarms that analysts must review
-individually. A recent drone study classifies whole thermal images with a
-MobileNetV3, but a whole-image decision cannot be geotagged or reject
-false alarms within a frame. We present AeroShield, a two-stage
-detect-then-verify pipeline for colour drone images. A YOLOv8s detector proposes
-boxes; a MobileNetV3 crop verifier, trained on the detector's own false
-positives, re-scores only borderline ones, and confident boxes bypass it. On a
-public corpus re-split group-wise to remove leakage, with every threshold chosen
-on validation and the single-stage baseline matched to the two-stage validation
-recall, the two-stage pipeline lowers false positives per image by 30--54\% at
-all five detector seeds (four of five without validation-selected checkpoints),
-at a mean recall cost of 0.8 points confined to mines under 16 pixels. Over 20
-grouped re-partitions it has fewer false positives in 78\% of 100 runs and is
-significantly worse in 13\%. The gain lies in how validation-selected thresholds
-transfer, not in better ranking; the stage-1 rule was revised after a test-set
-failure, and both rules are reported. Re-training the detector on its own false
-positives is the larger lever, removing \hnrel{} of them, after which the
-verifier adds little. The base paper's recipe gives no location, and a tile
-variant must flag 59\% of each frame. Around the model, AeroShield geotags with a
-validated error budget, lost none of 15{,}000 detections under injected network
-faults, and gives altitude limits per mine size; flight and on-device tests
+Drone landmine surveys produce false alarms that analysts must check.
+A recent drone study classifies whole thermal images with a
+MobileNetV3, but a whole-image decision cannot be geotagged or reject false
+alarms within a frame. We present AeroShield, a detect-then-verify pipeline for
+colour drone images: a YOLOv8s detector proposes boxes, and a MobileNetV3 crop
+verifier, trained on the detector's false positives, re-scores only
+borderline ones. On a public corpus re-split group-wise to remove leakage, with
+every threshold chosen on validation and the single-stage baseline matched to
+the two-stage validation recall, the verifier lowers false positives per image
+by 30--54\% at all five detector seeds (three of five when capture sessions are
+resampled), at a mean recall cost of 0.8 points confined to mines under 16
+pixels; most of the reduction comes from one 10-image source. Over 20 grouped
+re-partitions it has fewer false positives in 78\% of runs and is significantly
+worse in 13\%. The gain lies in how validation-selected thresholds transfer, not
+in better ranking, and it vanishes across sources and on mine-free grass.
+The stage-1 rule was revised after a test-set failure; both are reported.
+Re-training the detector on its own false positives halves false alarms at a
+fixed threshold, but at the deployed recall its gain is equally split-dependent.
+The base paper's recipe gives no location, and a tile variant flags 59\% of each
+frame. Its onboard software geotags with a simulation-checked error
+budget and lost no detections under simulated network faults; flight tests
 remain future work.
 \end{abstract}

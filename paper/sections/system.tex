@@ -65,7 +65,7 @@ the operating point ($c_0$, $\pi$, $\tau$) is set in code where it can be
 audited.
 Operating profiles are versioned in a configuration file: the default
 $640\times640$ input matches the resolution at which thresholds were selected,
-and a $512\times288$ fast mode (36\% of the pixels) trades about three recall
+and a $512\times288$ fast mode (36\% of the pixels) trades about four recall
 points for speed (Section~\ref{sec:deploy}). Repeated sightings of the same object within
 1.5\,m are suppressed.
 
@@ -90,10 +90,8 @@ matches the error of the full projection (Section~\ref{sec:deploy}).
 \paragraph{Link and ground station}
 Detections, image chips and 1\,Hz telemetry are posted to a REST API. When the
 link drops, records are spooled to disk and re-sent automatically once it
-returns. Client-side IDs make every re-send idempotent, so a record is stored
-once even when an acknowledgement is lost. Records the server refuses, for
-example after a key change, are kept on disk for an operator rather than
-dropped. The server stores
+returns. Client-side IDs make re-sends idempotent, and records the server
+refuses are kept for an operator. The server stores
 detections as PostGIS geography points, pushes them to the dashboard over
 WebSocket, and enforces scoped keys, so a drone key can write but not read.
 The dashboard shows the flight track, the camera footprint and detection pins

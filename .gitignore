@@ -120,3 +120,4 @@ paper_results/gpu_datasets/
 paper_results/domain_neg/
 paper_results/xsrc/*/crops/**/*.jpg
 paper_results/gpu_done/
+paper_results/xsrc/A/scale/

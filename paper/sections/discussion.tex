@@ -17,11 +17,11 @@ mines, especially in cluttered multi-mine scenes. Protection restricts it to the
 borderline band, where the detector's own confidence is least informative.
 Without protection, the pipeline beats the single-stage baseline at only one of
 five seeds. Without detector-mined hard negatives, it wins at two
-(Table~\ref{tab:ablation}). Hard negatives help most inside the detector:
-re-trained on its own false positives, it lost \hnrel{} of them, and the
-verifier then added little (Section~\ref{sec:improve}). Where the detector can
-be re-trained, that comes first; the verifier remains a cheap add-on for a weak
-or frozen detector.
+(Table~\ref{tab:ablation}). Hard negatives also help inside the detector,
+which then leaves the verifier little to do on the main split; across
+re-partitions, though, the verifier still helps the stronger detector more often
+than not (Section~\ref{sec:improve}). A practitioner should do both and keep
+the single-stage fallback.
 
 \paragraph{What the gain means}
 The two-stage pipeline does not rank detections better than the detector alone:
@@ -36,8 +36,10 @@ being surveyed, so this transfer behaviour is what an analyst's workload
 depends on, and it is exposed to the composition of the validation set. The 20
 re-drawn splits show that the advantage does not hinge on one lucky partition,
 but also that it is not guaranteed: with the cleanest single-stage detector, it
-won only about half the time. The single-stage fallback and a re-check on each
-new validation set are cheap safeguards.
+won only about half the time. It also needs validation data from the survey
+distribution: in both cross-source folds, where thresholds come from other
+sources, the verifier changed almost nothing. The single-stage fallback and a
+re-check on each new validation set are cheap safeguards.
 
 \subsection{Limitations}
 \label{sec:limits}
@@ -50,8 +52,9 @@ licences, simulated or uncertain mine types, and files mislabelled as thermal.
 The test set has only five mine-free images; mine-free ground is measured only
 on public imagery of other terrain, where grass yields 0.65 false alarms per
 image. A cross-source test fails on mines four times smaller than in training. One
-source (\texttt{Jan}, 10 test images) produces most false positives and
-dominates validation. \texttt{Jan} and \texttt{May} images contain marker pins, a
+source (\texttt{Jan}, 10 test images) produces most false positives, dominates
+validation, and carries most of both the verifier's and the detector hard
+negatives' gains. \texttt{Jan} and \texttt{May} images contain marker pins, a
 possible shortcut. A masking test argues against this for the
 verifier: blanking the object drops its acceptance of \texttt{Jan} true
 positives from 82\% to 3\%, blanking the context leaves 97\% (Supplement

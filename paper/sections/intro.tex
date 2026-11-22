@@ -69,15 +69,15 @@ excluding zero (three of five when capture sessions are resampled as units).
 A replication that selects no checkpoint on validation wins at four of five
 seeds. Over 20 grouped re-partitions, it has fewer false positives in \rpwin{}
 of 100 runs (median reduction \rpmedrel{}). The verifier costs no recall on mines of 16 pixels or more: every
-mine it loses is smaller (Section~\ref{sec:twostage}). Re-training the detector
-on its own false positives is the larger lever, removing \hnrel{} of them
-(Section~\ref{sec:improve}).
+mine it loses is smaller (Section~\ref{sec:twostage}). Detector-side hard negatives halve
+false alarms at a fixed threshold, but at the deployed recall their gain is
+split-dependent too (Section~\ref{sec:improve}).
 \item \textbf{Flight-altitude guidance.} Shrinking the test images to simulate
 higher flight shows that recall holds above 0.9 down to \altpx{} pixels per mine
 and falls steeply below. With AeroShield's camera this means flying no higher than \altlb{}\,m
 for a 12\,cm mine at the $640\times640$ input, or \alttile{}\,m if the full frame
 is cut into $640$-pixel tiles (Section~\ref{sec:altitude}).
-\item \textbf{Tested, hardware-independent onboard software.} The verifier runs
+\item \textbf{Onboard software, tested on a laptop.} The verifier runs
 inside AeroShield's onboard module with geotagging, a store-and-forward uplink
 and a GIS dashboard with human review. A Monte Carlo check confirms the geotag
 error budget.
@@ -86,12 +86,7 @@ fix, none of 15{,}000 detections was lost under dropped links, lost
 acknowledgements and restarts (Sections~\ref{sec:system} and~\ref{sec:deploy}).
 \end{itemize}
 
-We are explicit about scope. A colour camera sees only surface mines, partially
-exposed casings and surface indicators, not buried ordnance. Our gain is in the
-behaviour of validation-selected operating points, not a better ranking of
-detections: a single-stage threshold tuned on test labels has fewer false
-positives at four of five seeds (Section~\ref{sec:twostage}). The advantage is
-not universal: in \rpworse{} of the re-partitioned runs the two-stage pipeline is
-significantly worse. The stage-1 threshold rule was revised after a test-set
-failure, and we report both rules. No flight trial has been carried out yet
-(Section~\ref{sec:limits}).
+Scope: a colour camera sees only surface mines and indicators, not buried
+ordnance; the gain is in validation-selected operating points, not ranking, and
+is not universal; the stage-1 rule was revised after a test-set failure (both
+rules reported); and there has been no flight trial (Section~\ref{sec:limits}).

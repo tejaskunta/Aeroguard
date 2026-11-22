@@ -22,7 +22,15 @@ format) and `paper/supplement.pdf`. Submission notes:
 | Base-paper recipe (batch 64) vs tile variant vs detectors, same test split | localisation | whole-image: none (image kappa 0.55); tiles: 59% of each frame flagged for 95.5% of mines; detector boxes cover ~2% of the frame | `paper_results/analysis/base_paper_comparison.md`, `paper_results/tile_baseline/results.md` |
 | Selection-free replication (final-epoch detectors, own-crop verifiers, fixed 30 epochs) | FP/img lower | **4/5 seeds** (seed 3 significantly worse: tau=0.01 disables the verifier); re-partitions 84% of runs, 6% significantly worse | `paper_results/analysis/indep_pipelines.md` |
 | Same, strict near-duplicate-free subset (117 images) | FP/img lower | 5/5 seeds (CI excludes 0 at 3/5) | `paper_results/analysis/strict_subset_robustness.md` |
-| Base-paper recipe (whole-image MNv3) vs two-stage | image kappa | 0.16 vs 0.77 | `paper_results/analysis/base_paper_comparison.md` |
+| Base-paper recipe (whole-image MNv3, batch 64) vs two-stage | image kappa (5 negatives) | 0.55 vs 0.77 | `paper_results/analysis/base_paper_comparison.md` |
+| Recall by mine size (5 seeds pooled) | recall <16 px, B vs C | 0.83 vs 0.72; identical (>=0.97) for all larger bins | `paper_results/analysis/recall_by_size.md` |
+| Simulated altitude (shrink 0.75-0.25) | recall per px / FP | recall 0.93 at 16-24 px, 0.55 at 8-12 px; C fewer FP at every scale | `paper_results/analysis/altitude_sim.md` |
+| Image degradations (blur, JPEG 30, half exposure, noise) | C vs B FP/img | C lower at 5/5 seeds for every degradation; blur cuts recall to 0.65 | `paper_results/analysis/corruption_robustness.md` |
+| Detector re-trained with hard negatives (seeds 0-2) | single-stage FP/img | main split 0.96->0.12, 1.14->0.29, 0.65->0.12; but over 20 re-partitions below the old detector in only 63% of runs and below the old two-stage in 43% | `paper_results/analysis/{gpu_improvements,hardneg_matched}.md` |
+| Mine-free public drone imagery (483 images, frozen thresholds) | FP/img B / C | grass 0.65 / 0.68, soil 0.12 / 0.08 | `paper_results/analysis/empty_ground.md` |
+| Verifier + mine-free negatives from half of those sites | grass FP/img on the other half | 0.50 -> 0.44, test recall unchanged | `paper_results/analysis/domain_negatives.md` |
+| Strict cross-source split | recall | held-out Jan+May 0.06 (mines 16.5 px vs 65 px in training); held-out ds1 0.96; verifier neutral in both | `paper_results/analysis/{gpu_improvements,xsrc_scale}.md` |
+| Boundary guard / learned fusion / tiling | see paper Table V | guard halves significant losses (post hoc); fusion beats B not C; tiling helps only very small mines | `paper_results/analysis/{guard_veto,score_fusion,tiled_inference}.md` |
 | Grad-CAM in-box enrichment (median) | YOLO vs base-paper MNv3 (batch 64) | 86x vs 1.9x | `paper_results/gradcam/e6_b64/e6_summary.json` |
 
 A single-stage threshold tuned on test labels would match the two-stage pipeline

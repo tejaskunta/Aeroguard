@@ -60,14 +60,19 @@
 \newcommand{\hnrange}{0.96$\to$0.12, 1.14$\to$0.29 and 0.65$\to$0.12 at seeds 0--2}
 \newcommand{\hntab}{0.96$\to$0.12, 1.14$\to$0.29, 0.65$\to$0.12}
 \newcommand{\hnver}{0.06, 0.01 and $-0.01$ FP/img}
+% paper_results/analysis/hardneg_matched.json (20 re-partitions x seeds 0-2)
+\newcommand{\hnrpB}{63\%}
+\newcommand{\hnrpC}{43\%}
+\newcommand{\hnrpV}{73\% of runs (median 21\%; significantly worse in 13\%)}
+\newcommand{\hnmatch}{}
 \newcommand{\xsrcB}{; holding out \texttt{ds1} (median 126 pixels) instead gives recall 0.96. The verifier helps in neither fold.}
 \newcommand{\xsrctab}{held-out \texttt{Jan}/\texttt{May} (mines 4$\times$ smaller): recall 0.06; held-out \texttt{ds1}: recall 0.96, 0.30 FP; C$-$B $\approx0$ in both}
 
 \begin{document}
 
 \title{AeroShield: Two-Stage Detect-then-Verify\\
-Landmine Detection that Reduces False Alarms\\
-over Single-Stage Detection in UAV Imagery}
+Landmine Detection in UAV Imagery,\\
+and When the Verifier Helps}
 
 \ifanonymous
 \author{Anonymous Authors%
@@ -86,7 +91,7 @@ double-blind review.}}
 
 \begin{IEEEkeywords}
 Landmine detection, unmanned aerial vehicles, two-stage detection, false-positive
-reduction, YOLOv8, MobileNetV3, dataset leakage, edge deployment
+reduction, YOLOv8, MobileNetV3, dataset leakage, onboard software
 \end{IEEEkeywords}
 
 \input{sections/intro}

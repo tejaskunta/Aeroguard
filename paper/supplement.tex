@@ -10,8 +10,8 @@
 
 \begin{document}
 \title{Supplementary Material for\\
-``AeroShield: Two-Stage Detect-then-Verify Landmine Detection that Reduces
-False Alarms over Single-Stage Detection in UAV Imagery''}
+``AeroShield: Two-Stage Detect-then-Verify Landmine Detection in UAV Imagery,
+and When the Verifier Helps''}
 \author{}
 \maketitle
 
@@ -351,7 +351,7 @@ rule is therefore not the weak point of the pipeline. Source:
 
 The detector was re-trained with the main recipe (YOLOv8s, 75 epochs, batch 8,
 640 pixels, patience 20, final weights) on a training list that repeats the
-training images on which the epoch-20 checkpoint of that seed made false
+training images on which the seed-0 epoch-20 checkpoint made false
 positives and adds the mined false-positive crops as background images (5{,}806
 entries, 1{,}899 repeats, 580 background crops; no validation or test image, and
 no image identical to one). It is paired with the same seed's selection-free
@@ -372,6 +372,55 @@ Seed & base & hard neg. & base & hard neg. & base & hard neg. \\
 0 & 0.576 / 0.976 / 0.963 & 0.919 / 0.984 / 0.116 & 0.688 / 0.968 / 0.587 & 0.961 / 0.972 / 0.053 & $-0.376$ & $-0.063$ \\
 1 & 0.533 / 0.976 / 1.143 & 0.818 / 0.976 / 0.291 & 0.590 / 0.980 / 0.910 & 0.818 / 0.960 / 0.286 & $-0.233$ & $-0.005$ \\
 2 & 0.670 / 0.980 / 0.646 & 0.918 / 0.972 / 0.116 & 0.762 / 0.972 / 0.407 & 0.914 / 0.972 / 0.122 & $-0.238$ & $+0.005$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The repeated images over-represent the multi-mine sources: 68\% of the
+\texttt{May} and 64\% of the \texttt{Jan} training images are repeated, against
+44\% of \texttt{ds0} and 37\% of \texttt{ds1}. On the main split nearly the whole
+single-stage reduction is on the ten \texttt{Jan} test images (Table~\ref{tab:hnsrc}).
+At a fixed confidence of 0.05, the new detectors lower \texttt{Jan} false
+positives on validation (9.0, 8.2, 17.8 $\to$ 5.7, 4.2, 7.8 per image) and on test
+(15.3, 10.2, 19.7 $\to$ 4.7, 7.0, 9.6) at equal recall. Re-selected over the 20
+grouped re-partitions, the gain is far less consistent (Table~\ref{tab:hnrp}).
+The pooled 370 evaluation images explain why: the new detectors reach a slightly
+lower maximum recall (0.973--0.978 against 0.978--0.981), so at the 0.97 target
+their threshold drops to where false positives rise steeply.%HNMATCHTEXT%
+
+\begin{table}[h]
+\centering
+\caption{Single-stage FP/img by source on the main test split, selection-free
+detector $\to$ hard-negative detector (B, re-selected on validation). Source:
+\texttt{paper\_results/analysis/hardneg\_matched.json}.}
+\label{tab:hnsrc}
+\begin{tabular}{cccc}
+\toprule
+Seed & \texttt{Jan} (10 images) & \texttt{ds0} (151) & \texttt{ds1} (28) \\
+\midrule
+0 & 16.2 $\to$ 1.6 & 0.079 $\to$ 0.013 & 0.286 $\to$ 0.143 \\
+1 & 16.1 $\to$ 4.3 & 0.278 $\to$ 0.046 & 0.464 $\to$ 0.179 \\
+2 & 11.1 $\to$ 1.6 & 0.033 $\to$ 0.007 & 0.214 $\to$ 0.179 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Twenty grouped re-partitions $\times$ seeds 0--2 (60 runs), each re-selected
+on its validation half. Top: B vs C within each pipeline. Bottom: across
+pipelines on the same splits. Source:
+\texttt{paper\_results/analysis/hardneg\_matched.json}.}
+\label{tab:hnrp}
+\begin{tabular}{lccccc}
+\toprule
+Pipeline & C fewer FP & C sig.\ better & C sig.\ worse & Median reduction & Mean FP/img B / C \\
+\midrule
+Selection-free & 85\% & 78\% & 7\% & 38\% & 1.225 / 0.727 \\
+Hard-neg.\ detector, old verifier & 73\% & 60\% & 13\% & 21\% & 0.885 / 0.624 \\
+%HNMATCHROW%
+\midrule
+\multicolumn{6}{l}{Hard-negative B below selection-free B in 63\% of runs (median reduction 30\%), below selection-free C in 43\%.} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -488,8 +537,7 @@ span a median 16.5 pixels against 65.2 in the training sources' validation
 images, so the failure is mainly one of scale: the detector never saw mines that
 small. Fold B, whose held-out mines are larger than its training sources'
 (median 125.8 against 28.4 pixels), transfers well: recall 0.96 at 0.30 FP/img.
-In both folds the verifier changes almost nothing, consistent with its gain
-depending on thresholds chosen on validation data from the test distribution.
+In both folds the verifier changes almost nothing.
 
 \section{Reproduction}
 \begingroup\sloppy

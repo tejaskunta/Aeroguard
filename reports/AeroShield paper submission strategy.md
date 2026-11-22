@@ -1,6 +1,6 @@
 # AeroShield paper: submission strategy
 
-For the authors and their supervising teacher. Prepared 20 Nov 2026 with the rewritten manuscript (`paper/main.pdf`, 9 pages, IEEE journal format, plus `paper/supplement.pdf`).
+For the authors and their supervising teacher. Prepared 20 Nov 2026; updated 22 Nov 2026 after the improvement experiments and a self-review (`paper/main.pdf`, 10 pages, IEEE journal format, plus `paper/supplement.pdf`).
 
 ## 1. What the paper now claims
 
@@ -13,6 +13,10 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 | With every threshold chosen on validation, the two-stage pipeline cuts false positives per image by **30–54% on all 5 seeds** against a single-stage detector matched to its *validation* recall, at a mean 0.8 (max 1.2) points of recall. | Paired-bootstrap CIs exclude zero on 5/5 seeds; seed-level mean -0.32 FP/img, t-interval [-0.58, -0.06]. | Table III, Fig. 5 |
 | The advantage survives re-drawing the val/test split: over 20 grouped, source-stratified re-partitions (100 seed-split runs, full validation-only re-selection each time), two-stage has fewer FP/img in **78%** of runs (CI excludes zero in 69%), median reduction **30%**; it is significantly *worse* in 13% (6 of 13 at seed 2). | `src/analysis/twostage_repartition.py`; checkpoints/verifier early stopping not re-selected. | Sec. VI-B 'Robustness to the split', Supp. Table S6 |
 | The result is stated with its limits. | A test-tuned single-stage threshold has *fewer* false positives on 4/5 seeds. The stage-1 rule was revised after a test failure (original rule: 3/5 seeds). Jan supplies most of the reduction (37–95%); without Jan it is small at 2 seeds. The classifier-off control is inadmissible under the recall rule. On a strict near-duplicate-free subset the direction holds on 5/5 seeds, with CIs excluding zero on 3/5. | Sec. VI-B, supplement |
+| The gain is fragile, and the paper says where. | It vanishes in both strict cross-source folds and on mine-free public grass imagery (C 0.68 vs B 0.65 FP/img). | Sec. VI-E, Supp. S12-S15 |
+| Detector-side hard negatives halve false alarms at a fixed threshold, but at the deployed 0.97 recall their gain is split-dependent. | Main split: single-stage FP/img 0.96->0.12, 1.14->0.29, 0.65->0.12. Over 20 re-partitions: below the old detector in 63% of runs, below the old two-stage pipeline in 43%; the verifier still helps the new detector in 73%. | Sec. VI-E, Supp. Tables S12-S13 |
+| Flight-altitude guidance and image-quality limits. | Recall by mine size (all the verifier's misses are <16 px); simulated altitude (16 px -> 4.0 m for a 12 cm mine with AeroShield's camera); blur is the damaging degradation. | Sec. VI-D, Fig. 5, Supp. S10 |
+| The system software is tested. | Uplink fault injection: 273 of 15,000 detections lost before the fix, 0 after; geotag budget matches Monte Carlo within 0.3%; 145 onboard + 93 backend tests; laptop CPU timings. No flight or embedded-board test. | Sec. V, VI-F |
 | The verifier is integrated into the AeroShield onboard code. | A host replay closely reproduces the evaluated pipeline (TP/FP 244/109 vs 245/111; 89% of boxes matched at 640, 69% at 512×288). The verifier adds 2.5% compute at 640 (4.3% at 512×288). | Sec. V, Table V |
 
 **Comparison with the base paper.** Heuschmid et al., *IEEE Access* 13:91777–91794, 2025, doi:10.1109/ACCESS.2025.3572196.
@@ -24,7 +28,7 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 
 1. **Author block.** In `paper/main.tex`, set `\anonymousfalse` and fill in names and affiliations, unless the venue uses double-blind review. Also fill the TODO author list in `CITATION.cff`.
 2. **Venue template.** If the teacher's venue has its own template, only `main.tex` changes. The sections are template-neutral.
-3. **Host GPU latency (optional, about 5 minutes).** `src/evaluation/twostage_latency.py` refused to run because the GPU was busy (Blender plus another Python process). Close them, then run `.venv/Scripts/python src/evaluation/twostage_latency.py`. Add the numbers only if you want a measured laptop timing next to the FLOPs figure. They are not Jetson numbers and must not be presented as such.
+3. **Title.** Changed on 22 Nov to "…in UAV Imagery, and When the Verifier Helps", because the paper's own results no longer support an unqualified "reduces false alarms over single-stage". Revert only if the matched-verifier experiment (below) shows a robust gain on the stronger detector.
 4. **Base-paper details.** Spend 15 minutes with the open-access IEEE PDF to confirm the recipe details used in Sec. IV-E: the last-50-layer fine-tune, batch size and augmentation. They currently come from the team's research plan, Appendix A.
 5. **AeroShield `jetson/live_detect.py`.** The new `--verifier/--protect/--tau` flags were added to this file, but it also has your own uncommitted changes. It was therefore left **uncommitted**: review it and commit it with your work.
 6. **Known gaps.**
@@ -35,14 +39,14 @@ The paper is about the **AeroShield two-stage detect-then-verify model** and the
 ### Experiments that would most strengthen the paper (from the independent review, not done today)
 1. ~~**Re-partition test.**~~ **Done** (2026-11-21): 78% of 100 runs favour two-stage, median -30% FP/img, 13% significantly worse. See `paper_results/analysis/twostage_repartition.md`. Selection-free replication also **done**: with final-epoch detectors and own-crop verifiers trained for a fixed 30 epochs (no checkpoint chosen on validation), two-stage wins at 4/5 seeds (seed 3 fails, significantly worse) and in 84% of re-partition runs (6% significantly worse). See `paper_results/analysis/indep_pipelines.md`.
 2. ~~**Tile-level base-paper baseline.**~~ **Done**: 3x3 overlapping tiles, 3 seeds. It reaches 95.5% mine coverage only by flagging 59% of each frame (detector boxes: ~2%). Also re-ran the whole-image recipe at the paper's true batch size 64: it now recognises 2-3 of 5 mine-free test images (kappa 0.55), so the paper no longer says it 'recognises almost none'; the comparison rests on localisation.
-3. **Cheaper false-positive fixes.** Retrain the detector with the mined false-positive crops as background images, and try score calibration (temperature/Platt) on val.
+3. ~~**Cheaper false-positive fixes.**~~ **Done** (22 Nov): detector hard negatives (3 seeds), learned score fusion, boundary guard, tiling, mine-free negatives for the verifier. Pending on the GPU: a verifier matched to the hard-negative detector and a random-repeat control (`scripts/run_queue4.sh`).
 4. ~~**Ablations at 3+ seeds under the revised rule.**~~ **Done**: five seeds, main-text Table IV.
 5. ~~**Session-cluster bootstrap and a pin-masking (shortcut) test.**~~ **Done**: Supplement Tables S7 and S8 (session CIs exclude zero at 3/5 seeds; the verifier does not use pins).
-6. **Strict cross-source re-split** instead of the post-hoc strict subset.
+6. ~~**Strict cross-source re-split**~~ **Done**: two folds; held-out Jan+May recall 0.06, held-out ds1 0.96; zoom test in `paper_results/analysis/xsrc_scale.md`.
 
 ## 3. Where to submit
 
-The teacher has not yet named the journal. The paper is in IEEE two-column format at 9 pages, which fits a 9–10-page limit.
+The teacher has not yet named the journal. The paper is in IEEE two-column format at 10 pages, which fits a 10-page limit.
 - **Before submitting anywhere:** check that the journal is indexed in **Scopus** or on the **UGC-CARE** list, to avoid predatory journals.
 - **Options worth suggesting if the teacher is open:**
   - **MDPI *Drones*:** UAV-focused, impact factor about 5.2, first decision in about 20 days, CHF 2,600 APC. Ask for a waiver before submitting.
@@ -63,7 +67,9 @@ The teacher has not yet named the journal. The paper is in IEEE two-column forma
 | "The test set is small (189 images, 5 negatives)." | Stated. Paired bootstrap per seed; image-level metrics are framed as weak, with box-level metrics as primary. |
 | "Is there leakage in your own split?" | The audit is described with its blind spot, and the probable missed pair is named. The strict-subset robustness check is reported. |
 | "RGB cannot see buried mines; the base paper is thermal." | Stated in the scope note, the limitations, and the base-paper comparison. |
-| "No on-device latency or flight test." | Stated plainly. FLOPs and the host replay are given instead, and the old Jetson numbers are labelled as a different model. |
+| "No on-device latency or flight test." | Stated plainly. Laptop CPU timings, FLOPs and the host replay are given instead; the Jetson is no longer mentioned. |
+| "Your hard-negative single-stage detector beats your two-stage system." | On the main split, yes, and the paper says so; over 20 re-partitions it beats the old two-stage pipeline in only 43% of runs, and the verifier still helps the new detector in 73%. |
+| "Simulation says 16 px is fine, but fold A fails at 16.5 px." | Addressed by the zoom test (Sec. VI-E): see `xsrc_scale.md`. |
 
 ## 5. Cover-letter template
 
