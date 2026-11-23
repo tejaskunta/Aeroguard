@@ -386,7 +386,21 @@ positives on validation (9.0, 8.2, 17.8 $\to$ 5.7, 4.2, 7.8 per image) and on te
 grouped re-partitions, the gain is far less consistent (Table~\ref{tab:hnrp}).
 The pooled 370 evaluation images explain why: the new detectors reach a slightly
 lower maximum recall (0.973--0.978 against 0.978--0.981), so at the 0.97 target
-their threshold drops to where false positives rise steeply.%HNMATCHTEXT%
+their threshold drops to where false positives rise steeply.
+
+A verifier matched to each new detector (crops mined by that detector's own
+epoch-20 checkpoint, the selection-free recipe of 30 epochs and final weights)
+does not restore the original gain. On the main split its C$-$B difference is
+$-0.048$ [$-0.106$, $0.000$], $+0.090$ [$+0.021$, $+0.190$] and $+0.005$
+[$-0.021$, $+0.032$] FP/img at seeds 0--2, against $-0.063$, $-0.005$ and
+$+0.005$ for the original verifier; over the re-partitions it is no better
+either (Table~\ref{tab:hnrp}). As a control for the repetition itself, a seed-0
+detector trained on a list of the same size, with 1{,}899 randomly chosen
+repeats and 580 random background crops, has 1.106 single-stage FP/img against
+0.963 for the original detector ($+0.143$ [$-0.206$, $+0.423$]) and 0.116 for the
+hard-negative detector ($-0.989$ [$-1.423$, $-0.598$] relative to the control),
+all at recall 0.976--0.984. Choosing the detector's own mistakes, not
+repetition, gives the reduction.
 
 \begin{table}[h]
 \centering
@@ -418,7 +432,7 @@ Pipeline & C fewer FP & C sig.\ better & C sig.\ worse & Median reduction & Mean
 \midrule
 Selection-free & 85\% & 78\% & 7\% & 38\% & 1.225 / 0.727 \\
 Hard-neg.\ detector, old verifier & 73\% & 60\% & 13\% & 21\% & 0.885 / 0.624 \\
-%HNMATCHROW%
+Hard-neg.\ detector, matched verifier & 67\% & 63\% & 13\% & 24\% & 0.923 / 0.648 \\
 \midrule
 \multicolumn{6}{l}{Hard-negative B below selection-free B in 63\% of runs (median reduction 30\%), below selection-free C in 43\%.} \\
 \bottomrule
@@ -589,6 +603,8 @@ batch-64 baseline (Fig.~4 and the enrichment figures),
 \texttt{scripts/build\_gpu\_datasets.py}, \texttt{scripts/run\_queue3.sh} and
 \texttt{src/analysis/gpu\_improvements.py} (Tables~\ref{tab:hardneg} and
 \ref{tab:xsrc}), \texttt{src/analysis/xsrc\_scale.py} (Table~\ref{tab:xscale}),
+\texttt{scripts/run\_queue4.sh} and \texttt{src/analysis/hardneg\_matched.py}
+(Tables~\ref{tab:hnsrc}--\ref{tab:hnrp}),
 \texttt{scripts/fetch\_empty\_ground.py},
 \texttt{src/analysis/empty\_ground.py}, \texttt{scripts/run\_domain\_neg.sh} and
 \texttt{src/analysis/domain\_negatives.py} (Table~\ref{tab:ground}),

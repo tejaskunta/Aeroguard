@@ -63,8 +63,9 @@
 % paper_results/analysis/hardneg_matched.json (20 re-partitions x seeds 0-2)
 \newcommand{\hnrpB}{63\%}
 \newcommand{\hnrpC}{43\%}
-\newcommand{\hnrpV}{73\% of runs (median 21\%; significantly worse in 13\%)}
-\newcommand{\hnmatch}{}
+\newcommand{\hnrpV}{73\% of runs (significantly worse in 13\%)}
+\newcommand{\hnmatch}{, and a verifier matched to it does no better (67\%). Random
+repeats do not help (1.11 against 0.96 FP/img), so the choice of hard negatives matters}
 \newcommand{\xsrcB}{; holding out \texttt{ds1} (median 126 pixels) instead gives recall 0.96. The verifier helps in neither fold.}
 \newcommand{\xsrctab}{held-out \texttt{Jan}/\texttt{May} (mines 4$\times$ smaller): recall 0.06, 0.21 zoomed to training size; held-out \texttt{ds1}: recall 0.96, 0.30 FP; C$-$B $-0.005$ and $-0.002$}
 
