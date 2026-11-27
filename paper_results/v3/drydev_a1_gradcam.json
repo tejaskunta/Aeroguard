@@ -1,0 +1,582 @@
+{
+ "half": "dev",
+ "models": [
+  "base_s0"
+ ],
+ "n": {
+  "false_alarms": 30,
+  "missed_mines": 30,
+  "detected_mines": 30
+ },
+ "results": {
+  "base_s0": {
+   "false_alarms": {
+    "n": 30,
+    "n_with_cam": 30,
+    "rows": [
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-161.jpg",
+      "inbox_share": 0.351598858833313,
+      "area_share": 0.0037630207370966673
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-16.jpg",
+      "inbox_share": 0.5972179174423218,
+      "area_share": 0.0029296875
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-288.jpg",
+      "inbox_share": 0.49402734637260437,
+      "area_share": 0.004082031082361937
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-352.jpg",
+      "inbox_share": 0.42532482743263245,
+      "area_share": 0.0016601562965661287
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-251.jpg",
+      "inbox_share": 0.41469547152519226,
+      "area_share": 0.005683593917638063
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-201.jpg",
+      "inbox_share": 0.30199912190437317,
+      "area_share": 0.0017382812220603228
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-28.jpg",
+      "inbox_share": 0.49081090092658997,
+      "area_share": 0.002581380307674408
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v36_ITA-v36-74.jpg",
+      "inbox_share": 0.7854087352752686,
+      "area_share": 0.10869140923023224
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-336.jpg",
+      "inbox_share": 0.37521862983703613,
+      "area_share": 0.0011621094308793545
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-400.jpg",
+      "inbox_share": 0.3805740475654602,
+      "area_share": 0.0027734374161809683
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-364.jpg",
+      "inbox_share": 0.4413999915122986,
+      "area_share": 0.0016178385121747851
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-81.jpg",
+      "inbox_share": 0.41354185342788696,
+      "area_share": 0.001259765587747097
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-372.jpg",
+      "inbox_share": 0.513846755027771,
+      "area_share": 0.002415364608168602
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00182.jpg",
+      "inbox_share": 0.4969688355922699,
+      "area_share": 0.0012369791511446238
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v10_ITA-v10-32.jpg",
+      "inbox_share": 0.6734731793403625,
+      "area_share": 0.022337239235639572
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-308.jpg",
+      "inbox_share": 0.37214672565460205,
+      "area_share": 0.002776692621409893
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-263.jpg",
+      "inbox_share": 0.48421260714530945,
+      "area_share": 0.0050455727614462376
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-141.jpg",
+      "inbox_share": 0.4824732840061188,
+      "area_share": 0.0027734374161809683
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-320.jpg",
+      "inbox_share": 0.44256556034088135,
+      "area_share": 0.0038216146640479565
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-348.jpg",
+      "inbox_share": 0.38809239864349365,
+      "area_share": 0.002548828022554517
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-267.jpg",
+      "inbox_share": 0.36975449323654175,
+      "area_share": 0.0013118489878252149
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-360.jpg",
+      "inbox_share": 0.3689393103122711,
+      "area_share": 0.0014192708767950535
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-271.jpg",
+      "inbox_share": 0.5136910080909729,
+      "area_share": 0.005058593582361937
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v36_ITA-v36-722.jpg",
+      "inbox_share": 0.5053179860115051,
+      "area_share": 0.0008333333535119891
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v36_ITA-v36-464.jpg",
+      "inbox_share": 0.7661187648773193,
+      "area_share": 0.06123046949505806
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-380.jpg",
+      "inbox_share": 0.43038246035575867,
+      "area_share": 0.004938151221722364
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-388.jpg",
+      "inbox_share": 0.3576439321041107,
+      "area_share": 0.0047851563431322575
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00026.jpg",
+      "inbox_share": 0.523890495300293,
+      "area_share": 0.0013020833721384406
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-20.jpg",
+      "inbox_share": 0.2610888183116913,
+      "area_share": 0.0021940104197710752
+     },
+     {
+      "set": "suland_iid",
+      "name": "suland_ITA-v2_ITA-v2-396.jpg",
+      "inbox_share": 0.5025938153266907,
+      "area_share": 0.005182291846722364
+     }
+    ],
+    "mean_inbox_share": 0.4641672710577647,
+    "mean_area_share": 0.008971788307341437,
+    "mean_ratio": 184.63055002849433
+   },
+   "missed_mines": {
+    "n": 30,
+    "n_with_cam": 30,
+    "rows": [
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00130.jpg",
+      "inbox_share": 0.601309061050415,
+      "area_share": 0.013671875
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00108.jpg",
+      "inbox_share": 0.642761766910553,
+      "area_share": 0.022115886211395264
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00000.jpg",
+      "inbox_share": 0.16613160073757172,
+      "area_share": 0.00045572916860692203
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00337.jpg",
+      "inbox_share": 0.6774229407310486,
+      "area_share": 0.011354167014360428
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00304.jpg",
+      "inbox_share": 0.17888402938842773,
+      "area_share": 0.001425781287252903
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00322.jpg",
+      "inbox_share": 0.6755567193031311,
+      "area_share": 0.004443359561264515
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00295.jpg",
+      "inbox_share": 0.48854172229766846,
+      "area_share": 0.011679687537252903
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00414.jpg",
+      "inbox_share": 0.40924954414367676,
+      "area_share": 0.016132812947034836
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00474.jpg",
+      "inbox_share": 0.7002503275871277,
+      "area_share": 0.01333007775247097
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00472.jpg",
+      "inbox_share": 0.3245711028575897,
+      "area_share": 0.014970703050494194
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00043.jpg",
+      "inbox_share": 0.8087226748466492,
+      "area_share": 0.02962239645421505
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00220.jpg",
+      "inbox_share": 0.6077054738998413,
+      "area_share": 0.011601562611758709
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00149.jpg",
+      "inbox_share": 0.5908074378967285,
+      "area_share": 0.02119140699505806
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00105.jpg",
+      "inbox_share": 0.2542056143283844,
+      "area_share": 0.0021679687779396772
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00024.jpg",
+      "inbox_share": 0.6130399703979492,
+      "area_share": 0.008981119841337204
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00316.jpg",
+      "inbox_share": 0.3993983864784241,
+      "area_share": 0.0038574219215661287
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00147.jpg",
+      "inbox_share": 0.5293689370155334,
+      "area_share": 0.028909504413604736
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00135.jpg",
+      "inbox_share": 0.3312315344810486,
+      "area_share": 0.002812500111758709
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00114.jpg",
+      "inbox_share": 0.7086324095726013,
+      "area_share": 0.04912760481238365
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00137.jpg",
+      "inbox_share": 0.4131619334220886,
+      "area_share": 0.0024218750186264515
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00262.jpg",
+      "inbox_share": 0.6335203051567078,
+      "area_share": 0.013007812201976776
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00008.jpg",
+      "inbox_share": 0.7490633726119995,
+      "area_share": 0.01713867112994194
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00062.jpg",
+      "inbox_share": 0.6557332873344421,
+      "area_share": 0.005924479104578495
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00212.jpg",
+      "inbox_share": 0.6580290198326111,
+      "area_share": 0.011318359524011612
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00183.jpg",
+      "inbox_share": 0.2326723039150238,
+      "area_share": 0.005830077920109034
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00428.jpg",
+      "inbox_share": 0.28768646717071533,
+      "area_share": 0.00390625
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00433.jpg",
+      "inbox_share": 0.5442547798156738,
+      "area_share": 0.020585937425494194
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00238.jpg",
+      "inbox_share": 0.5089926719665527,
+      "area_share": 0.024986978620290756
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00221.jpg",
+      "inbox_share": 0.3669455945491791,
+      "area_share": 0.013828124850988388
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00497.jpg",
+      "inbox_share": 0.7573206424713135,
+      "area_share": 0.01894531212747097
+     }
+    ],
+    "mean_inbox_share": 0.5171723877390225,
+    "mean_area_share": 0.013524848113108116,
+    "mean_ratio": 70.73268655163793
+   },
+   "detected_mines": {
+    "n": 30,
+    "n_with_cam": 30,
+    "rows": [
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00530.jpg",
+      "inbox_share": 0.6123303771018982,
+      "area_share": 0.00913085974752903
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00542.jpg",
+      "inbox_share": 0.49374109506607056,
+      "area_share": 0.00966796837747097
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00048.jpg",
+      "inbox_share": 0.6329500079154968,
+      "area_share": 0.024921875447034836
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00328.jpg",
+      "inbox_share": 0.6279269456863403,
+      "area_share": 0.008108723908662796
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00548.jpg",
+      "inbox_share": 0.4998384118080139,
+      "area_share": 0.007337239570915699
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00042.jpg",
+      "inbox_share": 0.39738959074020386,
+      "area_share": 0.0074707032181322575
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00249.jpg",
+      "inbox_share": 0.7172002196311951,
+      "area_share": 0.030625000596046448
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00071.jpg",
+      "inbox_share": 0.7093381881713867,
+      "area_share": 0.018307290971279144
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00305.jpg",
+      "inbox_share": 0.6367252469062805,
+      "area_share": 0.014348958618938923
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00104.jpg",
+      "inbox_share": 0.8578559756278992,
+      "area_share": 0.01113281212747097
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00334.jpg",
+      "inbox_share": 0.6270391345024109,
+      "area_share": 0.025205077603459358
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00081.jpg",
+      "inbox_share": 0.5967059135437012,
+      "area_share": 0.006562499795109034
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00334.jpg",
+      "inbox_share": 0.4554562270641327,
+      "area_share": 0.0025292967911809683
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00299.jpg",
+      "inbox_share": 0.6198134422302246,
+      "area_share": 0.015253906138241291
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00560.jpg",
+      "inbox_share": 0.7311179637908936,
+      "area_share": 0.02666015550494194
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00323.jpg",
+      "inbox_share": 0.661085844039917,
+      "area_share": 0.012919921427965164
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00237.jpg",
+      "inbox_share": 0.456339955329895,
+      "area_share": 0.006119791883975267
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00293.jpg",
+      "inbox_share": 0.6439250707626343,
+      "area_share": 0.011914062313735485
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00081.jpg",
+      "inbox_share": 0.6232154369354248,
+      "area_share": 0.01904296875
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00316.jpg",
+      "inbox_share": 0.4858619272708893,
+      "area_share": 0.005872395820915699
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US9_00277.jpg",
+      "inbox_share": 0.7462491989135742,
+      "area_share": 0.01904296875
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00019.jpg",
+      "inbox_share": 0.6048541069030762,
+      "area_share": 0.007558593526482582
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00075.jpg",
+      "inbox_share": 0.4840066730976105,
+      "area_share": 0.007499999832361937
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00292.jpg",
+      "inbox_share": 0.663722038269043,
+      "area_share": 0.009140624664723873
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00110.jpg",
+      "inbox_share": 0.6152687668800354,
+      "area_share": 0.009488931857049465
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00298.jpg",
+      "inbox_share": 0.5715702772140503,
+      "area_share": 0.015716146677732468
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US1_00226.jpg",
+      "inbox_share": 0.6476773619651794,
+      "area_share": 0.029296875
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US2_00054.jpg",
+      "inbox_share": 0.7114930152893066,
+      "area_share": 0.026927083730697632
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US10_00329.jpg",
+      "inbox_share": 0.7089959979057312,
+      "area_share": 0.012708333320915699
+     },
+     {
+      "set": "suland_ood",
+      "name": "suland_US6_00280.jpg",
+      "inbox_share": 0.3250088095664978,
+      "area_share": 0.0037597655318677425
+     }
+    ],
+    "mean_inbox_share": 0.6054901073376338,
+    "mean_area_share": 0.013809027716827888,
+    "mean_ratio": 57.77962668224504
+   }
+  }
+ }
+}

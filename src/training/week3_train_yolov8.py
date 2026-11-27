@@ -87,6 +87,8 @@ def parse_args() -> argparse.Namespace:
                    help="Path to your dataset's data.yaml")
     p.add_argument("--model", default=BASE_MODEL,
                    help="Starting checkpoint (yolov8n/s/m.pt) or a .yaml to train from scratch")
+    p.add_argument("--pretrained", default=None,
+                   help="With a .yaml --model: load matching weights from this checkpoint (e.g. yolov8s.pt for yolov8s-p2.yaml)")
     p.add_argument("--epochs", type=int, default=50)
     p.add_argument("--imgsz", type=int, default=640,
                    help="Training image size. Keep 640 - the Jetson engine is built at this size")
@@ -200,6 +202,9 @@ def main() -> None:
     banner("1/5", f"Loading base model: {args.model}")
     info("First run downloads the checkpoint (~22 MB for yolov8s) - needs internet once.")
     model = YOLO(args.model)
+    if args.pretrained:
+        model = model.load(args.pretrained)   # transfers every layer whose name and shape match
+        info(f"Transferred matching weights from {args.pretrained}")
     info("Model loaded.")
 
     # -- 2/5  TRAIN ---------------------------------------------------------

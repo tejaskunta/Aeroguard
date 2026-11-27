@@ -3,49 +3,54 @@
 
 \paragraph{UAV landmine detection}
 Ground-penetrating radar, metal detection and other subsurface sensors remain the
-basis of clearance \citep{siegel2002landmine,kasban2010comparative}. Airborne
+basis of clearance \citep{siegel2002landmine,kasban2010comparative}; airborne
 imaging is used for survey. Nikulin \textit{et al.} detected PFM-1
 ``butterfly'' mines with UAV thermal imaging \citep{nikulin2018pfm1}, and Baur
-\textit{et al.} automated this with Faster R-CNN \citep{baur2020scatterable}.
-Their gap between partially and completely withheld test sets is an early
-warning about split design in this domain. Bajić and Potočnik detected
-unexploded ordnance in UAV thermal images with YOLOv5 \citep{bajic2023uxo}.
-Vivoli \textit{et al.} detected surface mines in RGB imagery with YOLOv8
-\citep{vivoli2024suland}. The refined SULAND\_v2 benchmark adds an annotation
-audit, out-of-distribution test data and nine detector families
-\citep{lekhak2026sulandv2}. Agrawal-Chung and Moin compared detectors on a
-drone flyby dataset \citep{agrawalchung2024flyby}. AMLID provides paired RGB and
-long-wave infrared drone imagery of 21 mine types \citep{gallagher2025amlid}.
-Our base paper, Heuschmid \textit{et al.} \citep{heuschmid2025thermal},
-classifies whole thermal images with MobileNetV3-Large. It filters a 2{,}700-image
-public collection \citep{tenorio2023thermal} to 1{,}993 images and splits them
-randomly (80/10/10) without grouping by scene. These works either
-classify whole images or apply a single-stage detector. To our knowledge, none of
-these UAV landmine studies adds an object-level verification stage or reports
-seed-level variation of validation-selected operating points.
+\textit{et al.} automated this with Faster R-CNN \citep{baur2020scatterable};
+their accuracy fell from $99.3\%$ to $71.5\%$ on a completely withheld test set,
+an early warning about split design in this domain. Bajić and Potočnik detected
+unexploded ordnance in UAV thermal images with YOLOv5 \citep{bajic2023uxo},
+Heuschmid \textit{et al.} classified whole thermal images with MobileNetV3
+\citep{heuschmid2025thermal,tenorio2023thermal}, and Agrawal-Chung and Moin
+compared detectors on a drone flyby dataset \citep{agrawalchung2024flyby}. AMLID
+provides paired RGB and long-wave infrared drone imagery of 21 mine types
+\citep{gallagher2025amlid}. SULAND \citep{vivoli2024suland} and its refined
+version SULAND\_v2 \citep{lekhak2026sulandv2} add an annotation audit, an
+out-of-distribution test set at sites in another country, and a benchmark of
+35 configurations from nine detector families trained on all of SULAND's
+training data; its best models reach mAP$_{50}$ $0.908$ in distribution
+(YOLOv12-S) and $0.799$ out of distribution (RF-DETR-L). We evaluate on
+halves of these test sets and train on a fraction of SULAND's training frames
+(Section~\ref{sec:external}), so these numbers are context, not a comparison.
 
-\paragraph{Two-stage false-positive reduction}
-Cascades that pass candidate detections to a second classifier are a
-long-standing way to trade a little recall for many fewer false alarms
-\citep{viola2001cascade,cai2018cascade}. In computer-aided diagnosis, a candidate
-detector followed by a CNN false-positive-reduction stage is standard practice
-for pulmonary nodules \citep{setio2016nodule}. In UAV imagery, Kellenberger
-\textit{et al.} showed that hard-negative mining and false-positive handling are
-decisive under heavy class imbalance \citep{kellenberger2018mammals}. Our
-verifier follows this tradition, with two changes: a protection rule that keeps
-the verifier from removing confident detections, and selection of its thresholds
-on validation data against a recall-matched baseline.
+\paragraph{Improving YOLO for small objects in drone images}
+Most ``improved YOLO'' papers change the network and report one run. SOD-YOLO
+\citep{li2024sodyolo} redesigns YOLOv8's downsampling and reports a 3\%
+mAP$_{50}$ gain over YOLOv8s on VisDrone2019; a second, unrelated SOD-YOLO
+\citep{wang2025sodyolo} adds a stride-4 (P2) detection layer, attentional scale
+fusion and Soft-NMS. Sliced inference (SAHI) cuts images into tiles to make
+small objects larger \citep{akyon2022sahi}. We test the most common of these
+levers, a P2 head, a larger input and tiling, but with several seeds and a
+locked test.
 
-\paragraph{Leakage and evaluation}
+\paragraph{Ensembles and box fusion}
+Averaging independently trained networks improves accuracy and calibration
+\citep{lakshminarayanan2017ensembles}. For detectors, weighted box fusion (WBF)
+\citep{solovyev2021wbf} merges overlapping boxes from several models into
+confidence-weighted average boxes instead of discarding all but one, as
+non-maximum suppression does; it was part of top entries in the Open Images and
+COCO detection challenges. We use it to fuse seeds of one recipe, not different
+architectures.
+
+\paragraph{Leakage, pre-registration and evaluation}
 Data leakage inflates reported performance across machine-learning-based science
-\citep{kapoor2023leakage,kapoor2024reforms}. Augmenting or oversampling before
-splitting is a documented mechanism \citep{vandewiele2021oversampling}.
-Near-duplicates between training and test sets have been found in CIFAR
-\citep{barz2020train}, and slice-level splits inflate medical-imaging accuracy
-\citep{yagis2021leakage}. Spatially autocorrelated samples inflate CNN
-assessment in drone imagery \citep{kattenborn2022spatial}. We follow the
-REFORMS recommendations \citep{kapoor2024reforms}: thresholds are chosen on
-validation only, uncertainty is reported with a paired image bootstrap
-\citep{efron1993bootstrap}, and results are given across seeds. Saliency maps
-are treated as evidence of where a model looks, not of correctness
-\citep{selvaraju2017gradcam,adebayo2018sanity}.
+\citep{kapoor2023leakage,kapoor2024reforms}; augmenting or oversampling before
+splitting is one documented mechanism \citep{vandewiele2021oversampling}, and
+near-duplicates between training and test sets have been found in CIFAR
+\citep{barz2020train}. Spatially autocorrelated samples inflate CNN assessment in
+drone imagery \citep{kattenborn2022spatial}. Pre-registration, stating
+hypotheses and analyses before seeing the data, separates confirmation from
+exploration \citep{nosek2018preregistration}. We follow REFORMS
+\citep{kapoor2024reforms}: thresholds are chosen on validation only, uncertainty
+is reported with a paired image bootstrap \citep{efron1993bootstrap} and across
+seeds, and multiple tests are Holm-corrected \citep{holm1979}.

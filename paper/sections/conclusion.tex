@@ -1,32 +1,26 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-AeroShield turns a whole-image MobileNetV3 landmine classifier into a protected
-crop verifier behind a YOLOv8s detector. On a leakage-audited split with
-validation-selected thresholds, it lowers false positives per image by
-\fpredrel{} against a recall-matched single-stage detector at all five seeds
-(four of five without validation-selected checkpoints) and has fewer in
-\rpwin{} of 100 grouped re-partitions, with a recall cost under one point that
-falls entirely on mines smaller than 16 pixels. The verifier helps when
-validation resembles the survey: its gain comes from how
-validation-selected operating points transfer, not from better ranking, it is
-concentrated in one source, and it disappears across sources and on mine-free
-grass. Training the detector on its own false positives halves false alarms at
-a fixed threshold, but its gain at the deployed recall is just as
-split-dependent. Around the model, AeroShield geotags with an error
-budget whose propagation is checked by simulation, lost none of 15{,}000
-detections under simulated network faults, and states how high to fly for a
-given mine size. Next steps are embedded latency and power, flight trials
-with RTK GNSS, mine-free negatives from the target terrain, and a thermal
-variant for shallow buried mines.
+We improved a YOLOv8s landmine detector that had nearly failed on unseen ground,
+and tested each step on a sealed test set under rules written before the
+result. Target-ground training data raised out-of-distribution recall from
+\Fpcbaseoodr{} to \Fpcsoodr{} and mAP$_{50}$ from \Fmappcbaseood{} to
+\Fmappcsood{}, on two machines, though on the PC it raised false alarms above
+the pre-registered ceiling. Weighted box fusion of three seeds then added
+\Fwdmappts{} mAP$_{50}$ points without retraining and lowered false alarms to
+below that ceiling. Seven other ideas, including the standard
+small-object changes, did not help. The base model's failure is one of
+appearance, not scale. Next steps are a fresh test set, a single distilled
+model in place of the ensemble, embedded latency and flight trials.
 
 \section*{Data and Code Availability}
-Images are not redistributed because the source licences were not recorded; the
-manifest names each image's Roboflow export and base key, so holders of the
-exports can rebuild the split byte for byte. The
-split manifest (SHA-256 \texttt{\manifestsum\ldots}),
-audit files, weights (AGPL-3.0, as Ultralytics), ONNX exports and the scripts
-behind every number are released with the paper.
+Images are not redistributed because the source licences of the drone corpus
+were not recorded; the split manifest (SHA-256 \texttt{\manifestsum\ldots})
+names each image's export and base key, so holders of the exports can rebuild
+the split byte for byte. The sealed manifest, run log with every amendment,
+frozen-state hashes, weights (AGPL-3.0, as Ultralytics) and the scripts behind
+every number, including the generator of this paper's figures and tables, are
+released with the paper.
 
 \section*{Use of AI Tools}
 AI-assisted tools were used for code review, analysis scripting and language

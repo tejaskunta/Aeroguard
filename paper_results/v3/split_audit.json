@@ -1,0 +1,271 @@
+{
+ "summary": {
+  "grass_cofly": {
+   "dev": 47,
+   "sealed": 45,
+   "boxes_dev": 0,
+   "boxes_sealed": 0,
+   "units": {
+    "dev": [
+     "cofly:second"
+    ],
+    "sealed": [
+     "cofly:first"
+    ]
+   },
+   "min_share": 0.4891304347826087
+  },
+  "grass_rumex": {
+   "dev": 53,
+   "sealed": 61,
+   "boxes_dev": 0,
+   "boxes_sealed": 0,
+   "units": {
+    "dev": [
+     "rumex:Eppenberg",
+     "rumex:Herrenpuent:first",
+     "rumex:Lengwil"
+    ],
+    "sealed": [
+     "rumex:Herrenpuent:second",
+     "rumex:Mythen"
+    ]
+   },
+   "min_share": 0.4649122807017544
+  },
+  "suland_test_iid": {
+   "dev": 182,
+   "sealed": 210,
+   "boxes_dev": 151,
+   "boxes_sealed": 115,
+   "units": {
+    "dev": [
+     "video:ITA-v10",
+     "video:ITA-v2",
+     "video:ITA-v36"
+    ],
+    "sealed": [
+     "video:ITA-v19",
+     "video:ITA-v27",
+     "video:ITA-v44"
+    ]
+   },
+   "min_share": 0.4642857142857143
+  },
+  "suland_test_ood": {
+   "dev": 336,
+   "sealed": 355,
+   "boxes_dev": 335,
+   "boxes_sealed": 308,
+   "units": {
+    "dev": [
+     "video:US1",
+     "video:US10",
+     "video:US2",
+     "video:US6",
+     "video:US9"
+    ],
+    "sealed": [
+     "video:US3",
+     "video:US4",
+     "video:US5",
+     "video:US7",
+     "video:US8"
+    ]
+   },
+   "min_share": 0.48625180897250364
+  },
+  "grass_all": {
+   "dev": 100,
+   "sealed": 106,
+   "min_share": 0.4854368932038835
+  }
+ },
+ "balance_fail": [],
+ "duplicates": {
+  "suland": {
+   "dev": {
+    "n_sealed": 565,
+    "ham_le6": 312,
+    "ham_le10": 516,
+    "mse_le80": 0,
+    "mse_le200": 0,
+    "mse_median": 793.5983072916666,
+    "mse_min": 248.3828125
+   },
+   "train": {
+    "n_sealed": 565,
+    "ham_le6": 392,
+    "ham_le10": 545,
+    "mse_le80": 0,
+    "mse_le200": 0,
+    "mse_median": 724.0491536458334,
+    "mse_min": 299.5709635416667
+   },
+   "within_sealed_mse_median": 713.7321166992188
+  },
+  "grass": {
+   "dev": {
+    "n_sealed": 106,
+    "ham_le6": 48,
+    "ham_le10": 92,
+    "mse_le80": 0,
+    "mse_le200": 0,
+    "mse_median": 1129.7312825520835,
+    "mse_min": 208.36588541666666
+   },
+   "train": {
+    "n_sealed": 106,
+    "ham_le6": 76,
+    "ham_le10": 103,
+    "mse_le80": 0,
+    "mse_le200": 0,
+    "mse_median": 911.3694661458334,
+    "mse_min": 213.6083984375
+   },
+   "within_sealed_mse_median": 1029.85546875
+  }
+ },
+ "closest_pairs": [
+  [
+   "grass",
+   "dev",
+   208.36588541666666,
+   "20230504_Mythen_1_DJI_20230504163033_0254.0_0_678_0.jpg",
+   "20230421_Lengwil_DJI_20230421141304_0416.1_2_678_0.jpg"
+  ],
+  [
+   "grass",
+   "train",
+   213.6083984375,
+   "20230504_Mythen_1_DJI_20230504163033_0254.0_0_678_0.jpg",
+   "ds1_0230_jpg.rf.33ffbd349fbb267218e7509df4c58b70.jpg"
+  ],
+  [
+   "suland",
+   "dev",
+   248.3828125,
+   "suland_US3_00045.jpg",
+   "suland_US1_00173.jpg"
+  ],
+  [
+   "grass",
+   "train",
+   263.7591145833333,
+   "20230609_Herrenpuent_1_DJI_20230609145706_0108.2_0_678_1024.jpg",
+   "20230425_Wallenwil_1_DJI_20230425153327_0198.1_1_0_0.jpg"
+  ],
+  [
+   "grass",
+   "dev",
+   264.734375,
+   "20230504_Mythen_2_DJI_20230504170503_0452.2_1_678_1024.jpg",
+   "20230421_Lengwil_DJI_20230421141304_0416.1_2_678_0.jpg"
+  ],
+  [
+   "suland",
+   "dev",
+   275.1754557291667,
+   "suland_US3_00226.jpg",
+   "suland_US2_00207.jpg"
+  ],
+  [
+   "grass",
+   "dev",
+   277.6110026041667,
+   "20230504_Mythen_2_DJI_20230504165029_0138.0_0_0_1024.jpg",
+   "20230421_Lengwil_DJI_20230421141304_0416.1_2_678_0.jpg"
+  ],
+  [
+   "suland",
+   "dev",
+   282.0006510416667,
+   "suland_US3_00220.jpg",
+   "suland_US2_00207.jpg"
+  ],
+  [
+   "grass",
+   "train",
+   290.4283854166667,
+   "20230609_Herrenpuent_2_DJI_20230609120319_0438.0_0_678_1024.jpg",
+   "20230426_Wallenwil_1_DJI_20230426110054_0227.0_1_0_1024.jpg"
+  ],
+  [
+   "grass",
+   "train",
+   290.4986979166667,
+   "20230609_Herrenpuent_2_DJI_20230609120319_0438.1_0_678_1024.jpg",
+   "20230426_Wallenwil_1_DJI_20230426110206_0270.2_1_0_0.jpg"
+  ],
+  [
+   "grass",
+   "dev",
+   293.8255208333333,
+   "20230504_Mythen_2_DJI_20230504170503_0452.2_1_0_1024.jpg",
+   "20230421_Lengwil_DJI_20230421141304_0416.1_2_678_0.jpg"
+  ],
+  [
+   "suland",
+   "dev",
+   295.1370442708333,
+   "suland_US3_00204.jpg",
+   "suland_US2_00093.jpg"
+  ],
+  [
+   "suland",
+   "dev",
+   298.689453125,
+   "suland_US3_00198.jpg",
+   "suland_US2_00018.jpg"
+  ],
+  [
+   "suland",
+   "train",
+   299.5709635416667,
+   "suland_US3_00132.jpg",
+   "May_May_Afternoon_0_lwir_0_lwir_64.jpg"
+  ],
+  [
+   "grass",
+   "dev",
+   307.0354817708333,
+   "20230609_Herrenpuent_2_DJI_20230609120319_0438.0_0_0_1024.jpg",
+   "20230329_Herrenpuent_DJI_20230329152208_0015.1_3_678_0.jpg"
+  ],
+  [
+   "suland",
+   "train",
+   307.9990234375,
+   "suland_US3_00250.jpg",
+   "May_May_Afternoon_0_lwir_0_lwir_50.jpg"
+  ],
+  [
+   "grass",
+   "train",
+   308.9993489583333,
+   "20230609_Herrenpuent_2_DJI_20230609120319_0438.1_0_0_1024.jpg",
+   "20230426_Wallenwil_1_DJI_20230426110206_0270.2_1_0_0.jpg"
+  ],
+  [
+   "suland",
+   "train",
+   323.7477213541667,
+   "suland_US3_00108.jpg",
+   "May_May_Afternoon_0_lwir_0_lwir_50.jpg"
+  ],
+  [
+   "suland",
+   "train",
+   327.392578125,
+   "suland_US3_00147.jpg",
+   "May_May_Afternoon_0_lwir_0_lwir_80.jpg"
+  ],
+  [
+   "suland",
+   "train",
+   328.4742838541667,
+   "suland_ITA-v19_ITA-v19-0.jpg",
+   "suland_ITA-v18_ITA-v18-764.jpg"
+  ]
+ ]
+}

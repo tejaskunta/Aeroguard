@@ -1,0 +1,140 @@
+{
+ "inventory": {
+  "train": {
+   "images": 5273,
+   "label_files": 5273,
+   "missing_labels": 0,
+   "orphan_labels": 0,
+   "empty_or_missing": 586,
+   "boxes": 12408,
+   "classes": {
+    "0": 12408
+   },
+   "malformed": 0,
+   "malformed_examples": [],
+   "sizes_top": [
+    [
+     "640x640",
+     3031
+    ],
+    [
+     "480x640",
+     1366
+    ],
+    [
+     "640x512",
+     876
+    ]
+   ],
+   "n_sizes": 3,
+   "box_longside_px_q": {
+    "5": 7.00032,
+    "25": 14.000128,
+    "50": 22.000128,
+    "75": 44.0,
+    "95": 192.98809385785776
+   }
+  },
+  "valid": {
+   "images": 181,
+   "label_files": 181,
+   "missing_labels": 0,
+   "orphan_labels": 0,
+   "empty_or_missing": 7,
+   "boxes": 419,
+   "classes": {
+    "0": 419
+   },
+   "malformed": 0,
+   "malformed_examples": [],
+   "sizes_top": [
+    [
+     "640x640",
+     139
+    ],
+    [
+     "640x512",
+     42
+    ]
+   ],
+   "n_sizes": 2,
+   "box_longside_px_q": {
+    "5": 13.900032000000003,
+    "25": 19.00032,
+    "50": 26.0,
+    "75": 52.750096,
+    "95": 141.04999999999998
+   }
+  }
+ },
+ "counts_ok": true,
+ "valid_equals_v2": true,
+ "suland_identical": true,
+ "suland_test_or_valid_in_train": 0,
+ "closeness": {
+  "suland_test_iid/dev": {
+   "to_suland_train": {
+    "n": 182,
+    "mse_median": 953.1945190429688,
+    "mse_min": 518.6201171875,
+    "mse_le200": 0,
+    "ham_le6": 67
+   },
+   "within_half": {
+    "n": 182,
+    "mse_median": 685.3909301757812,
+    "mse_min": 1.5003255605697632,
+    "mse_le200": 12,
+    "ham_le6": 57
+   }
+  },
+  "suland_test_iid/sealed": {
+   "to_suland_train": {
+    "n": 210,
+    "mse_median": 1005.5667419433594,
+    "mse_min": 328.4742736816406,
+    "mse_le200": 0,
+    "ham_le6": 84
+   },
+   "within_half": {
+    "n": 210,
+    "mse_median": 1011.5764770507812,
+    "mse_min": 734.4948120117188,
+    "mse_le200": 0,
+    "ham_le6": 50
+   }
+  },
+  "suland_test_ood/dev": {
+   "to_suland_train": {
+    "n": 336,
+    "mse_median": 848.2962036132812,
+    "mse_min": 582.4108276367188,
+    "mse_le200": 0,
+    "ham_le6": 204
+   },
+   "within_half": {
+    "n": 336,
+    "mse_median": 570.39013671875,
+    "mse_min": 127.13607025146484,
+    "mse_le200": 2,
+    "ham_le6": 195
+   }
+  },
+  "suland_test_ood/sealed": {
+   "to_suland_train": {
+    "n": 355,
+    "mse_median": 789.2756958007812,
+    "mse_min": 565.1090698242188,
+    "mse_le200": 0,
+    "ham_le6": 238
+   },
+   "within_half": {
+    "n": 355,
+    "mse_median": 553.2092895507812,
+    "mse_min": 199.7607421875,
+    "mse_le200": 2,
+    "ham_le6": 236
+   }
+  }
+ }
+}

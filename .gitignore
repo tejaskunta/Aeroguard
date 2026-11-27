@@ -124,3 +124,20 @@ paper_results/xsrc/A/scale/
 paper_results/det_hardneg/*/matched/crops/
 paper_results/det_hardneg/*/matched/cls/*.pt
 paper_results/det_randrep/**/*.pt
+kaggle_upload/
+kaggle_runs/
+
+# V_S (ladder step 2, RUN_LOG v3 amendment 3): data root (links/copies of dataset images) and crop images
+paper_results/stage2_v3S/data/
+paper_results/stage2_v3S/**/crops/**/*.jpg
+
+# v3 regenerable prediction caches (dev/val) and image crops from dataset images; sealed predictions are kept
+paper_results/v3/preds/
+paper_results/v3/tta_preds/
+paper_results/v3/infer_preds/
+paper_results/v3/vs_preds/
+paper_results/v3/drydev_sealed_preds/
+paper_results/v3/audit_img/
+paper_results/v3/drydev_a1_img/
+paper_results/v3/drydev_a3_img/
+paper_results/stage2_v3S/**/crops/

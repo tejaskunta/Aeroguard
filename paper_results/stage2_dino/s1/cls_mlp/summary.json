@@ -1,0 +1,13 @@
+{
+ "crops": "paper_results\\stage2_indep\\s1\\crops",
+ "head": "mlp",
+ "l2": 0.001,
+ "n_train": 27325,
+ "n_pos_train": 11550,
+ "n_valid": 948,
+ "val_auc": 0.993345394336141,
+ "train_auc": 0.999939105796475,
+ "val_precision_at_0.5": 0.9730392156862745,
+ "val_recall_at_0.5": 0.9474940334128878,
+ "extra_neg": ""
+}

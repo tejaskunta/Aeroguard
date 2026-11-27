@@ -202,8 +202,13 @@ def build_records(yolo_weights, cls_weights, images_dir, labels_dir, conf=0.05, 
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     yolo = YOLO(yolo_weights)
-    clf = mnv3_shared.build_mnv3_large(pretrained=False)
-    clf.load_state_dict(torch.load(cls_weights, map_location=device))
+    state = torch.load(cls_weights, map_location="cpu")
+    if isinstance(state, dict) and state.get("type") == "dino_lr":   # frozen DINOv2 + linear head
+        import dino_shared
+        clf = dino_shared.DinoVerifier(state)
+    else:
+        clf = mnv3_shared.build_mnv3_large(pretrained=False)
+        clf.load_state_dict(state)
     clf.eval().to(device)
 
     exts = (".jpg", ".jpeg", ".png", ".bmp")

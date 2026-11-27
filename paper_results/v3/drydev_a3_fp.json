@@ -1,0 +1,4589 @@
+{
+ "half": "dev",
+ "models": {
+  "base_s0": {
+   "grass": {
+    "n_img": 100,
+    "counts": {
+     "background": 1,
+     "localisation": 0,
+     "duplicate": 0
+    },
+    "fps": [
+     {
+      "box": [
+       173.48648071289062,
+       151.65603637695312,
+       186.97512817382812,
+       164.39859008789062
+      ],
+      "conf": 0.3490297794342041,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "20230609_Herrenpuent_2_DJI_20230609120135_0392.2_3_678_0.jpg",
+      "crop_id": "base_s0_grass_000"
+     }
+    ]
+   },
+   "suland_iid": {
+    "n_img": 182,
+    "counts": {
+     "background": 323,
+     "localisation": 7,
+     "duplicate": 0
+    },
+    "fps": [
+     {
+      "box": [
+       406.5348815917969,
+       0.26473236083984375,
+       480.0,
+       93.92781066894531
+      ],
+      "conf": 0.43318185210227966,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v10_ITA-v10-32.jpg",
+      "crop_id": "base_s0_suland_iid_000"
+     },
+     {
+      "box": [
+       148.37295532226562,
+       118.18138122558594,
+       161.35287475585938,
+       135.18003845214844
+      ],
+      "conf": 0.6054661870002747,
+      "kind": "localisation",
+      "best_iou": 0.43357960128801293,
+      "image": "suland_ITA-v2_ITA-v2-0.jpg"
+     },
+     {
+      "box": [
+       96.40626525878906,
+       573.414306640625,
+       114.49769592285156,
+       588.0723876953125
+      ],
+      "conf": 0.560117244720459,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-0.jpg",
+      "crop_id": "base_s0_suland_iid_001"
+     },
+     {
+      "box": [
+       380.062255859375,
+       548.102294921875,
+       392.71160888671875,
+       559.825439453125
+      ],
+      "conf": 0.4964619278907776,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-0.jpg",
+      "crop_id": "base_s0_suland_iid_002"
+     },
+     {
+      "box": [
+       442.65667724609375,
+       528.65087890625,
+       464.88397216796875,
+       547.279541015625
+      ],
+      "conf": 0.40917256474494934,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-0.jpg",
+      "crop_id": "base_s0_suland_iid_003"
+     },
+     {
+      "box": [
+       5.623500823974609,
+       365.9266052246094,
+       18.637163162231445,
+       378.3626403808594
+      ],
+      "conf": 0.3789706528186798,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-0.jpg",
+      "crop_id": "base_s0_suland_iid_004"
+     },
+     {
+      "box": [
+       396.87457275390625,
+       206.90988159179688,
+       428.21917724609375,
+       230.97824096679688
+      ],
+      "conf": 0.7622725367546082,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-101.jpg",
+      "crop_id": "base_s0_suland_iid_005"
+     },
+     {
+      "box": [
+       334.1195068359375,
+       381.47430419921875,
+       347.602294921875,
+       393.95843505859375
+      ],
+      "conf": 0.6886088848114014,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-101.jpg",
+      "crop_id": "base_s0_suland_iid_006"
+     },
+     {
+      "box": [
+       197.41082763671875,
+       336.2810974121094,
+       207.49700927734375,
+       346.4927062988281
+      ],
+      "conf": 0.6403117775917053,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-101.jpg",
+      "crop_id": "base_s0_suland_iid_007"
+     },
+     {
+      "box": [
+       139.98898315429688,
+       357.47698974609375,
+       157.93447875976562,
+       371.56561279296875
+      ],
+      "conf": 0.41971564292907715,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-101.jpg",
+      "crop_id": "base_s0_suland_iid_008"
+     },
+     {
+      "box": [
+       146.9411163330078,
+       103.15567016601562,
+       162.02427673339844,
+       121.04745483398438
+      ],
+      "conf": 0.6759194731712341,
+      "kind": "localisation",
+      "best_iou": 0.45525195536922236,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg"
+     },
+     {
+      "box": [
+       370.2267150878906,
+       552.27099609375,
+       388.2064514160156,
+       568.919189453125
+      ],
+      "conf": 0.6548885703086853,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_009"
+     },
+     {
+      "box": [
+       389.4708251953125,
+       408.37060546875,
+       399.08984375,
+       417.8651123046875
+      ],
+      "conf": 0.6509302258491516,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_010"
+     },
+     {
+      "box": [
+       297.4831848144531,
+       423.8989562988281,
+       309.6040954589844,
+       435.6351013183594
+      ],
+      "conf": 0.5976781845092773,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_011"
+     },
+     {
+      "box": [
+       223.96762084960938,
+       409.67401123046875,
+       236.54092407226562,
+       421.34539794921875
+      ],
+      "conf": 0.5365915298461914,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_012"
+     },
+     {
+      "box": [
+       352.259521484375,
+       486.7779541015625,
+       363.9049072265625,
+       497.17218017578125
+      ],
+      "conf": 0.5250855684280396,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_013"
+     },
+     {
+      "box": [
+       381.5073547363281,
+       446.4598693847656,
+       393.1888122558594,
+       458.7917785644531
+      ],
+      "conf": 0.5068482160568237,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_014"
+     },
+     {
+      "box": [
+       60.54303741455078,
+       587.51416015625,
+       80.8738021850586,
+       607.814697265625
+      ],
+      "conf": 0.4549787640571594,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_015"
+     },
+     {
+      "box": [
+       92.28573608398438,
+       560.3688354492188,
+       104.138916015625,
+       571.8142700195312
+      ],
+      "conf": 0.44180575013160706,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_016"
+     },
+     {
+      "box": [
+       0.06364631652832031,
+       468.1929626464844,
+       10.559240341186523,
+       479.9243469238281
+      ],
+      "conf": 0.4233781397342682,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_017"
+     },
+     {
+      "box": [
+       55.63787841796875,
+       547.146240234375,
+       69.66078186035156,
+       560.15087890625
+      ],
+      "conf": 0.420667827129364,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-12.jpg",
+      "crop_id": "base_s0_suland_iid_018"
+     },
+     {
+      "box": [
+       382.40008544921875,
+       68.11036682128906,
+       479.30792236328125,
+       179.80398559570312
+      ],
+      "conf": 0.7305164337158203,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-121.jpg",
+      "crop_id": "base_s0_suland_iid_019"
+     },
+     {
+      "box": [
+       144.28570556640625,
+       519.4771118164062,
+       210.15963745117188,
+       586.3635864257812
+      ],
+      "conf": 0.7214312553405762,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-121.jpg",
+      "crop_id": "base_s0_suland_iid_020"
+     },
+     {
+      "box": [
+       80.03773498535156,
+       412.3408203125,
+       92.47515869140625,
+       423.3360595703125
+      ],
+      "conf": 0.44178396463394165,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-121.jpg",
+      "crop_id": "base_s0_suland_iid_021"
+     },
+     {
+      "box": [
+       375.44854736328125,
+       387.13592529296875,
+       393.46112060546875,
+       402.6470947265625
+      ],
+      "conf": 0.5382141470909119,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-141.jpg",
+      "crop_id": "base_s0_suland_iid_022"
+     },
+     {
+      "box": [
+       317.4692687988281,
+       291.3905029296875,
+       328.8645324707031,
+       302.5751953125
+      ],
+      "conf": 0.46098724007606506,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-141.jpg",
+      "crop_id": "base_s0_suland_iid_023"
+     },
+     {
+      "box": [
+       149.3905487060547,
+       494.69744873046875,
+       170.33543395996094,
+       514.63134765625
+      ],
+      "conf": 0.34968301653862,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-141.jpg",
+      "crop_id": "base_s0_suland_iid_024"
+     },
+     {
+      "box": [
+       126.42680358886719,
+       446.3919372558594,
+       142.49024963378906,
+       461.6231384277344
+      ],
+      "conf": 0.4984889626502991,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-16.jpg",
+      "crop_id": "base_s0_suland_iid_025"
+     },
+     {
+      "box": [
+       324.8624267578125,
+       499.86932373046875,
+       353.461181640625,
+       523.3346557617188
+      ],
+      "conf": 0.36488673090934753,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-16.jpg",
+      "crop_id": "base_s0_suland_iid_026"
+     },
+     {
+      "box": [
+       389.47796630859375,
+       528.9989013671875,
+       403.9720458984375,
+       544.6302490234375
+      ],
+      "conf": 0.7306221723556519,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-161.jpg",
+      "crop_id": "base_s0_suland_iid_027"
+     },
+     {
+      "box": [
+       460.6015625,
+       591.696044921875,
+       479.1114501953125,
+       609.0902099609375
+      ],
+      "conf": 0.697586178779602,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-161.jpg",
+      "crop_id": "base_s0_suland_iid_028"
+     },
+     {
+      "box": [
+       387.00347900390625,
+       449.5159912109375,
+       405.18658447265625,
+       466.52490234375
+      ],
+      "conf": 0.6842384934425354,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-161.jpg",
+      "crop_id": "base_s0_suland_iid_029"
+     },
+     {
+      "box": [
+       303.93585205078125,
+       505.90338134765625,
+       322.76312255859375,
+       522.4682006835938
+      ],
+      "conf": 0.6542008519172668,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-161.jpg",
+      "crop_id": "base_s0_suland_iid_030"
+     },
+     {
+      "box": [
+       330.8671875,
+       444.89691162109375,
+       349.4127197265625,
+       463.00311279296875
+      ],
+      "conf": 0.761661946773529,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_031"
+     },
+     {
+      "box": [
+       125.81707000732422,
+       567.2764282226562,
+       142.086669921875,
+       583.7688598632812
+      ],
+      "conf": 0.669053852558136,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_032"
+     },
+     {
+      "box": [
+       397.1895751953125,
+       591.12841796875,
+       414.7186279296875,
+       609.83154296875
+      ],
+      "conf": 0.6583807468414307,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_033"
+     },
+     {
+      "box": [
+       329.0892028808594,
+       529.3177490234375,
+       343.5715637207031,
+       544.9237060546875
+      ],
+      "conf": 0.6301935315132141,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_034"
+     },
+     {
+      "box": [
+       169.34368896484375,
+       530.2819213867188,
+       183.2462158203125,
+       542.7728881835938
+      ],
+      "conf": 0.472274512052536,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_035"
+     },
+     {
+      "box": [
+       236.4649658203125,
+       471.67791748046875,
+       245.4969482421875,
+       481.56756591796875
+      ],
+      "conf": 0.4299580156803131,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_036"
+     },
+     {
+      "box": [
+       242.01712036132812,
+       509.0213623046875,
+       264.3694152832031,
+       527.8316650390625
+      ],
+      "conf": 0.42368409037590027,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-181.jpg",
+      "crop_id": "base_s0_suland_iid_037"
+     },
+     {
+      "box": [
+       227.99227905273438,
+       372.9449768066406,
+       239.58193969726562,
+       383.9824523925781
+      ],
+      "conf": 0.6668918132781982,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-20.jpg",
+      "crop_id": "base_s0_suland_iid_038"
+     },
+     {
+      "box": [
+       93.6346435546875,
+       557.600830078125,
+       102.32801818847656,
+       565.5972900390625
+      ],
+      "conf": 0.6220987439155579,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-20.jpg",
+      "crop_id": "base_s0_suland_iid_039"
+     },
+     {
+      "box": [
+       204.1544647216797,
+       435.96026611328125,
+       222.3168182373047,
+       454.09429931640625
+      ],
+      "conf": 0.5516414642333984,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-20.jpg",
+      "crop_id": "base_s0_suland_iid_040"
+     },
+     {
+      "box": [
+       176.54632568359375,
+       116.9443359375,
+       190.42791748046875,
+       137.48077392578125
+      ],
+      "conf": 0.49718859791755676,
+      "kind": "localisation",
+      "best_iou": 0.497476851204556,
+      "image": "suland_ITA-v2_ITA-v2-20.jpg"
+     },
+     {
+      "box": [
+       119.20692443847656,
+       582.728271484375,
+       132.90643310546875,
+       594.458251953125
+      ],
+      "conf": 0.4515626132488251,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-20.jpg",
+      "crop_id": "base_s0_suland_iid_041"
+     },
+     {
+      "box": [
+       48.71691131591797,
+       409.228759765625,
+       63.79430389404297,
+       423.39801025390625
+      ],
+      "conf": 0.5452178716659546,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-201.jpg",
+      "crop_id": "base_s0_suland_iid_042"
+     },
+     {
+      "box": [
+       147.29473876953125,
+       446.8495178222656,
+       164.75250244140625,
+       465.4903259277344
+      ],
+      "conf": 0.42803749442100525,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-201.jpg",
+      "crop_id": "base_s0_suland_iid_043"
+     },
+     {
+      "box": [
+       127.50479125976562,
+       487.62445068359375,
+       142.27520751953125,
+       500.45831298828125
+      ],
+      "conf": 0.4363239109516144,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-221.jpg",
+      "crop_id": "base_s0_suland_iid_044"
+     },
+     {
+      "box": [
+       335.5175476074219,
+       381.0655517578125,
+       346.8403015136719,
+       391.65325927734375
+      ],
+      "conf": 0.37143853306770325,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-221.jpg",
+      "crop_id": "base_s0_suland_iid_045"
+     },
+     {
+      "box": [
+       242.22067260742188,
+       268.5695495605469,
+       273.1296081542969,
+       297.6395568847656
+      ],
+      "conf": 0.7837845087051392,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_046"
+     },
+     {
+      "box": [
+       0.0,
+       393.3587341308594,
+       15.895282745361328,
+       411.5964660644531
+      ],
+      "conf": 0.7125535607337952,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_047"
+     },
+     {
+      "box": [
+       111.61177062988281,
+       425.1282958984375,
+       128.6750030517578,
+       441.05877685546875
+      ],
+      "conf": 0.6050163507461548,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_048"
+     },
+     {
+      "box": [
+       319.4339904785156,
+       416.4471435546875,
+       334.8188781738281,
+       431.86083984375
+      ],
+      "conf": 0.4832560122013092,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_049"
+     },
+     {
+      "box": [
+       262.3030700683594,
+       399.3684387207031,
+       279.2001037597656,
+       415.2267761230469
+      ],
+      "conf": 0.4621317386627197,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_050"
+     },
+     {
+      "box": [
+       168.9578399658203,
+       307.1846618652344,
+       180.30809020996094,
+       318.3493347167969
+      ],
+      "conf": 0.4602820873260498,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-231.jpg",
+      "crop_id": "base_s0_suland_iid_051"
+     },
+     {
+      "box": [
+       338.1282653808594,
+       376.4707946777344,
+       354.2754821777344,
+       391.8591613769531
+      ],
+      "conf": 0.6031811237335205,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-235.jpg",
+      "crop_id": "base_s0_suland_iid_052"
+     },
+     {
+      "box": [
+       193.99960327148438,
+       285.09600830078125,
+       226.29928588867188,
+       316.18316650390625
+      ],
+      "conf": 0.44575580954551697,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-235.jpg",
+      "crop_id": "base_s0_suland_iid_053"
+     },
+     {
+      "box": [
+       206.65853881835938,
+       432.08721923828125,
+       223.08316040039062,
+       448.14642333984375
+      ],
+      "conf": 0.4208839535713196,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-235.jpg",
+      "crop_id": "base_s0_suland_iid_054"
+     },
+     {
+      "box": [
+       118.72320556640625,
+       369.55609130859375,
+       133.26934814453125,
+       384.24932861328125
+      ],
+      "conf": 0.7063658237457275,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_055"
+     },
+     {
+      "box": [
+       256.5304870605469,
+       463.40960693359375,
+       272.9020690917969,
+       477.5914306640625
+      ],
+      "conf": 0.6732656359672546,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_056"
+     },
+     {
+      "box": [
+       127.3126220703125,
+       418.905517578125,
+       142.92172241210938,
+       433.464599609375
+      ],
+      "conf": 0.6186245083808899,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_057"
+     },
+     {
+      "box": [
+       312.7947692871094,
+       395.8319091796875,
+       330.7497863769531,
+       412.305908203125
+      ],
+      "conf": 0.50358647108078,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_058"
+     },
+     {
+      "box": [
+       338.55792236328125,
+       339.36505126953125,
+       349.73919677734375,
+       352.0709228515625
+      ],
+      "conf": 0.45702868700027466,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_059"
+     },
+     {
+      "box": [
+       215.0865478515625,
+       396.7115478515625,
+       228.96295166015625,
+       411.10302734375
+      ],
+      "conf": 0.4549274444580078,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_060"
+     },
+     {
+      "box": [
+       259.744384765625,
+       424.8756103515625,
+       272.8665771484375,
+       438.19171142578125
+      ],
+      "conf": 0.42909833788871765,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-239.jpg",
+      "crop_id": "base_s0_suland_iid_061"
+     },
+     {
+      "box": [
+       346.03997802734375,
+       484.5894470214844,
+       364.02215576171875,
+       502.1614685058594
+      ],
+      "conf": 0.7523559927940369,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-24.jpg",
+      "crop_id": "base_s0_suland_iid_062"
+     },
+     {
+      "box": [
+       326.61151123046875,
+       517.233642578125,
+       339.89910888671875,
+       529.214111328125
+      ],
+      "conf": 0.5236891508102417,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-24.jpg",
+      "crop_id": "base_s0_suland_iid_063"
+     },
+     {
+      "box": [
+       374.8682861328125,
+       529.6407470703125,
+       385.08343505859375,
+       540.2835693359375
+      ],
+      "conf": 0.41455891728401184,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-24.jpg",
+      "crop_id": "base_s0_suland_iid_064"
+     },
+     {
+      "box": [
+       246.359130859375,
+       111.57188415527344,
+       262.1365966796875,
+       134.2599334716797
+      ],
+      "conf": 0.3973560631275177,
+      "kind": "localisation",
+      "best_iou": 0.4371049853387843,
+      "image": "suland_ITA-v2_ITA-v2-24.jpg"
+     },
+     {
+      "box": [
+       385.74853515625,
+       595.6682739257812,
+       402.2830810546875,
+       611.3855590820312
+      ],
+      "conf": 0.36685651540756226,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-24.jpg",
+      "crop_id": "base_s0_suland_iid_065"
+     },
+     {
+      "box": [
+       319.0789489746094,
+       349.6233215332031,
+       331.1485290527344,
+       361.2093811035156
+      ],
+      "conf": 0.7291296124458313,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_066"
+     },
+     {
+      "box": [
+       311.9695129394531,
+       446.02471923828125,
+       333.1920471191406,
+       465.04205322265625
+      ],
+      "conf": 0.7046669721603394,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_067"
+     },
+     {
+      "box": [
+       403.044189453125,
+       255.05413818359375,
+       432.22705078125,
+       280.81292724609375
+      ],
+      "conf": 0.6569614410400391,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_068"
+     },
+     {
+      "box": [
+       337.4344482421875,
+       400.4580078125,
+       357.5142822265625,
+       416.791259765625
+      ],
+      "conf": 0.634424090385437,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_069"
+     },
+     {
+      "box": [
+       127.94303131103516,
+       395.372314453125,
+       140.98513793945312,
+       406.462646484375
+      ],
+      "conf": 0.5283624529838562,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_070"
+     },
+     {
+      "box": [
+       113.57196044921875,
+       562.71044921875,
+       135.92837524414062,
+       583.8250732421875
+      ],
+      "conf": 0.506018340587616,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_071"
+     },
+     {
+      "box": [
+       0.0,
+       565.1986694335938,
+       15.442432403564453,
+       592.4944458007812
+      ],
+      "conf": 0.4518416225910187,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_072"
+     },
+     {
+      "box": [
+       46.117225646972656,
+       515.5267333984375,
+       63.899497985839844,
+       532.9288330078125
+      ],
+      "conf": 0.39572206139564514,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_073"
+     },
+     {
+      "box": [
+       145.6107177734375,
+       367.84783935546875,
+       162.434326171875,
+       383.51788330078125
+      ],
+      "conf": 0.3922434449195862,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_074"
+     },
+     {
+      "box": [
+       431.289794921875,
+       313.87091064453125,
+       441.6025390625,
+       324.1405029296875
+      ],
+      "conf": 0.363575279712677,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-243.jpg",
+      "crop_id": "base_s0_suland_iid_075"
+     },
+     {
+      "box": [
+       26.43794059753418,
+       464.1222839355469,
+       42.62042236328125,
+       479.6551208496094
+      ],
+      "conf": 0.6239266991615295,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_076"
+     },
+     {
+      "box": [
+       132.22921752929688,
+       421.0966491699219,
+       144.54666137695312,
+       432.9104309082031
+      ],
+      "conf": 0.5884150862693787,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_077"
+     },
+     {
+      "box": [
+       345.134521484375,
+       289.2881774902344,
+       353.8409423828125,
+       297.9911193847656
+      ],
+      "conf": 0.5502398014068604,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_078"
+     },
+     {
+      "box": [
+       287.6541442871094,
+       365.90911865234375,
+       298.5046691894531,
+       376.29132080078125
+      ],
+      "conf": 0.49867504835128784,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_079"
+     },
+     {
+      "box": [
+       239.49661254882812,
+       372.77532958984375,
+       252.53890991210938,
+       386.44451904296875
+      ],
+      "conf": 0.49216535687446594,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_080"
+     },
+     {
+      "box": [
+       306.8446960449219,
+       299.27130126953125,
+       319.3367614746094,
+       310.30560302734375
+      ],
+      "conf": 0.4827551245689392,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_081"
+     },
+     {
+      "box": [
+       375.3182373046875,
+       465.79876708984375,
+       433.90283203125,
+       513.5999755859375
+      ],
+      "conf": 0.4711359143257141,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_082"
+     },
+     {
+      "box": [
+       262.21356201171875,
+       346.07763671875,
+       277.04107666015625,
+       358.774658203125
+      ],
+      "conf": 0.4208405613899231,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_083"
+     },
+     {
+      "box": [
+       241.47067260742188,
+       400.5226745605469,
+       258.4792175292969,
+       414.8585510253906
+      ],
+      "conf": 0.4180715084075928,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_084"
+     },
+     {
+      "box": [
+       225.33001708984375,
+       314.22210693359375,
+       236.925048828125,
+       325.77117919921875
+      ],
+      "conf": 0.35766953229904175,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-247.jpg",
+      "crop_id": "base_s0_suland_iid_085"
+     },
+     {
+      "box": [
+       103.28428649902344,
+       485.165283203125,
+       120.97340393066406,
+       501.0574951171875
+      ],
+      "conf": 0.6712619662284851,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_086"
+     },
+     {
+      "box": [
+       59.403968811035156,
+       351.42236328125,
+       72.8318862915039,
+       362.998046875
+      ],
+      "conf": 0.6125617027282715,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_087"
+     },
+     {
+      "box": [
+       245.24929809570312,
+       274.619873046875,
+       258.3331604003906,
+       286.68243408203125
+      ],
+      "conf": 0.5983828902244568,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_088"
+     },
+     {
+      "box": [
+       95.87376403808594,
+       305.382568359375,
+       107.62919616699219,
+       316.3524169921875
+      ],
+      "conf": 0.47577953338623047,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_089"
+     },
+     {
+      "box": [
+       235.19320678710938,
+       393.8234558105469,
+       256.6095886230469,
+       412.2239685058594
+      ],
+      "conf": 0.43411147594451904,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_090"
+     },
+     {
+      "box": [
+       306.7321472167969,
+       200.44976806640625,
+       329.9101257324219,
+       219.13577270507812
+      ],
+      "conf": 0.4139382541179657,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_091"
+     },
+     {
+      "box": [
+       93.1229248046875,
+       412.0335693359375,
+       106.44683837890625,
+       425.29852294921875
+      ],
+      "conf": 0.3939565420150757,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-251.jpg",
+      "crop_id": "base_s0_suland_iid_092"
+     },
+     {
+      "box": [
+       371.6983642578125,
+       241.96429443359375,
+       383.01611328125,
+       257.2657470703125
+      ],
+      "conf": 0.5423762202262878,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-255.jpg",
+      "crop_id": "base_s0_suland_iid_093"
+     },
+     {
+      "box": [
+       175.46005249023438,
+       425.74371337890625,
+       188.87344360351562,
+       439.43829345703125
+      ],
+      "conf": 0.592586874961853,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-259.jpg",
+      "crop_id": "base_s0_suland_iid_094"
+     },
+     {
+      "box": [
+       393.9288330078125,
+       241.50038146972656,
+       403.75244140625,
+       255.9449920654297
+      ],
+      "conf": 0.509212851524353,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-259.jpg",
+      "crop_id": "base_s0_suland_iid_095"
+     },
+     {
+      "box": [
+       342.52886962890625,
+       292.42108154296875,
+       382.00225830078125,
+       322.66815185546875
+      ],
+      "conf": 0.474707692861557,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-259.jpg",
+      "crop_id": "base_s0_suland_iid_096"
+     },
+     {
+      "box": [
+       258.991455078125,
+       347.40362548828125,
+       270.9801025390625,
+       357.72882080078125
+      ],
+      "conf": 0.4338573217391968,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-259.jpg",
+      "crop_id": "base_s0_suland_iid_097"
+     },
+     {
+      "box": [
+       402.08050537109375,
+       370.4561767578125,
+       421.44097900390625,
+       388.7740478515625
+      ],
+      "conf": 0.4310213327407837,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-259.jpg",
+      "crop_id": "base_s0_suland_iid_098"
+     },
+     {
+      "box": [
+       255.32733154296875,
+       339.0025329589844,
+       268.51336669921875,
+       354.0868835449219
+      ],
+      "conf": 0.5440900921821594,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_099"
+     },
+     {
+      "box": [
+       374.13568115234375,
+       439.2859191894531,
+       390.88458251953125,
+       454.2933654785156
+      ],
+      "conf": 0.5309110879898071,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_100"
+     },
+     {
+      "box": [
+       136.18212890625,
+       557.2269287109375,
+       158.9560546875,
+       578.9014892578125
+      ],
+      "conf": 0.5100011229515076,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_101"
+     },
+     {
+      "box": [
+       255.26763916015625,
+       335.8515625,
+       267.71160888671875,
+       352.42437744140625
+      ],
+      "conf": 0.4274138808250427,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_102"
+     },
+     {
+      "box": [
+       261.89599609375,
+       399.6331787109375,
+       277.25,
+       414.5162353515625
+      ],
+      "conf": 0.3787735104560852,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_103"
+     },
+     {
+      "box": [
+       322.05926513671875,
+       200.78485107421875,
+       342.650390625,
+       215.82669067382812
+      ],
+      "conf": 0.3675614595413208,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-263.jpg",
+      "crop_id": "base_s0_suland_iid_104"
+     },
+     {
+      "box": [
+       216.57156372070312,
+       359.69085693359375,
+       231.42080688476562,
+       372.74713134765625
+      ],
+      "conf": 0.5698723196983337,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-267.jpg",
+      "crop_id": "base_s0_suland_iid_105"
+     },
+     {
+      "box": [
+       326.915283203125,
+       204.8921661376953,
+       344.441650390625,
+       218.0618133544922
+      ],
+      "conf": 0.4224700331687927,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-267.jpg",
+      "crop_id": "base_s0_suland_iid_106"
+     },
+     {
+      "box": [
+       126.42872619628906,
+       513.5125732421875,
+       152.1450958251953,
+       539.1451416015625
+      ],
+      "conf": 0.6430539488792419,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_107"
+     },
+     {
+      "box": [
+       259.27783203125,
+       304.2845153808594,
+       269.88519287109375,
+       316.2389221191406
+      ],
+      "conf": 0.47449007630348206,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_108"
+     },
+     {
+      "box": [
+       455.398681640625,
+       279.71746826171875,
+       470.6962890625,
+       292.5672607421875
+      ],
+      "conf": 0.4603714048862457,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_109"
+     },
+     {
+      "box": [
+       400.27032470703125,
+       523.584716796875,
+       413.26654052734375,
+       535.837646484375
+      ],
+      "conf": 0.4595356285572052,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_110"
+     },
+     {
+      "box": [
+       168.28135681152344,
+       471.6623840332031,
+       181.7779998779297,
+       484.1319885253906
+      ],
+      "conf": 0.4140159487724304,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_111"
+     },
+     {
+      "box": [
+       126.5600814819336,
+       430.1697998046875,
+       143.48098754882812,
+       444.71826171875
+      ],
+      "conf": 0.38762277364730835,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-271.jpg",
+      "crop_id": "base_s0_suland_iid_112"
+     },
+     {
+      "box": [
+       134.39349365234375,
+       496.8848876953125,
+       158.089599609375,
+       520.7064208984375
+      ],
+      "conf": 0.6525353193283081,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-276.jpg",
+      "crop_id": "base_s0_suland_iid_113"
+     },
+     {
+      "box": [
+       174.13914489746094,
+       456.6922912597656,
+       187.72019958496094,
+       468.3416442871094
+      ],
+      "conf": 0.5641785860061646,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-276.jpg",
+      "crop_id": "base_s0_suland_iid_114"
+     },
+     {
+      "box": [
+       175.4957733154297,
+       391.0150146484375,
+       186.2999725341797,
+       403.7379150390625
+      ],
+      "conf": 0.42271530628204346,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-276.jpg",
+      "crop_id": "base_s0_suland_iid_115"
+     },
+     {
+      "box": [
+       263.4794921875,
+       298.7813720703125,
+       273.7928466796875,
+       309.5828857421875
+      ],
+      "conf": 0.37859049439430237,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-276.jpg",
+      "crop_id": "base_s0_suland_iid_116"
+     },
+     {
+      "box": [
+       233.58172607421875,
+       489.43017578125,
+       245.27642822265625,
+       503.7728271484375
+      ],
+      "conf": 0.7154746651649475,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-28.jpg",
+      "crop_id": "base_s0_suland_iid_117"
+     },
+     {
+      "box": [
+       248.824462890625,
+       135.58090209960938,
+       265.432373046875,
+       158.50991821289062
+      ],
+      "conf": 0.5815944075584412,
+      "kind": "localisation",
+      "best_iou": 0.4646157246373201,
+      "image": "suland_ITA-v2_ITA-v2-28.jpg"
+     },
+     {
+      "box": [
+       257.14306640625,
+       434.1133117675781,
+       281.097900390625,
+       455.6002502441406
+      ],
+      "conf": 0.42451557517051697,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-28.jpg",
+      "crop_id": "base_s0_suland_iid_118"
+     },
+     {
+      "box": [
+       120.16789245605469,
+       306.2353515625,
+       129.93919372558594,
+       315.794921875
+      ],
+      "conf": 0.35426294803619385,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-28.jpg",
+      "crop_id": "base_s0_suland_iid_119"
+     },
+     {
+      "box": [
+       70.35945129394531,
+       478.2330322265625,
+       94.11097717285156,
+       500.0999755859375
+      ],
+      "conf": 0.6691758632659912,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-280.jpg",
+      "crop_id": "base_s0_suland_iid_120"
+     },
+     {
+      "box": [
+       249.56698608398438,
+       148.3808135986328,
+       277.8275451660156,
+       171.4060516357422
+      ],
+      "conf": 0.5445305705070496,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-280.jpg",
+      "crop_id": "base_s0_suland_iid_121"
+     },
+     {
+      "box": [
+       211.46702575683594,
+       289.28875732421875,
+       221.04933166503906,
+       299.90106201171875
+      ],
+      "conf": 0.45380309224128723,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-280.jpg",
+      "crop_id": "base_s0_suland_iid_122"
+     },
+     {
+      "box": [
+       420.43060302734375,
+       441.58074951171875,
+       433.65887451171875,
+       454.33538818359375
+      ],
+      "conf": 0.38250911235809326,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-280.jpg",
+      "crop_id": "base_s0_suland_iid_123"
+     },
+     {
+      "box": [
+       460.8843688964844,
+       506.75201416015625,
+       479.2941589355469,
+       524.6956176757812
+      ],
+      "conf": 0.36341845989227295,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-280.jpg",
+      "crop_id": "base_s0_suland_iid_124"
+     },
+     {
+      "box": [
+       408.3719787597656,
+       248.25637817382812,
+       423.2025451660156,
+       261.6306457519531
+      ],
+      "conf": 0.6250724196434021,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-284.jpg",
+      "crop_id": "base_s0_suland_iid_125"
+     },
+     {
+      "box": [
+       177.32391357421875,
+       305.9945068359375,
+       190.12673950195312,
+       317.244873046875
+      ],
+      "conf": 0.5395904779434204,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-284.jpg",
+      "crop_id": "base_s0_suland_iid_126"
+     },
+     {
+      "box": [
+       285.03546142578125,
+       179.86114501953125,
+       302.54937744140625,
+       193.2998046875
+      ],
+      "conf": 0.5352289080619812,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-284.jpg",
+      "crop_id": "base_s0_suland_iid_127"
+     },
+     {
+      "box": [
+       150.24822998046875,
+       407.78668212890625,
+       163.77645874023438,
+       420.19000244140625
+      ],
+      "conf": 0.36631497740745544,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-284.jpg",
+      "crop_id": "base_s0_suland_iid_128"
+     },
+     {
+      "box": [
+       84.86048889160156,
+       461.82135009765625,
+       107.76069641113281,
+       481.89520263671875
+      ],
+      "conf": 0.34768912196159363,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-284.jpg",
+      "crop_id": "base_s0_suland_iid_129"
+     },
+     {
+      "box": [
+       0.0,
+       354.2935791015625,
+       5.756380081176758,
+       384.7064208984375
+      ],
+      "conf": 0.5656294822692871,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-288.jpg",
+      "crop_id": "base_s0_suland_iid_130"
+     },
+     {
+      "box": [
+       288.8524475097656,
+       242.79144287109375,
+       317.3631286621094,
+       262.35284423828125
+      ],
+      "conf": 0.45546960830688477,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-288.jpg",
+      "crop_id": "base_s0_suland_iid_131"
+     },
+     {
+      "box": [
+       417.1309814453125,
+       399.1220703125,
+       437.1258544921875,
+       418.01727294921875
+      ],
+      "conf": 0.39010733366012573,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-288.jpg",
+      "crop_id": "base_s0_suland_iid_132"
+     },
+     {
+      "box": [
+       402.13946533203125,
+       250.34046936035156,
+       415.25579833984375,
+       262.2166748046875
+      ],
+      "conf": 0.3754069209098816,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-288.jpg",
+      "crop_id": "base_s0_suland_iid_133"
+     },
+     {
+      "box": [
+       426.50616455078125,
+       391.509033203125,
+       444.02764892578125,
+       407.55810546875
+      ],
+      "conf": 0.6648048162460327,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-292.jpg",
+      "crop_id": "base_s0_suland_iid_134"
+     },
+     {
+      "box": [
+       192.88043212890625,
+       144.70294189453125,
+       218.26806640625,
+       163.701904296875
+      ],
+      "conf": 0.5513424873352051,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-292.jpg",
+      "crop_id": "base_s0_suland_iid_135"
+     },
+     {
+      "box": [
+       304.4500732421875,
+       369.32952880859375,
+       320.4505615234375,
+       384.66412353515625
+      ],
+      "conf": 0.42772072553634644,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-292.jpg",
+      "crop_id": "base_s0_suland_iid_136"
+     },
+     {
+      "box": [
+       294.60491943359375,
+       287.7834167480469,
+       305.35748291015625,
+       297.5686950683594
+      ],
+      "conf": 0.3952952027320862,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-292.jpg",
+      "crop_id": "base_s0_suland_iid_137"
+     },
+     {
+      "box": [
+       299.87115478515625,
+       396.32940673828125,
+       310.05096435546875,
+       406.43304443359375
+      ],
+      "conf": 0.3639133870601654,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-292.jpg",
+      "crop_id": "base_s0_suland_iid_138"
+     },
+     {
+      "box": [
+       411.88665771484375,
+       384.10845947265625,
+       428.66473388671875,
+       401.0731201171875
+      ],
+      "conf": 0.5465379953384399,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-296.jpg",
+      "crop_id": "base_s0_suland_iid_139"
+     },
+     {
+      "box": [
+       215.5811767578125,
+       370.20166015625,
+       228.84747314453125,
+       384.00250244140625
+      ],
+      "conf": 0.4874049723148346,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-296.jpg",
+      "crop_id": "base_s0_suland_iid_140"
+     },
+     {
+      "box": [
+       151.57388305664062,
+       476.95587158203125,
+       165.96371459960938,
+       490.36151123046875
+      ],
+      "conf": 0.4451999068260193,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-296.jpg",
+      "crop_id": "base_s0_suland_iid_141"
+     },
+     {
+      "box": [
+       182.15859985351562,
+       141.38314819335938,
+       209.54660034179688,
+       161.53939819335938
+      ],
+      "conf": 0.4075089395046234,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-296.jpg",
+      "crop_id": "base_s0_suland_iid_142"
+     },
+     {
+      "box": [
+       237.5340576171875,
+       412.35687255859375,
+       252.2862548828125,
+       424.27008056640625
+      ],
+      "conf": 0.38274919986724854,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-296.jpg",
+      "crop_id": "base_s0_suland_iid_143"
+     },
+     {
+      "box": [
+       409.0518798828125,
+       391.29705810546875,
+       427.8712158203125,
+       408.1268310546875
+      ],
+      "conf": 0.6848981380462646,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-300.jpg",
+      "crop_id": "base_s0_suland_iid_144"
+     },
+     {
+      "box": [
+       210.7266387939453,
+       375.4372863769531,
+       226.56398010253906,
+       390.8747863769531
+      ],
+      "conf": 0.47118473052978516,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-300.jpg",
+      "crop_id": "base_s0_suland_iid_145"
+     },
+     {
+      "box": [
+       461.81744384765625,
+       407.559814453125,
+       478.91632080078125,
+       423.2744140625
+      ],
+      "conf": 0.4348647892475128,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-300.jpg",
+      "crop_id": "base_s0_suland_iid_146"
+     },
+     {
+      "box": [
+       176.47962951660156,
+       151.74398803710938,
+       204.30552673339844,
+       173.12973022460938
+      ],
+      "conf": 0.6835026741027832,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_147"
+     },
+     {
+      "box": [
+       184.6287841796875,
+       238.28607177734375,
+       210.73556518554688,
+       259.83197021484375
+      ],
+      "conf": 0.6789268255233765,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_148"
+     },
+     {
+      "box": [
+       409.1405029296875,
+       409.603759765625,
+       427.87109375,
+       427.625
+      ],
+      "conf": 0.65542072057724,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_149"
+     },
+     {
+      "box": [
+       227.61260986328125,
+       442.4610595703125,
+       242.8282470703125,
+       457.1483154296875
+      ],
+      "conf": 0.6255776286125183,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_150"
+     },
+     {
+      "box": [
+       201.5861053466797,
+       527.571533203125,
+       218.78074645996094,
+       543.770263671875
+      ],
+      "conf": 0.5919251441955566,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_151"
+     },
+     {
+      "box": [
+       464.9227294921875,
+       428.8666687011719,
+       479.7647705078125,
+       443.7283020019531
+      ],
+      "conf": 0.5716884732246399,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_152"
+     },
+     {
+      "box": [
+       250.31771850585938,
+       492.81793212890625,
+       262.0232238769531,
+       503.66168212890625
+      ],
+      "conf": 0.48118290305137634,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_153"
+     },
+     {
+      "box": [
+       321.42254638671875,
+       354.11505126953125,
+       334.97271728515625,
+       365.95037841796875
+      ],
+      "conf": 0.44572535157203674,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_154"
+     },
+     {
+      "box": [
+       343.1451416015625,
+       439.6304626464844,
+       361.3560791015625,
+       454.5019836425781
+      ],
+      "conf": 0.40197375416755676,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-304.jpg",
+      "crop_id": "base_s0_suland_iid_155"
+     },
+     {
+      "box": [
+       176.9454803466797,
+       254.80589294433594,
+       205.85923767089844,
+       272.438232421875
+      ],
+      "conf": 0.741641640663147,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-308.jpg",
+      "crop_id": "base_s0_suland_iid_156"
+     },
+     {
+      "box": [
+       417.3897705078125,
+       448.8768310546875,
+       437.06072998046875,
+       467.4552001953125
+      ],
+      "conf": 0.4725063741207123,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-308.jpg",
+      "crop_id": "base_s0_suland_iid_157"
+     },
+     {
+      "box": [
+       91.22404479980469,
+       487.76800537109375,
+       114.22630310058594,
+       509.42156982421875
+      ],
+      "conf": 0.4394078552722931,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-312.jpg",
+      "crop_id": "base_s0_suland_iid_158"
+     },
+     {
+      "box": [
+       166.1396484375,
+       435.1053466796875,
+       183.445556640625,
+       451.4036865234375
+      ],
+      "conf": 0.6286739110946655,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_159"
+     },
+     {
+      "box": [
+       142.04583740234375,
+       306.62359619140625,
+       152.94677734375,
+       317.95526123046875
+      ],
+      "conf": 0.5682052373886108,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_160"
+     },
+     {
+      "box": [
+       120.29595947265625,
+       402.59747314453125,
+       137.00894165039062,
+       418.83563232421875
+      ],
+      "conf": 0.5664460062980652,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_161"
+     },
+     {
+      "box": [
+       321.15576171875,
+       346.79656982421875,
+       335.5130615234375,
+       360.08673095703125
+      ],
+      "conf": 0.4724350571632385,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_162"
+     },
+     {
+      "box": [
+       267.9761962890625,
+       441.48895263671875,
+       280.470703125,
+       452.21295166015625
+      ],
+      "conf": 0.4477076232433319,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_163"
+     },
+     {
+      "box": [
+       455.099853515625,
+       496.2388916015625,
+       468.330322265625,
+       509.58172607421875
+      ],
+      "conf": 0.39478129148483276,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-316.jpg",
+      "crop_id": "base_s0_suland_iid_164"
+     },
+     {
+      "box": [
+       258.0194396972656,
+       303.7322998046875,
+       268.8771057128906,
+       314.0040283203125
+      ],
+      "conf": 0.6657142639160156,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-320.jpg",
+      "crop_id": "base_s0_suland_iid_165"
+     },
+     {
+      "box": [
+       229.4074249267578,
+       353.42242431640625,
+       243.47654724121094,
+       368.4632568359375
+      ],
+      "conf": 0.6451988220214844,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-320.jpg",
+      "crop_id": "base_s0_suland_iid_166"
+     },
+     {
+      "box": [
+       345.1109619140625,
+       424.1412048339844,
+       367.2333984375,
+       443.1707458496094
+      ],
+      "conf": 0.5449897646903992,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-320.jpg",
+      "crop_id": "base_s0_suland_iid_167"
+     },
+     {
+      "box": [
+       136.1611785888672,
+       374.775390625,
+       151.2641143798828,
+       386.7601318359375
+      ],
+      "conf": 0.5062385201454163,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-320.jpg",
+      "crop_id": "base_s0_suland_iid_168"
+     },
+     {
+      "box": [
+       200.57391357421875,
+       453.1969909667969,
+       216.74789428710938,
+       468.7998352050781
+      ],
+      "conf": 0.43470045924186707,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-320.jpg",
+      "crop_id": "base_s0_suland_iid_169"
+     },
+     {
+      "box": [
+       177.31805419921875,
+       433.8839111328125,
+       190.36318969726562,
+       447.35882568359375
+      ],
+      "conf": 0.49032002687454224,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-324.jpg",
+      "crop_id": "base_s0_suland_iid_170"
+     },
+     {
+      "box": [
+       366.45697021484375,
+       429.031005859375,
+       381.14251708984375,
+       443.41455078125
+      ],
+      "conf": 0.4226336181163788,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-328.jpg",
+      "crop_id": "base_s0_suland_iid_171"
+     },
+     {
+      "box": [
+       243.6533203125,
+       444.068359375,
+       258.38311767578125,
+       457.9422607421875
+      ],
+      "conf": 0.42124953866004944,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-328.jpg",
+      "crop_id": "base_s0_suland_iid_172"
+     },
+     {
+      "box": [
+       195.886474609375,
+       456.16748046875,
+       214.9842529296875,
+       472.3812255859375
+      ],
+      "conf": 0.39201316237449646,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-332.jpg",
+      "crop_id": "base_s0_suland_iid_173"
+     },
+     {
+      "box": [
+       230.5265350341797,
+       443.85736083984375,
+       245.5718536376953,
+       458.68560791015625
+      ],
+      "conf": 0.4608871042728424,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-336.jpg",
+      "crop_id": "base_s0_suland_iid_174"
+     },
+     {
+      "box": [
+       94.76786804199219,
+       458.7289733886719,
+       107.13029479980469,
+       469.9814147949219
+      ],
+      "conf": 0.41772574186325073,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-336.jpg",
+      "crop_id": "base_s0_suland_iid_175"
+     },
+     {
+      "box": [
+       93.68981170654297,
+       440.5215148925781,
+       106.0932846069336,
+       451.7173767089844
+      ],
+      "conf": 0.524588942527771,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-340.jpg",
+      "crop_id": "base_s0_suland_iid_176"
+     },
+     {
+      "box": [
+       349.498291015625,
+       433.37469482421875,
+       360.31390380859375,
+       443.75836181640625
+      ],
+      "conf": 0.3509870171546936,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-340.jpg",
+      "crop_id": "base_s0_suland_iid_177"
+     },
+     {
+      "box": [
+       209.26385498046875,
+       467.13311767578125,
+       223.5283203125,
+       481.83038330078125
+      ],
+      "conf": 0.7204046249389648,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-348.jpg",
+      "crop_id": "base_s0_suland_iid_178"
+     },
+     {
+      "box": [
+       172.5165557861328,
+       449.0546875,
+       189.87062072753906,
+       464.102783203125
+      ],
+      "conf": 0.7014851570129395,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-348.jpg",
+      "crop_id": "base_s0_suland_iid_179"
+     },
+     {
+      "box": [
+       272.80523681640625,
+       437.63885498046875,
+       283.92547607421875,
+       449.46124267578125
+      ],
+      "conf": 0.5168545246124268,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-348.jpg",
+      "crop_id": "base_s0_suland_iid_180"
+     },
+     {
+      "box": [
+       197.74578857421875,
+       373.1456298828125,
+       211.25668334960938,
+       386.603759765625
+      ],
+      "conf": 0.4411051571369171,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-348.jpg",
+      "crop_id": "base_s0_suland_iid_181"
+     },
+     {
+      "box": [
+       133.89605712890625,
+       419.46148681640625,
+       149.2763671875,
+       434.21575927734375
+      ],
+      "conf": 0.473451167345047,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-352.jpg",
+      "crop_id": "base_s0_suland_iid_182"
+     },
+     {
+      "box": [
+       158.37200927734375,
+       465.193359375,
+       177.3489990234375,
+       480.4144287109375
+      ],
+      "conf": 0.364485502243042,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-352.jpg",
+      "crop_id": "base_s0_suland_iid_183"
+     },
+     {
+      "box": [
+       421.31109619140625,
+       138.93544006347656,
+       454.89178466796875,
+       163.45835876464844
+      ],
+      "conf": 0.7261385321617126,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-356.jpg",
+      "crop_id": "base_s0_suland_iid_184"
+     },
+     {
+      "box": [
+       0.0,
+       206.678955078125,
+       25.87500762939453,
+       254.3251953125
+      ],
+      "conf": 0.6591020226478577,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-356.jpg",
+      "crop_id": "base_s0_suland_iid_185"
+     },
+     {
+      "box": [
+       267.6913757324219,
+       368.69927978515625,
+       280.6279602050781,
+       379.84490966796875
+      ],
+      "conf": 0.549116849899292,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-356.jpg",
+      "crop_id": "base_s0_suland_iid_186"
+     },
+     {
+      "box": [
+       39.397064208984375,
+       424.9022521972656,
+       51.20842742919922,
+       435.0049743652344
+      ],
+      "conf": 0.5042353868484497,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-356.jpg",
+      "crop_id": "base_s0_suland_iid_187"
+     },
+     {
+      "box": [
+       184.5057830810547,
+       530.2294921875,
+       206.28453063964844,
+       550.02392578125
+      ],
+      "conf": 0.6708253026008606,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_188"
+     },
+     {
+      "box": [
+       196.1239013671875,
+       445.1080322265625,
+       205.7381591796875,
+       454.3677978515625
+      ],
+      "conf": 0.5117936730384827,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_189"
+     },
+     {
+      "box": [
+       214.44024658203125,
+       503.211181640625,
+       232.00225830078125,
+       517.81103515625
+      ],
+      "conf": 0.4841318726539612,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_190"
+     },
+     {
+      "box": [
+       175.6910400390625,
+       493.5534973144531,
+       194.16748046875,
+       510.2572326660156
+      ],
+      "conf": 0.47004687786102295,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_191"
+     },
+     {
+      "box": [
+       132.84979248046875,
+       452.57122802734375,
+       139.80886840820312,
+       460.24810791015625
+      ],
+      "conf": 0.42310798168182373,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_192"
+     },
+     {
+      "box": [
+       138.4893798828125,
+       486.54730224609375,
+       150.020263671875,
+       496.36492919921875
+      ],
+      "conf": 0.3953481614589691,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-36.jpg",
+      "crop_id": "base_s0_suland_iid_193"
+     },
+     {
+      "box": [
+       271.09454345703125,
+       459.35943603515625,
+       288.77716064453125,
+       476.38629150390625
+      ],
+      "conf": 0.6846859455108643,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-360.jpg",
+      "crop_id": "base_s0_suland_iid_194"
+     },
+     {
+      "box": [
+       321.9111328125,
+       389.90740966796875,
+       334.8746337890625,
+       400.33892822265625
+      ],
+      "conf": 0.6177504062652588,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-360.jpg",
+      "crop_id": "base_s0_suland_iid_195"
+     },
+     {
+      "box": [
+       374.1839599609375,
+       462.236328125,
+       389.1417236328125,
+       476.612548828125
+      ],
+      "conf": 0.6181862354278564,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-364.jpg",
+      "crop_id": "base_s0_suland_iid_196"
+     },
+     {
+      "box": [
+       49.778564453125,
+       398.4581298828125,
+       66.91728210449219,
+       413.518798828125
+      ],
+      "conf": 0.3890853226184845,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-364.jpg",
+      "crop_id": "base_s0_suland_iid_197"
+     },
+     {
+      "box": [
+       386.0328674316406,
+       258.92010498046875,
+       402.6794128417969,
+       275.39874267578125
+      ],
+      "conf": 0.7498884797096252,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-368.jpg",
+      "crop_id": "base_s0_suland_iid_198"
+     },
+     {
+      "box": [
+       282.79766845703125,
+       375.390869140625,
+       294.72479248046875,
+       386.56024169921875
+      ],
+      "conf": 0.6265947818756104,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-368.jpg",
+      "crop_id": "base_s0_suland_iid_199"
+     },
+     {
+      "box": [
+       27.493579864501953,
+       490.3055419921875,
+       50.32063674926758,
+       514.0743408203125
+      ],
+      "conf": 0.4139457941055298,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-368.jpg",
+      "crop_id": "base_s0_suland_iid_200"
+     },
+     {
+      "box": [
+       448.0721130371094,
+       346.64794921875,
+       458.2533264160156,
+       356.4359130859375
+      ],
+      "conf": 0.35750237107276917,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-368.jpg",
+      "crop_id": "base_s0_suland_iid_201"
+     },
+     {
+      "box": [
+       432.29681396484375,
+       336.47259521484375,
+       451.20904541015625,
+       354.40960693359375
+      ],
+      "conf": 0.6166161894798279,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-372.jpg",
+      "crop_id": "base_s0_suland_iid_202"
+     },
+     {
+      "box": [
+       470.083740234375,
+       285.92962646484375,
+       480.0,
+       307.991943359375
+      ],
+      "conf": 0.5104645490646362,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-372.jpg",
+      "crop_id": "base_s0_suland_iid_203"
+     },
+     {
+      "box": [
+       96.45635986328125,
+       372.65802001953125,
+       111.10357666015625,
+       384.51727294921875
+      ],
+      "conf": 0.48184481263160706,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-372.jpg",
+      "crop_id": "base_s0_suland_iid_204"
+     },
+     {
+      "box": [
+       114.87962341308594,
+       482.63153076171875,
+       131.2959442138672,
+       497.81439208984375
+      ],
+      "conf": 0.6872089505195618,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_205"
+     },
+     {
+      "box": [
+       30.658658981323242,
+       492.60479736328125,
+       56.51005554199219,
+       519.8048706054688
+      ],
+      "conf": 0.64764404296875,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_206"
+     },
+     {
+      "box": [
+       261.4465026855469,
+       553.36083984375,
+       278.5435485839844,
+       569.537841796875
+      ],
+      "conf": 0.6457042694091797,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_207"
+     },
+     {
+      "box": [
+       161.04188537597656,
+       320.86102294921875,
+       171.97132873535156,
+       330.53753662109375
+      ],
+      "conf": 0.6399582624435425,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_208"
+     },
+     {
+      "box": [
+       398.43878173828125,
+       435.88421630859375,
+       410.84979248046875,
+       450.0086669921875
+      ],
+      "conf": 0.5354849696159363,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_209"
+     },
+     {
+      "box": [
+       352.4295654296875,
+       520.289306640625,
+       367.18798828125,
+       532.283447265625
+      ],
+      "conf": 0.4612043499946594,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_210"
+     },
+     {
+      "box": [
+       322.490234375,
+       589.8233642578125,
+       336.744140625,
+       603.1575927734375
+      ],
+      "conf": 0.45787304639816284,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-376.jpg",
+      "crop_id": "base_s0_suland_iid_211"
+     },
+     {
+      "box": [
+       132.6043701171875,
+       362.2605895996094,
+       148.78372192382812,
+       376.4346618652344
+      ],
+      "conf": 0.7586351633071899,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_212"
+     },
+     {
+      "box": [
+       318.4311828613281,
+       410.7353515625,
+       329.6775817871094,
+       420.40362548828125
+      ],
+      "conf": 0.6176667809486389,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_213"
+     },
+     {
+      "box": [
+       294.4527893066406,
+       394.8463439941406,
+       315.6736145019531,
+       410.7832946777344
+      ],
+      "conf": 0.5987839698791504,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_214"
+     },
+     {
+      "box": [
+       322.0501708984375,
+       450.8565673828125,
+       335.269287109375,
+       464.52362060546875
+      ],
+      "conf": 0.5580095052719116,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_215"
+     },
+     {
+      "box": [
+       451.9414978027344,
+       445.1904296875,
+       470.6555480957031,
+       463.98199462890625
+      ],
+      "conf": 0.5253133773803711,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_216"
+     },
+     {
+      "box": [
+       391.94097900390625,
+       366.9222412109375,
+       404.78338623046875,
+       379.7559814453125
+      ],
+      "conf": 0.5071031451225281,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_217"
+     },
+     {
+      "box": [
+       368.9721374511719,
+       403.387451171875,
+       379.6725769042969,
+       414.1312255859375
+      ],
+      "conf": 0.43939805030822754,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-380.jpg",
+      "crop_id": "base_s0_suland_iid_218"
+     },
+     {
+      "box": [
+       275.9266662597656,
+       435.8017578125,
+       287.6322937011719,
+       446.486572265625
+      ],
+      "conf": 0.7012459635734558,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-384.jpg",
+      "crop_id": "base_s0_suland_iid_219"
+     },
+     {
+      "box": [
+       243.99264526367188,
+       406.57135009765625,
+       255.65219116210938,
+       417.93402099609375
+      ],
+      "conf": 0.6916283369064331,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-384.jpg",
+      "crop_id": "base_s0_suland_iid_220"
+     },
+     {
+      "box": [
+       337.201904296875,
+       488.17767333984375,
+       352.29248046875,
+       501.11663818359375
+      ],
+      "conf": 0.5745949149131775,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-384.jpg",
+      "crop_id": "base_s0_suland_iid_221"
+     },
+     {
+      "box": [
+       431.28802490234375,
+       523.462890625,
+       448.49554443359375,
+       540.068603515625
+      ],
+      "conf": 0.407713919878006,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-384.jpg",
+      "crop_id": "base_s0_suland_iid_222"
+     },
+     {
+      "box": [
+       192.66812133789062,
+       537.0125732421875,
+       208.28738403320312,
+       552.6011962890625
+      ],
+      "conf": 0.7070308327674866,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_223"
+     },
+     {
+      "box": [
+       176.2296142578125,
+       408.6793212890625,
+       186.84271240234375,
+       418.85272216796875
+      ],
+      "conf": 0.6826053261756897,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_224"
+     },
+     {
+      "box": [
+       297.47650146484375,
+       467.2801513671875,
+       310.29412841796875,
+       481.537353515625
+      ],
+      "conf": 0.5816783308982849,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_225"
+     },
+     {
+      "box": [
+       188.08883666992188,
+       496.2019958496094,
+       202.14547729492188,
+       510.0109558105469
+      ],
+      "conf": 0.5325836539268494,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_226"
+     },
+     {
+      "box": [
+       186.09718322753906,
+       373.98046875,
+       194.68882751464844,
+       383.54779052734375
+      ],
+      "conf": 0.4994317889213562,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_227"
+     },
+     {
+      "box": [
+       85.09375,
+       514.6014404296875,
+       97.23324584960938,
+       526.0770263671875
+      ],
+      "conf": 0.4988325834274292,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_228"
+     },
+     {
+      "box": [
+       289.06951904296875,
+       383.7657775878906,
+       299.13311767578125,
+       392.9999694824219
+      ],
+      "conf": 0.4562688171863556,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_229"
+     },
+     {
+      "box": [
+       331.99169921875,
+       450.504150390625,
+       344.67486572265625,
+       460.5670166015625
+      ],
+      "conf": 0.4448361098766327,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_230"
+     },
+     {
+      "box": [
+       236.62533569335938,
+       490.9888916015625,
+       248.59024047851562,
+       502.55615234375
+      ],
+      "conf": 0.4132547974586487,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_231"
+     },
+     {
+      "box": [
+       355.4063720703125,
+       481.4464416503906,
+       368.474609375,
+       491.6822814941406
+      ],
+      "conf": 0.38105806708335876,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-388.jpg",
+      "crop_id": "base_s0_suland_iid_232"
+     },
+     {
+      "box": [
+       225.47039794921875,
+       452.41058349609375,
+       242.23260498046875,
+       466.07623291015625
+      ],
+      "conf": 0.5703062415122986,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_233"
+     },
+     {
+      "box": [
+       330.0145263671875,
+       418.0277099609375,
+       348.2349853515625,
+       434.669677734375
+      ],
+      "conf": 0.4971328675746918,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_234"
+     },
+     {
+      "box": [
+       180.0963897705078,
+       626.6561279296875,
+       199.70668029785156,
+       639.8729248046875
+      ],
+      "conf": 0.48354241251945496,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_235"
+     },
+     {
+      "box": [
+       235.09060668945312,
+       413.67193603515625,
+       251.13400268554688,
+       426.71343994140625
+      ],
+      "conf": 0.475372850894928,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_236"
+     },
+     {
+      "box": [
+       311.2286071777344,
+       479.80694580078125,
+       321.7012023925781,
+       492.47760009765625
+      ],
+      "conf": 0.43732842803001404,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_237"
+     },
+     {
+      "box": [
+       257.44427490234375,
+       465.1002197265625,
+       276.745849609375,
+       481.8714599609375
+      ],
+      "conf": 0.4033636152744293,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_238"
+     },
+     {
+      "box": [
+       372.43499755859375,
+       383.15911865234375,
+       381.43560791015625,
+       391.82135009765625
+      ],
+      "conf": 0.3917700946331024,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_239"
+     },
+     {
+      "box": [
+       267.99530029296875,
+       522.2860107421875,
+       283.29730224609375,
+       537.3494873046875
+      ],
+      "conf": 0.3788614869117737,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-392.jpg",
+      "crop_id": "base_s0_suland_iid_240"
+     },
+     {
+      "box": [
+       286.78387451171875,
+       496.0306396484375,
+       309.33294677734375,
+       514.4811401367188
+      ],
+      "conf": 0.7135310769081116,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_241"
+     },
+     {
+      "box": [
+       159.18051147460938,
+       536.8953857421875,
+       176.92428588867188,
+       552.9840087890625
+      ],
+      "conf": 0.6437774896621704,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_242"
+     },
+     {
+      "box": [
+       230.70465087890625,
+       597.66455078125,
+       254.4376220703125,
+       623.015869140625
+      ],
+      "conf": 0.5914945602416992,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_243"
+     },
+     {
+      "box": [
+       295.70703125,
+       457.125732421875,
+       308.88763427734375,
+       467.962890625
+      ],
+      "conf": 0.5535727739334106,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_244"
+     },
+     {
+      "box": [
+       233.77584838867188,
+       429.91192626953125,
+       242.46115112304688,
+       438.21490478515625
+      ],
+      "conf": 0.474301278591156,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_245"
+     },
+     {
+      "box": [
+       225.36888122558594,
+       465.9781494140625,
+       233.8824920654297,
+       479.6768798828125
+      ],
+      "conf": 0.396032452583313,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-396.jpg",
+      "crop_id": "base_s0_suland_iid_246"
+     },
+     {
+      "box": [
+       148.62591552734375,
+       118.37493896484375,
+       161.74600219726562,
+       135.64227294921875
+      ],
+      "conf": 0.5566244125366211,
+      "kind": "localisation",
+      "best_iou": 0.4263820344643362,
+      "image": "suland_ITA-v2_ITA-v2-4.jpg"
+     },
+     {
+      "box": [
+       96.49211883544922,
+       573.25439453125,
+       114.78157806396484,
+       588.134521484375
+      ],
+      "conf": 0.4686572551727295,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-4.jpg",
+      "crop_id": "base_s0_suland_iid_247"
+     },
+     {
+      "box": [
+       112.01126861572266,
+       464.0823974609375,
+       125.7994613647461,
+       476.1943359375
+      ],
+      "conf": 0.400068074464798,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-4.jpg",
+      "crop_id": "base_s0_suland_iid_248"
+     },
+     {
+      "box": [
+       380.3541259765625,
+       548.28466796875,
+       392.45806884765625,
+       559.58349609375
+      ],
+      "conf": 0.36899828910827637,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-4.jpg",
+      "crop_id": "base_s0_suland_iid_249"
+     },
+     {
+      "box": [
+       64.59930419921875,
+       379.0654602050781,
+       77.14736938476562,
+       391.0508728027344
+      ],
+      "conf": 0.4866352081298828,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-40.jpg",
+      "crop_id": "base_s0_suland_iid_250"
+     },
+     {
+      "box": [
+       72.68313598632812,
+       447.2821044921875,
+       89.05332946777344,
+       462.2525634765625
+      ],
+      "conf": 0.4662220776081085,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-40.jpg",
+      "crop_id": "base_s0_suland_iid_251"
+     },
+     {
+      "box": [
+       100.35874938964844,
+       409.8970947265625,
+       111.94442749023438,
+       421.9129638671875
+      ],
+      "conf": 0.3973499834537506,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-40.jpg",
+      "crop_id": "base_s0_suland_iid_252"
+     },
+     {
+      "box": [
+       58.55418395996094,
+       256.0230712890625,
+       70.19761657714844,
+       266.732177734375
+      ],
+      "conf": 0.3922320008277893,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-40.jpg",
+      "crop_id": "base_s0_suland_iid_253"
+     },
+     {
+      "box": [
+       71.34049224853516,
+       308.273681640625,
+       81.77637481689453,
+       319.63623046875
+      ],
+      "conf": 0.3657030761241913,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-40.jpg",
+      "crop_id": "base_s0_suland_iid_254"
+     },
+     {
+      "box": [
+       185.2628936767578,
+       571.4169921875,
+       199.7725067138672,
+       587.2421875
+      ],
+      "conf": 0.5664896368980408,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-400.jpg",
+      "crop_id": "base_s0_suland_iid_255"
+     },
+     {
+      "box": [
+       395.9346008300781,
+       402.83978271484375,
+       411.5624694824219,
+       417.72314453125
+      ],
+      "conf": 0.4638778865337372,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-400.jpg",
+      "crop_id": "base_s0_suland_iid_256"
+     },
+     {
+      "box": [
+       433.49658203125,
+       520.090087890625,
+       445.3009033203125,
+       529.619384765625
+      ],
+      "conf": 0.41619324684143066,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-400.jpg",
+      "crop_id": "base_s0_suland_iid_257"
+     },
+     {
+      "box": [
+       287.13043212890625,
+       472.5355529785156,
+       298.83160400390625,
+       483.2001037597656
+      ],
+      "conf": 0.40458613634109497,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-400.jpg",
+      "crop_id": "base_s0_suland_iid_258"
+     },
+     {
+      "box": [
+       185.81558227539062,
+       482.5625,
+       197.76339721679688,
+       493.8951416015625
+      ],
+      "conf": 0.3862206041812897,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-400.jpg",
+      "crop_id": "base_s0_suland_iid_259"
+     },
+     {
+      "box": [
+       240.9664306640625,
+       489.0310974121094,
+       250.06414794921875,
+       498.0689392089844
+      ],
+      "conf": 0.6957120895385742,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-415.jpg",
+      "crop_id": "base_s0_suland_iid_260"
+     },
+     {
+      "box": [
+       217.53530883789062,
+       329.59527587890625,
+       231.02664184570312,
+       342.47015380859375
+      ],
+      "conf": 0.572451651096344,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-415.jpg",
+      "crop_id": "base_s0_suland_iid_261"
+     },
+     {
+      "box": [
+       346.05340576171875,
+       343.66961669921875,
+       353.25201416015625,
+       351.14892578125
+      ],
+      "conf": 0.5712300539016724,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-415.jpg",
+      "crop_id": "base_s0_suland_iid_262"
+     },
+     {
+      "box": [
+       28.563100814819336,
+       379.60272216796875,
+       39.15013885498047,
+       389.10601806640625
+      ],
+      "conf": 0.5868536829948425,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-435.jpg",
+      "crop_id": "base_s0_suland_iid_263"
+     },
+     {
+      "box": [
+       239.0253448486328,
+       378.3848571777344,
+       253.29917907714844,
+       389.9460754394531
+      ],
+      "conf": 0.5014699697494507,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-435.jpg",
+      "crop_id": "base_s0_suland_iid_264"
+     },
+     {
+      "box": [
+       0.0,
+       292.0395202636719,
+       15.95986557006836,
+       311.1676330566406
+      ],
+      "conf": 0.4999812841415405,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-44.jpg",
+      "crop_id": "base_s0_suland_iid_265"
+     },
+     {
+      "box": [
+       41.386627197265625,
+       312.845703125,
+       50.70292663574219,
+       321.527587890625
+      ],
+      "conf": 0.4664081037044525,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-44.jpg",
+      "crop_id": "base_s0_suland_iid_266"
+     },
+     {
+      "box": [
+       446.20452880859375,
+       457.28717041015625,
+       459.346923828125,
+       469.77789306640625
+      ],
+      "conf": 0.41281214356422424,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-44.jpg",
+      "crop_id": "base_s0_suland_iid_267"
+     },
+     {
+      "box": [
+       209.78341674804688,
+       367.5762939453125,
+       219.462646484375,
+       375.5185546875
+      ],
+      "conf": 0.36710867285728455,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-44.jpg",
+      "crop_id": "base_s0_suland_iid_268"
+     },
+     {
+      "box": [
+       212.01971435546875,
+       475.5169677734375,
+       221.6287841796875,
+       485.5401611328125
+      ],
+      "conf": 0.6685904860496521,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_269"
+     },
+     {
+      "box": [
+       57.27896499633789,
+       452.76593017578125,
+       72.45645141601562,
+       467.77630615234375
+      ],
+      "conf": 0.5697557330131531,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_270"
+     },
+     {
+      "box": [
+       245.608642578125,
+       439.9308776855469,
+       255.78863525390625,
+       449.5422668457031
+      ],
+      "conf": 0.533629298210144,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_271"
+     },
+     {
+      "box": [
+       289.4324951171875,
+       402.09161376953125,
+       304.1419677734375,
+       416.61566162109375
+      ],
+      "conf": 0.5097601413726807,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_272"
+     },
+     {
+      "box": [
+       190.834228515625,
+       322.91741943359375,
+       208.58157348632812,
+       340.34869384765625
+      ],
+      "conf": 0.4727441072463989,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_273"
+     },
+     {
+      "box": [
+       238.09054565429688,
+       560.72216796875,
+       258.6373596191406,
+       577.9017333984375
+      ],
+      "conf": 0.40045738220214844,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-455.jpg",
+      "crop_id": "base_s0_suland_iid_274"
+     },
+     {
+      "box": [
+       314.57763671875,
+       413.59393310546875,
+       323.38763427734375,
+       422.31439208984375
+      ],
+      "conf": 0.7430317401885986,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_275"
+     },
+     {
+      "box": [
+       165.95147705078125,
+       497.620361328125,
+       177.45687866210938,
+       508.494384765625
+      ],
+      "conf": 0.7334169149398804,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_276"
+     },
+     {
+      "box": [
+       177.07965087890625,
+       451.012451171875,
+       186.88970947265625,
+       460.1661376953125
+      ],
+      "conf": 0.6557342410087585,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_277"
+     },
+     {
+      "box": [
+       109.18750762939453,
+       471.1747741699219,
+       120.67981719970703,
+       482.3716125488281
+      ],
+      "conf": 0.630230188369751,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_278"
+     },
+     {
+      "box": [
+       281.1337890625,
+       519.5274658203125,
+       292.0972900390625,
+       530.6346435546875
+      ],
+      "conf": 0.5785503387451172,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_279"
+     },
+     {
+      "box": [
+       325.9389953613281,
+       442.11962890625,
+       336.9555969238281,
+       451.98681640625
+      ],
+      "conf": 0.5455036163330078,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_280"
+     },
+     {
+      "box": [
+       220.64633178710938,
+       501.267578125,
+       242.36947631835938,
+       515.460693359375
+      ],
+      "conf": 0.5400114059448242,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_281"
+     },
+     {
+      "box": [
+       25.974395751953125,
+       456.822265625,
+       43.08301544189453,
+       472.6993408203125
+      ],
+      "conf": 0.5144948363304138,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_282"
+     },
+     {
+      "box": [
+       99.056396484375,
+       485.52099609375,
+       128.61959838867188,
+       510.11724853515625
+      ],
+      "conf": 0.508492112159729,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_283"
+     },
+     {
+      "box": [
+       143.22068786621094,
+       395.6761474609375,
+       155.44313049316406,
+       405.79052734375
+      ],
+      "conf": 0.47788330912590027,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_284"
+     },
+     {
+      "box": [
+       204.1956787109375,
+       455.389892578125,
+       214.7767333984375,
+       465.5731201171875
+      ],
+      "conf": 0.46821483969688416,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_285"
+     },
+     {
+      "box": [
+       197.45138549804688,
+       544.5794677734375,
+       210.48904418945312,
+       554.885009765625
+      ],
+      "conf": 0.46453970670700073,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_286"
+     },
+     {
+      "box": [
+       233.52777099609375,
+       566.057373046875,
+       249.89630126953125,
+       582.1357421875
+      ],
+      "conf": 0.4329322278499603,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_287"
+     },
+     {
+      "box": [
+       400.2149963378906,
+       552.3636474609375,
+       413.8007507324219,
+       567.21142578125
+      ],
+      "conf": 0.38726186752319336,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_288"
+     },
+     {
+      "box": [
+       229.4123077392578,
+       623.1023559570312,
+       244.6610870361328,
+       637.6484985351562
+      ],
+      "conf": 0.3693631589412689,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_289"
+     },
+     {
+      "box": [
+       252.7488250732422,
+       410.3221435546875,
+       270.56414794921875,
+       426.72314453125
+      ],
+      "conf": 0.359086811542511,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_290"
+     },
+     {
+      "box": [
+       336.33544921875,
+       588.6055297851562,
+       354.765625,
+       609.9799194335938
+      ],
+      "conf": 0.34901243448257446,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-475.jpg",
+      "crop_id": "base_s0_suland_iid_291"
+     },
+     {
+      "box": [
+       160.6781005859375,
+       345.9119873046875,
+       173.85064697265625,
+       358.03973388671875
+      ],
+      "conf": 0.508432924747467,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-48.jpg",
+      "crop_id": "base_s0_suland_iid_292"
+     },
+     {
+      "box": [
+       63.04882049560547,
+       417.210205078125,
+       82.9401626586914,
+       435.815185546875
+      ],
+      "conf": 0.41168034076690674,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-48.jpg",
+      "crop_id": "base_s0_suland_iid_293"
+     },
+     {
+      "box": [
+       280.61273193359375,
+       281.4217529296875,
+       291.503662109375,
+       292.33306884765625
+      ],
+      "conf": 0.39267534017562866,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-48.jpg",
+      "crop_id": "base_s0_suland_iid_294"
+     },
+     {
+      "box": [
+       135.57302856445312,
+       348.881103515625,
+       149.822265625,
+       361.5693359375
+      ],
+      "conf": 0.4859439730644226,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-49.jpg",
+      "crop_id": "base_s0_suland_iid_295"
+     },
+     {
+      "box": [
+       292.6322937011719,
+       290.86102294921875,
+       301.9489440917969,
+       300.83831787109375
+      ],
+      "conf": 0.4802373945713043,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-49.jpg",
+      "crop_id": "base_s0_suland_iid_296"
+     },
+     {
+      "box": [
+       131.1033935546875,
+       383.3161926269531,
+       146.37249755859375,
+       398.2320251464844
+      ],
+      "conf": 0.42585813999176025,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-49.jpg",
+      "crop_id": "base_s0_suland_iid_297"
+     },
+     {
+      "box": [
+       391.150634765625,
+       424.4407958984375,
+       401.4842529296875,
+       434.52215576171875
+      ],
+      "conf": 0.5435194969177246,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-56.jpg",
+      "crop_id": "base_s0_suland_iid_298"
+     },
+     {
+      "box": [
+       383.33538818359375,
+       394.890625,
+       394.21160888671875,
+       406.0645751953125
+      ],
+      "conf": 0.4444674253463745,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-56.jpg",
+      "crop_id": "base_s0_suland_iid_299"
+     },
+     {
+      "box": [
+       207.7581024169922,
+       329.6021728515625,
+       226.6314239501953,
+       343.21661376953125
+      ],
+      "conf": 0.411759614944458,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-56.jpg",
+      "crop_id": "base_s0_suland_iid_300"
+     },
+     {
+      "box": [
+       112.9058609008789,
+       358.17547607421875,
+       123.18492889404297,
+       368.58697509765625
+      ],
+      "conf": 0.4014217257499695,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-56.jpg",
+      "crop_id": "base_s0_suland_iid_301"
+     },
+     {
+      "box": [
+       254.82241821289062,
+       392.1602783203125,
+       264.9944152832031,
+       400.7991943359375
+      ],
+      "conf": 0.37134599685668945,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-56.jpg",
+      "crop_id": "base_s0_suland_iid_302"
+     },
+     {
+      "box": [
+       126.57278442382812,
+       405.072509765625,
+       137.88864135742188,
+       415.9322509765625
+      ],
+      "conf": 0.6782659888267517,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-61.jpg",
+      "crop_id": "base_s0_suland_iid_303"
+     },
+     {
+      "box": [
+       340.29351806640625,
+       474.6921691894531,
+       353.09063720703125,
+       487.0994567871094
+      ],
+      "conf": 0.6250852346420288,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-61.jpg",
+      "crop_id": "base_s0_suland_iid_304"
+     },
+     {
+      "box": [
+       464.0009765625,
+       546.7198486328125,
+       479.59423828125,
+       561.2117919921875
+      ],
+      "conf": 0.7324404120445251,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-65.jpg",
+      "crop_id": "base_s0_suland_iid_305"
+     },
+     {
+      "box": [
+       144.92713928222656,
+       548.5030517578125,
+       155.62010192871094,
+       559.6072998046875
+      ],
+      "conf": 0.6812440752983093,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-65.jpg",
+      "crop_id": "base_s0_suland_iid_306"
+     },
+     {
+      "box": [
+       200.48977661132812,
+       469.96051025390625,
+       212.03317260742188,
+       480.92266845703125
+      ],
+      "conf": 0.6186248064041138,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-65.jpg",
+      "crop_id": "base_s0_suland_iid_307"
+     },
+     {
+      "box": [
+       263.7593078613281,
+       427.59796142578125,
+       278.9447326660156,
+       440.76824951171875
+      ],
+      "conf": 0.5018210411071777,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-65.jpg",
+      "crop_id": "base_s0_suland_iid_308"
+     },
+     {
+      "box": [
+       303.068603515625,
+       530.53955078125,
+       317.24462890625,
+       545.53662109375
+      ],
+      "conf": 0.40539658069610596,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-65.jpg",
+      "crop_id": "base_s0_suland_iid_309"
+     },
+     {
+      "box": [
+       7.682317733764648,
+       373.22222900390625,
+       20.84625244140625,
+       385.20501708984375
+      ],
+      "conf": 0.5798937678337097,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_310"
+     },
+     {
+      "box": [
+       117.14987182617188,
+       477.96710205078125,
+       130.44747924804688,
+       490.3712158203125
+      ],
+      "conf": 0.5338534116744995,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_311"
+     },
+     {
+      "box": [
+       345.68817138671875,
+       413.54974365234375,
+       355.35064697265625,
+       422.956298828125
+      ],
+      "conf": 0.48971498012542725,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_312"
+     },
+     {
+      "box": [
+       45.080894470214844,
+       541.0419921875,
+       58.50690460205078,
+       551.537353515625
+      ],
+      "conf": 0.45115023851394653,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_313"
+     },
+     {
+      "box": [
+       460.90155029296875,
+       549.6641845703125,
+       479.87554931640625,
+       567.9403076171875
+      ],
+      "conf": 0.37280505895614624,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_314"
+     },
+     {
+      "box": [
+       153.94300842285156,
+       118.74819946289062,
+       167.01475524902344,
+       135.70489501953125
+      ],
+      "conf": 0.3706797957420349,
+      "kind": "localisation",
+      "best_iou": 0.49310871198958456,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg"
+     },
+     {
+      "box": [
+       364.4913330078125,
+       623.590087890625,
+       382.072998046875,
+       639.4901123046875
+      ],
+      "conf": 0.3528374135494232,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-8.jpg",
+      "crop_id": "base_s0_suland_iid_315"
+     },
+     {
+      "box": [
+       163.5234375,
+       411.64404296875,
+       176.0921630859375,
+       422.77020263671875
+      ],
+      "conf": 0.5090501308441162,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-81.jpg",
+      "crop_id": "base_s0_suland_iid_316"
+     },
+     {
+      "box": [
+       243.40939331054688,
+       396.96112060546875,
+       259.6230163574219,
+       412.1837158203125
+      ],
+      "conf": 0.387680321931839,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v2_ITA-v2-81.jpg",
+      "crop_id": "base_s0_suland_iid_317"
+     },
+     {
+      "box": [
+       311.4361877441406,
+       564.941650390625,
+       322.9180603027344,
+       576.696533203125
+      ],
+      "conf": 0.38033995032310486,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v36_ITA-v36-320.jpg",
+      "crop_id": "base_s0_suland_iid_318"
+     },
+     {
+      "box": [
+       269.822998046875,
+       100.97683715820312,
+       365.1898193359375,
+       299.03375244140625
+      ],
+      "conf": 0.6488609313964844,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v36_ITA-v36-464.jpg",
+      "crop_id": "base_s0_suland_iid_319"
+     },
+     {
+      "box": [
+       312.607666015625,
+       173.16928100585938,
+       340.40728759765625,
+       202.78848266601562
+      ],
+      "conf": 0.6534562706947327,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v36_ITA-v36-581.jpg",
+      "crop_id": "base_s0_suland_iid_320"
+     },
+     {
+      "box": [
+       175.71478271484375,
+       191.4752655029297,
+       191.74090576171875,
+       207.20570373535156
+      ],
+      "conf": 0.42875373363494873,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v36_ITA-v36-722.jpg",
+      "crop_id": "base_s0_suland_iid_321"
+     },
+     {
+      "box": [
+       97.32471466064453,
+       232.29214477539062,
+       256.378173828125,
+       442.4644470214844
+      ],
+      "conf": 0.5273133516311646,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_ITA-v36_ITA-v36-74.jpg",
+      "crop_id": "base_s0_suland_iid_322"
+     }
+    ]
+   },
+   "suland_ood": {
+    "n_img": 336,
+    "counts": {
+     "background": 16,
+     "localisation": 4,
+     "duplicate": 0
+    },
+    "fps": [
+     {
+      "box": [
+       401.15887451171875,
+       430.4049072265625,
+       411.63116455078125,
+       441.0845947265625
+      ],
+      "conf": 0.3945000469684601,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00059.jpg",
+      "crop_id": "base_s0_suland_ood_000"
+     },
+     {
+      "box": [
+       0.202667236328125,
+       0.0,
+       101.98004913330078,
+       133.8040771484375
+      ],
+      "conf": 0.4140196740627289,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00176.jpg",
+      "crop_id": "base_s0_suland_ood_001"
+     },
+     {
+      "box": [
+       402.2671813964844,
+       344.79638671875,
+       422.0726013183594,
+       363.5361328125
+      ],
+      "conf": 0.5318200588226318,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00182.jpg",
+      "crop_id": "base_s0_suland_ood_002"
+     },
+     {
+      "box": [
+       334.619384765625,
+       192.55247497558594,
+       480.0,
+       476.2470703125
+      ],
+      "conf": 0.8341326117515564,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00218.jpg",
+      "crop_id": "base_s0_suland_ood_003"
+     },
+     {
+      "box": [
+       79.19422149658203,
+       420.5137939453125,
+       113.7207260131836,
+       457.3323974609375
+      ],
+      "conf": 0.5256473422050476,
+      "kind": "localisation",
+      "best_iou": 0.13121179484015003,
+      "image": "suland_US10_00269.jpg"
+     },
+     {
+      "box": [
+       79.00225830078125,
+       418.5112609863281,
+       134.42776489257812,
+       460.1700744628906
+      ],
+      "conf": 0.40772780776023865,
+      "kind": "localisation",
+      "best_iou": 0.23832495471533238,
+      "image": "suland_US10_00269.jpg"
+     },
+     {
+      "box": [
+       433.7760314941406,
+       223.59725952148438,
+       451.7882385253906,
+       244.69503784179688
+      ],
+      "conf": 0.7615757584571838,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00293.jpg",
+      "crop_id": "base_s0_suland_ood_004"
+     },
+     {
+      "box": [
+       349.6601257324219,
+       243.88418579101562,
+       368.3589172363281,
+       263.5635681152344
+      ],
+      "conf": 0.5755831599235535,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00311.jpg",
+      "crop_id": "base_s0_suland_ood_005"
+     },
+     {
+      "box": [
+       28.763954162597656,
+       214.92483520507812,
+       52.310638427734375,
+       238.94949340820312
+      ],
+      "conf": 0.3643324673175812,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00335.jpg",
+      "crop_id": "base_s0_suland_ood_006"
+     },
+     {
+      "box": [
+       269.69024658203125,
+       179.53695678710938,
+       281.09075927734375,
+       190.73275756835938
+      ],
+      "conf": 0.7019371390342712,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00346.jpg",
+      "crop_id": "base_s0_suland_ood_007"
+     },
+     {
+      "box": [
+       250.06402587890625,
+       251.99832153320312,
+       264.3245849609375,
+       267.0120544433594
+      ],
+      "conf": 0.3938218951225281,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00346.jpg",
+      "crop_id": "base_s0_suland_ood_008"
+     },
+     {
+      "box": [
+       198.06263732910156,
+       283.50067138671875,
+       225.0386199951172,
+       307.43115234375
+      ],
+      "conf": 0.5688688158988953,
+      "kind": "localisation",
+      "best_iou": 0.2380708722301559,
+      "image": "suland_US10_00408.jpg"
+     },
+     {
+      "box": [
+       80.607666015625,
+       554.5217895507812,
+       128.69931030273438,
+       604.4302368164062
+      ],
+      "conf": 0.6476023197174072,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US10_00509.jpg",
+      "crop_id": "base_s0_suland_ood_009"
+     },
+     {
+      "box": [
+       95.1826171875,
+       309.89605712890625,
+       105.75143432617188,
+       320.50860595703125
+      ],
+      "conf": 0.4960692226886749,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US2_00099.jpg",
+      "crop_id": "base_s0_suland_ood_010"
+     },
+     {
+      "box": [
+       132.471923828125,
+       349.41790771484375,
+       144.44476318359375,
+       362.61358642578125
+      ],
+      "conf": 0.612687349319458,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US2_00105.jpg",
+      "crop_id": "base_s0_suland_ood_011"
+     },
+     {
+      "box": [
+       241.86441040039062,
+       252.5145263671875,
+       252.49575805664062,
+       262.37603759765625
+      ],
+      "conf": 0.5682335495948792,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US2_00105.jpg",
+      "crop_id": "base_s0_suland_ood_012"
+     },
+     {
+      "box": [
+       216.85992431640625,
+       494.0859680175781,
+       233.31402587890625,
+       508.9603576660156
+      ],
+      "conf": 0.34886810183525085,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US2_00123.jpg",
+      "crop_id": "base_s0_suland_ood_013"
+     },
+     {
+      "box": [
+       12.412723541259766,
+       53.17108154296875,
+       31.856891632080078,
+       73.21852111816406
+      ],
+      "conf": 0.5772244930267334,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US9_00026.jpg",
+      "crop_id": "base_s0_suland_ood_014"
+     },
+     {
+      "box": [
+       170.04888916015625,
+       508.49029541015625,
+       191.9110107421875,
+       529.5120239257812
+      ],
+      "conf": 0.5270096659660339,
+      "kind": "background",
+      "best_iou": 0.0,
+      "image": "suland_US9_00170.jpg",
+      "crop_id": "base_s0_suland_ood_015"
+     },
+     {
+      "box": [
+       316.4976806640625,
+       376.8432922363281,
+       365.25994873046875,
+       421.8766174316406
+      ],
+      "conf": 0.755968451499939,
+      "kind": "localisation",
+      "best_iou": 0.3304733352166811,
+      "image": "suland_US9_00234.jpg"
+     }
+    ]
+   }
+  }
+ }
+}

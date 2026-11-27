@@ -1,0 +1,30 @@
+{
+  "config": {
+    "crops": "paper_results/stage2_v3S/s1/crops",
+    "ratio": 1.0,
+    "seed": 1,
+    "epochs": 30,
+    "patience": 6,
+    "batch": 64,
+    "lr": 2e-05,
+    "max_pos_per_epoch": 2048,
+    "select": "last",
+    "exclude_kind": ""
+  },
+  "best_epoch": 30,
+  "best_val_loss": 0.12232923464116637,
+  "val_auc": 0.9943108749727447,
+  "val_f1_at_0.5": 0.9368635437881873,
+  "val_precision_at_0.5": 0.9935205183585313,
+  "val_recall_at_0.5": 0.8863198458574181,
+  "train_crops": {
+    "pos_pool": 12408,
+    "neg_pool": 20093,
+    "pos_per_epoch": 2048,
+    "neg_per_epoch": 2048
+  },
+  "val_crops": {
+    "pos": 519,
+    "neg": 866
+  }
+}

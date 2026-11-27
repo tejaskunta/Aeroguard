@@ -41,7 +41,7 @@ def main() -> int:
                                 pad=args.pad, crop_size=args.crop_size,
                                 imgsz=[int(v) for v in args.imgsz.split(",")] if "," in args.imgsz
                                 else int(args.imgsz))
-        p = outd / names[split]
+        p = outd / names.get(split, f"raw_preds_{split}.json")
         p.write_text(json.dumps(recs), encoding="utf-8")
         print(split, "images", len(recs), "dets", sum(len(r["dets"]) for r in recs), "->", p)
     return 0

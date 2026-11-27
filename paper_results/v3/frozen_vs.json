@@ -1,0 +1,54 @@
+{
+ "frozen_at": "2026-11-27T07:44:11",
+ "variant": "V2",
+ "frozen_main_sha256": "443ced0064e2af0da24f506852018c1fc2f4e3735960cffad10d5a92a24803fe",
+ "code_sha256": "f04ffe1b64c71a9b8fc12ce02f0d19a24d33f017e346600ddb58175cdad130b0",
+ "vs_dev_sha256": "70afd8d85fcfd9f11ad6c55016c7d9f1714726eeb648ef9876cea8573a4af0bd",
+ "seeds": {
+  "0": {
+   "c0": 0.01,
+   "pi": 0.6,
+   "protect": 0.6,
+   "tau": 0.02,
+   "guard": false,
+   "valc_fp_stage1": 4.312865497076023,
+   "valc_fp_two_stage": 2.152046783625731,
+   "valc_recall_stage1": 0.928709055876686,
+   "valc_recall_two_stage": 0.9248554913294798,
+   "thr95": 0.221,
+   "v2val_check": 0.9761336515513126,
+   "cls": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\paper_results\\stage2_v3S\\s0\\cls_r3\\best.pt",
+   "cls_sha256": "c13c2068c7165cf731e021c31df81552aa6d20bf5b7de14240da4581556156af"
+  },
+  "1": {
+   "c0": 0.02,
+   "pi": "none",
+   "protect": 1.01,
+   "tau": 0.01,
+   "guard": false,
+   "valc_fp_stage1": 2.3596491228070176,
+   "valc_fp_two_stage": 1.5,
+   "valc_recall_stage1": 0.928709055876686,
+   "valc_recall_two_stage": 0.9248554913294798,
+   "thr95": 0.102,
+   "v2val_check": 0.9737470167064439,
+   "cls": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\paper_results\\stage2_v3S\\s1\\cls_r3\\best.pt",
+   "cls_sha256": "3ee33ba771d0ffc19d3d9ad56ce03ff78dd61778dee12f2b36240434acdb08d1"
+  },
+  "2": {
+   "c0": 0.01,
+   "pi": 0.8,
+   "protect": 0.8,
+   "tau": 0.01,
+   "guard": false,
+   "valc_fp_stage1": 4.2251461988304095,
+   "valc_fp_two_stage": 2.8128654970760234,
+   "valc_recall_stage1": 0.930635838150289,
+   "valc_recall_two_stage": 0.9267822736030829,
+   "thr95": 0.055,
+   "v2val_check": 0.9737470167064439,
+   "cls": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\paper_results\\stage2_v3S\\s2\\cls_r3\\best.pt",
+   "cls_sha256": "8185cbeab8132434ba0c5da5c4d21c4733620be9276c411908f292fe281a8bce"
+  }
+ }
+}

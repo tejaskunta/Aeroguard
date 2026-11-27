@@ -1,25 +1,37 @@
-\section{Data and Leakage-Audited Split}
+\section{Data}
 \label{sec:data}
 
-\subsection{Corpus}
-The corpus pools public Roboflow Universe landmine-detection exports, identified
-by source as \texttt{ds0}, \texttt{ds1}, \texttt{May} and \texttt{Jan} (labels
-from the export names, not capture dates). Images
-are downward-looking colour photographs with one class, \emph{landmine}, and
-axis-aligned boxes (Table~\ref{tab:data}). The sources differ sharply.
-\texttt{ds0} and \texttt{ds1} hold about one mine per image, while \texttt{Jan}
-and \texttt{May} hold multi-mine scenes with marker pins, up to 18 boxes per
-image. \texttt{Jan} contributes 10 of 189 test images but 77 of 253 test boxes.
-Although their file names say \texttt{lwir}, the \texttt{Jan} and \texttt{May}
-images are colour RGB, not thermal, so we make no thermal claim. The test set
-has only five mine-free images, which limits every image-level metric.
-Manual review found two test boxes that lie on a tree trunk and a fence. We
-report against the published labels.
+\subsection{Drone corpus and its leakage-audited split}
+The base model is trained on public Roboflow Universe landmine exports, which we
+identify by source as \texttt{ds0}, \texttt{ds1}, \texttt{May} and \texttt{Jan}.
+Images are downward-looking colour photographs with one class,
+\emph{landmine}, and axis-aligned boxes (Table~\ref{tab:data}). \texttt{ds0} and
+\texttt{ds1} hold about one mine per image; \texttt{Jan} and \texttt{May} hold
+multi-mine scenes with marker pins. Although their file names say
+\texttt{lwir}, the \texttt{Jan} and \texttt{May} images are the colour (0\%
+thermal blend) frames of AMLID \citep{gallagher2025amlid}, re-exported; we make
+no thermal claim.
+
+The published split leaks. An audit found $76$ source files re-exported into
+more than one split, and $63.8\%$ of validation and test images within
+perceptual-hash \citep{zauner2010phash} distance two of a training image,
+the signature of augmentation before splitting (Fig.~\ref{fig:leak}). The test
+split also had no mine-free images. We rebuilt the split group-wise: an
+evaluation image counts as leaked if a training image shares its MD5 digest,
+its Roboflow base key, or, within a source, a perceptual hash within distance two
+under all eight dihedral transforms together with a $32\times32$ RGB
+mean-squared error below $900$ (a cut set by inspecting all $146$ candidate
+pairs). Images were grouped by base key, capture session and hash edges
+($1{,}048$ groups) and each group was assigned whole to one split. The hash
+gate has a blind spot, and \texttt{Jan} test frames overlap the view of
+neighbouring training frames from the same video (6 of 10 frames by homography
+matching). The rebuilt test split is therefore used \emph{for development
+only}; every claim in this paper rests on the external sets below.
 
 \begin{table}[t]
 \centering
-\caption{Frozen, leakage-audited split (manifest SHA-256
-\texttt{\manifestsum\ldots}). ``Neg.'' counts deliberately empty images.}
+\caption{Leakage-audited split of the drone corpus (manifest SHA-256
+\texttt{\manifestsum\ldots}). ``Neg.'' counts mine-free images.}
 \label{tab:data}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrl}
@@ -33,64 +45,56 @@ Test & 189 & 253 & 5 & ds0 151, ds1 28, Jan 10 \\
 \end{tabular}
 \end{table}
 
-\subsection{The published split leaks}
-An audit of the original pooled split found $76$ Roboflow base names, that is,
-the same source file re-exported, in more than one split. It also found that
-$63.8\%$ of validation and test images had a training image within
-perceptual-hash \citep{zauner2010phash} Hamming distance two. This is the
-signature of augmentation and re-export before splitting, and the colliding
-pairs are visibly the same scene (Fig.~\ref{fig:leak}). The original test split
-also had no mine-free images, so false-alarm rates were undefined. We discarded
-it.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/base_key_collisions_test_train.jpg}
 \caption{Leakage in the published split: test images (left of each pair) and
-training images (right) that share a Roboflow base name. They show the same
-mine, terrain and shadow, differing only by crop and colour jitter.}
+training images (right) that share a Roboflow base name, differing only by crop
+and colour jitter.}
 \label{fig:leak}
 \end{figure}
 
-\subsection{Rebuilding the split}
-A validation or test image is treated as leaked if any training image shares its
-MD5 digest, its Roboflow base key, or, within the same source, a perceptual hash
-within distance two under all eight dihedral transforms \emph{and} a
-$32\times32$ RGB mean-squared error below $900$. The error cut was set by
-inspecting all $146$ candidate pairs side by side. Images were grouped by base
-key, capture session and hash edges ($1{,}048$ groups), and each group was
-assigned whole to one split. Two filtering passes removed $30$ evaluation images
-($19$ validation, $11$ test). The frozen split has no exact or base-key
-collision across splits.
+\subsection{External sets}
+\label{sec:external}
+\emph{SULAND} \citep{vivoli2024suland}, with the refined SULAND\_v2 labels
+\citep{lekhak2026sulandv2} (CC BY 4.0), contains handheld, oblique phone video
+($480\times640$ frames) of PFM-1 and PMA-2 surrogate mines. We keep its official
+sequence split, take every 8th frame with mines from the training and validation
+videos (every 4th and 6th from the IID and OOD test videos), add sparser
+mine-free frames, and merge both classes into \emph{landmine}. Its \emph{IID} test set (Italy; leaf litter, gravel and soil)
+shares sites with its training videos; its \emph{OOD} test set (United States;
+lawn) does not. The training split (1{,}366 frames, 566 without mines) is used
+only by ladder
+step~1 and its descendants; the validation split (161 frames) only to set the
+crop verifier's thresholds (Section~\ref{sec:res-neg}). No SULAND validation or
+test file is in any training set, and no test frame lies within a $32\times32$
+RGB error of 200 of a SULAND training frame (minimum 328).
 
-The near-duplicate rule is a gate and has a known blind spot. An independent
-check with ImageNet ResNet-50 embeddings showed that a same-scene pair whose
-hashes differ by more than two bits is never tested on pixel error. The check
-flagged one probable missed pair in test (\texttt{ds1\_0054} vs.\
-\texttt{ds0\_0054}) and several close neighbours just above the error cut. The
-hash test also applies only within a source, although cross-source re-exports
-exist: \texttt{ds0\_0043} vs.\ \texttt{ds1\_0043} was removed in the second
-filtering pass, and the flagged pair above is also cross-source.
-We therefore do not claim a leak-free test set. Instead, we repeat the main
-comparison on a \emph{strict subset}. It drops every test image whose nearest
-training image has a pixel error at most $900$ at any hash distance, an
-embedding cosine at least $0.95$, or an entry on the embedding check's flag
-list. This leaves 117 of 189 images (Section~\ref{sec:twostage}).
+\emph{Mine-free ground}: drone images of grassland and crop rows from RumexDrone
+\citep{rumexdrone2026} and CoFly-WeedDB \citep{krestenitis2022cofly} (CC BY
+4.0), split by site and flight into an A half, which one negative-data arm may
+train on, and a B half that is never trained on. CoFly frames are about 12\,m
+apart at 5\,m altitude, and no B frame lies within 12\,m of an A frame.
 
-\paragraph{What the leak was worth}
-A YOLOv8s detector trained on the old split scores $0.994$ mAP$_{50}$ on the
-clean test set, against $0.974$ for the clean-trained seed-0 model. However,
-140 of the 189 test images share a group with an image the old model saw in
-training. On the 49 contamination-free images the two models tie ($0.995$
-vs.\ $0.995$). In a descriptive comparison on the same 49 images, with
-thresholds picked on that subset to match recall (0.90, 0.95, 0.97) or false
-positives per image, the two models also give identical precision (Supplement). The audit is
-needed because the old split's validation and test sets were contaminated, and
-its test set had no negatives. We found no measurable inflation on the
-contamination-free images.
+\subsection{Development and sealed halves}
+Before any model in this study was scored, each external test set was split
+once into a \emph{dev} and a \emph{sealed} half by unit: SULAND by whole video,
+RumexDrone by site and time-contiguous half-flight (tiles of one photograph kept
+together), CoFly by half-flight. The sealed halves hold \Fngrass{} mine-free
+images, \Fnsulandiid{} SULAND-IID images (\Fngtiid{} mines) and \Fnsulandood{}
+SULAND-OOD images (\Fngtood{} mines). No sealed image lies within a
+$32\times32$ RGB error of 200 of any dev or training image; perceptual hashing
+proved uninformative on these textures. Dev halves gate decisions; sealed halves
+are read only by the frozen scoring scripts (Section~\ref{sec:protocol}). Before
+the split, an exploratory analysis had scored, at a different operating point,
+base seeds 0--2 and a model trained with SULAND frames on the whole SULAND test
+sets, and several models, including the repeats arm's seed~0, on the whole B
+half. These earlier looks are disclosed in Section~\ref{sec:protocol} and the
+affected (model, set) pairs are flagged in the supplement.
 
-\subsection{Provenance}
-The licence terms of the source exports were not recorded at download, so no
-image is redistributed. We release the split manifest with its digest, the
-audit files, weights and code. The manifest lets anyone
-holding the archives rebuild the split byte for byte.
+\paragraph{Provenance}
+The licence terms of the \texttt{ds0}/\texttt{ds1} exports were not recorded at
+download, so no image is redistributed. AMLID, SULAND\_v2, RumexDrone,
+CoFly-WeedDB and UAVVaste \citep{kraft2021uavvaste} are CC BY 4.0. The split and
+sealed manifests with their digests let anyone holding the archives rebuild every
+split byte for byte.

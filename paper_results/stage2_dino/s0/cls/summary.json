@@ -1,0 +1,13 @@
+{
+ "crops": "paper_results\\stage2\\crops",
+ "head": "linear",
+ "l2": 0.001,
+ "n_train": 26961,
+ "n_pos_train": 11550,
+ "n_valid": 948,
+ "val_auc": 0.9887977044994157,
+ "train_auc": 0.9897812014300237,
+ "val_precision_at_0.5": 0.9705882352941176,
+ "val_recall_at_0.5": 0.8663484486873508,
+ "extra_neg": ""
+}

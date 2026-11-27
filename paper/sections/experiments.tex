@@ -1,378 +1,183 @@
-\section{Experiments}
-\label{sec:experiments}
+\section{Results}
+\label{sec:results}
 
-Unless stated otherwise, results are on the 189-image test split (253 boxes).
-Thresholds are frozen on validation. The test set was scored under both the
-original and the revised selection rule (Section~\ref{sec:selection}), and both
-are reported.
-
-\subsection{Comparison with the base-paper recipe}
-\label{sec:basecmp}
-
-Table~\ref{tab:base} compares the base paper's whole-image classifier,
-re-trained on our split, with our single-stage detector and our two-stage
-pipeline. To compare on the base paper's own terms, we reduce the detectors to
-image decisions: an image is positive if any box is kept. Our split has only 20
-mine-free training images. The base recipe's frozen first stage calls every
-test image a mine ($\kappa=0$). After fine-tuning, it recognises two or three of
-the five mine-free test images (mean $\kappa$ \kappabase{} over three seeds),
-close to the single-stage detector. With five negatives these image-level
-figures are coarse, and at seeds 0 and 1 the two-stage pipeline's image $\kappa$
-is below the single-stage detector's. The substantive difference is
-localisation. The whole-image classifier says nothing about where the mine is.
-The tile variant (Section~\ref{sec:basemethod}) does localise, but only to a tile
-covering 25\% of the frame, while the median mine box covers 0.5\%. To find
-95.5\% of the test mines at its validation-chosen threshold, it flags 4.3 of
-its nine overlapping tiles per image, 59\% of the frame on average. The
-detectors find 97\% of the mines with boxes that together cover about 2\% of
-the frame.
-
-\begin{table}[t]
-\centering
-\caption{Base-paper recipe (batch 64, as published) vs.\ our systems on the same
-test split (mean $\pm$ s.d.\ over seeds; seeds in brackets). Image-level metrics
-treat an image as positive if any box or tile is kept and rest on only five
-mine-free test images. For the tile variant, ``recall'' is the share of mines
-whose centre lies in a flagged tile, and false positives are flagged tiles
-holding less than 10\% of any box.}
-\label{tab:base}
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
- & \multicolumn{3}{c}{Base recipe \citep{heuschmid2025thermal}} & \multicolumn{2}{c}{Ours} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}
- & frozen (1) & full (3) & tiles (3) & 1-stage (5) & 2-stage (5) \\
-\midrule
-Localisation unit & -- & -- & 25\% of frame & box & box \\
-Image bal.\ acc.\ (5 neg.) & 0.50 & $0.73\pm0.06$ & $0.79\pm0.10$ & $0.88\pm0.11$ & $0.92\pm0.08$ \\
-Image $\kappa$ (5 neg.) & $0.00$ & $0.55\pm0.10$ & $0.44\pm0.12$ & $0.73\pm0.16$ & $0.77\pm0.11$ \\
-Image recall & 1.00 & $0.99\pm0.00$ & $0.97\pm0.00$ & $0.99\pm0.01$ & $0.99\pm0.01$ \\
-Box precision & -- & -- & -- & $0.66\pm0.11$ & $0.77\pm0.08$ \\
-Box recall & -- & -- & $0.955\pm0.002$ & $0.975\pm0.005$ & $0.967\pm0.007$ \\
-FP / image & -- & -- & $0.17\pm0.02$ & $0.72\pm0.36$ & $0.40\pm0.17$ \\
-Frame flagged / image & whole & whole & 59\% & 2.2\% & 2.0\% \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Saliency points the same way (Fig.~\ref{fig:gradcam}). On 182 test images that
-both models call positive, we divide the share of Grad-CAM energy inside the mine
-box by the box's share of the image. The median of this enrichment is
-$\camyolo\times$ for the detector and $\cambase\times$ for the whole-image
-classifier, and the mean paired difference is $147$ [$125$, $170$]. The
-classifier's $7\times7$ map at 224 pixels caps its enrichment on small boxes
-(our crop verifier scores only $2.13\times$), so we read the result only as its
-evidence being weakly concentrated on the mine, consistent with scene-level
-cues learnt from a training set in which almost every image has a mine.
-Grad-CAM shows where a model looks, not whether it is right
-\citep{adebayo2018sanity}.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.9\linewidth]{figs/gradcam_headtohead.png}
-\caption{Grad-CAM on the same test images: in each pair, the YOLOv8s detector
-(left) and the base-paper whole-image MobileNetV3 (right), with the ground-truth
-box in yellow. The detector's evidence is concentrated on the mine, while the
-whole-image classifier's is spread over the scene.}
-\label{fig:gradcam}
-\end{figure*}
-
-\subsection{Two-stage vs.\ single-stage}
-\label{sec:twostage}
-
-Table~\ref{tab:twostage} gives the per-seed result under the revised rule. On
-every seed, the two-stage pipeline (C) has fewer false positives per image than
-the single-stage detector matched to its validation recall (B). The reduction is
-\fpredabs{} per image (\fpredrel{}), and every paired image-bootstrap 95\%
-interval excludes zero. The ten \texttt{Jan} test images come from only two
-capture sessions; resampling those sessions as units widens the intervals, which
-then exclude zero at seeds 1, 3 and 4 and include zero at seeds 0 and 2
-(Supplement Table~S7). Over seeds, the mean change is $-0.32$ FP/img with a $t$-interval of
-$[-0.58, -0.06]$. Precision rises by \dPrange{}. The cost is recall: C keeps 0--3
-fewer of the 253 test mines than B, a mean of \recallcost{} percentage points and
-at most 1.2. Most of the lost mines are on multi-mine \texttt{Jan} images.
-
-The effect is concentrated in \texttt{Jan}, which supplies 10 test images but
-93\%, 72\%, 95\%, 37\% and 45\% of the false-positive reduction at seeds 0--4.
-On the other 179 images the reduction is still present at every seed but small
-at two: $-0.03$, $-0.19$, $-0.01$, $-0.17$ and $-0.12$ FP/img. \texttt{Jan} is
-also 68\% of the validation boxes but 30\% of the test boxes, so validation
-selection is driven largely by this source. The re-partition test below checks
-whether the result depends on that imbalance.
-
-Under the original rule with a fixed $c_0=0.05$, C beat B at three seeds and was
-worse at two (seeds 2 and 4; Supplement Table~S1). Under the revised rule the
-direction is the same at all five seeds. Supplement Fig.~S1 shows the
-deployed points in context.
+Table~\ref{tab:ladder} gives the ladder on the sealed halves at each model's
+validation-chosen operating point, and Table~\ref{tab:map} the descriptive mAP
+on the full SULAND test sets.
 
 \begin{table*}[t]
 \centering
-\caption{Two-stage (C) vs.\ single-stage matched to C's validation recall (B) on
-test, revised rule. Thresholds are chosen on validation
-(Section~\ref{sec:selection}). $\Delta$ values are point estimates of C$-$B, with
-paired image-bootstrap 95\% intervals.}
-\label{tab:twostage}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{c c c c c c c c c c}
+\caption{The ladder on the sealed halves (\Fnsulandiid{} SULAND-IID images with
+\Fngtiid{} mines, \Fnsulandood{} SULAND-OOD images with \Fngtood{} mines,
+\Fngrass{} mine-free grass images). Box recall and false positives per image at
+each model's thr95, mean over seeds 0--2. Pooled mAP$_{50}$ is over both sealed
+SULAND halves. Differences are seed-paired with 95\% intervals (look~1:
+across-seed $t$; look~3: seed-stratified bootstrap). $^\dagger$Descriptive, not
+pre-registered.}
+\label{tab:ladder}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
 \toprule
- & & & \multicolumn{3}{c}{B: single-stage} & \multicolumn{2}{c}{C: two-stage} & & \\
-\cmidrule(lr){4-6}\cmidrule(lr){7-8}
-Seed & $c_0$ & $(\pi,\tau)$ & conf & $P$ / $R$ & FP/img & $P$ / $R$ & FP/img & $\Delta$FP/img [95\% CI] & $\Delta P$ [95\% CI] \\
+Track & Model & IID recall & IID FP/img & OOD recall & OOD FP/img & Grass FP/img & Pooled mAP$_{50}$ \\
 \midrule
-0 & 0.020 & (0.4, 0.10) & 0.045 & 0.576 / 0.976 & 0.963 & 0.688 / 0.968 & 0.587 & $-0.376$ [$-0.656$, $-0.132$] & $+0.112$ [$+0.063$, $+0.146$] \\
-1 & 0.010 & (0.4, 0.23) & 0.025 & 0.522 / 0.980 & 1.201 & 0.700 / 0.968 & 0.556 & $-0.646$ [$-1.042$, $-0.312$] & $+0.178$ [$+0.132$, $+0.208$] \\
-2 & 0.210 & (0.4, 0.24) & 0.240 & 0.796 / 0.972 & 0.333 & 0.847 / 0.960 & 0.233 & $-0.101$ [$-0.185$, $-0.037$] & $+0.051$ [$+0.022$, $+0.072$] \\
-3 & 0.045 & (0.4, 0.13) & 0.070 & 0.666 / 0.976 & 0.656 & 0.767 / 0.976 & 0.397 & $-0.259$ [$-0.386$, $-0.143$] & $+0.101$ [$+0.063$, $+0.141$] \\
-4 & 0.125 & (0.4, 0.13) & 0.130 & 0.742 / 0.968 & 0.450 & 0.844 / 0.960 & 0.238 & $-0.212$ [$-0.317$, $-0.122$] & $+0.102$ [$+0.068$, $+0.135$] \\
+PC & Base & \Fpcbaseiidr & \Fpcbaseiidfp & \Fpcbaseoodr & \Fpcbaseoodfp & \Fpcbasegrassfp & -- \\
+   & S (step 1) & \Fpcsiidr & \Fpcsiidfp & \Fpcsoodr & \Fpcsoodfp & \Fpcsgrassfp & \FwpooledS \\
+   & S + W (step 2) & \Fwiidr & \Fwiidfp & \Fwoodr & \Fwoodfp & \Fwgrassfp & \FwpooledW \\
+\midrule
+T4 & Base & \Ftfourbaseiidr & \Ftfourbaseiidfp & \Ftfourbaseoodr & \Ftfourbaseoodfp & \Ftfourbasegrassfp & -- \\
+   & S & \Ftfoursiidr & \Ftfoursiidfp & \Ftfoursoodr & \Ftfoursoodfp & \Ftfoursgrassfp & -- \\
+   & S + W$^\dagger$ & \Fwtfouriidr & \Fwtfouriidfp & \Fwtfouroodr & \Fwtfouroodfp & \Fwtfourgrassfp & -- \\
+\midrule
+\multicolumn{8}{p{0.95\textwidth}}{Step 1, S $-$ base (look 1): OOD recall \Fsdr{} \Fsdrci{} (PC, Holm $p=\Fspholm$), \Fstfourdr{} \Fstfourdrci{} (T4); IID recall \Fsdriid{} \Fsdriidci{} (PC)} \\
+\multicolumn{8}{p{0.95\textwidth}}{Step 2, S + W $-$ S (look 3): pooled mAP$_{50}$ \Fwdmap{} \Fwdmapci{} (PC); \Fwtfourdmap{} points, 95\% $t$-CI \Fwtfourdmapci{} (T4$^\dagger$)} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\paragraph{What the gain is and is not}
-Three checks bound the claim.
-(i)~\emph{Oracle.} If test labels chose the single-stage threshold at C's test
-true-positive count, that threshold would have fewer false positives than C at
-four of five seeds. At seeds 0, 1, 2 and 4 this is 28, 27, 17 and 21 against
-111, 105, 44 and 45; seed 3 is the exception, at 123 against 75. The verifier
-does not rank detections better. It gives a validation-selected operating point
-that transfers to test with fewer false alarms. In deployment, validation data
-are all one has for choosing thresholds, but the size of this transfer effect
-depends on how alike the validation and test sets are.
-(ii)~\emph{Classifier off.} Keeping only proposals with $s\ge\pi$ loses
-2.4--3.8 recall points on validation, so the recall-first rule rejects it; on
-test, C recovers 0--5 more mines than it at 10--99 more false positives.
-(iii)~\emph{Near-duplicates.} On the strict 117-image subset of
-Section~\ref{sec:data}, C has fewer false positives than B on all five seeds,
-and recall is unchanged at four of them. The interval excludes zero at three
-seeds and touches zero at the other two (Supplement Table~S4).
+\subsection{Step 1: target-ground data}
+\label{sec:res-s}
+The base model hardly works on SULAND: at its validation-chosen threshold it
+finds \Fpcbaseiidr{} of the IID mines and \Fpcbaseoodr{} of the OOD mines.
+Adding SULAND's training frames raises OOD recall to \Fpcsoodr{}, a
+seed-paired gain of \Fsdr{} \Fsdrci{}, the strongest result of the study
+(Holm-adjusted $p=\Fspholm$ over 18 comparisons), and IID recall by
+\Fsdriid{}. Every seed gains on every SULAND set. On the T4 the gain is
+\Fstfourdr{} \Fstfourdrci{}. mAP$_{50}$ on the full SULAND test sets rises from
+\Fmappcbaseiid{} to \Fmappcsiid{} (IID) and from \Fmappcbaseood{} to
+\Fmappcsood{} (OOD) on the PC, with nearly identical gains on the T4
+(Table~\ref{tab:map}).
 
-\paragraph{Robustness to the split}
-A single val/test split, especially one with a dominant validation source, may
-favour one system by chance. We therefore pooled the 370 evaluation images and
-re-split them 20 times. Groups were never divided, and half of each source's
-groups went to validation, which lowers \texttt{Jan}'s share of validation boxes
-to 51--56\%. On each new validation set we re-ran the whole selection: the
-recall-first $c_0$, then $\pi$, $\tau$ and the guard, then the recall-matched B.
-Both systems were scored on the new test set. Over the 100 seed--split runs, C
-has fewer false positives than B in \rpwin{}, and the paired interval excludes
-zero in \rpsig{}. The median change is $-0.17$ FP/img, a median reduction of
-\rpmedrel{} (interquartile range 5--50\%). Averaged over seeds, C wins in
-\rpsplits{} splits. The recall cost stays small, with a mean of 0.5 points and
-at most 3.2. The advantage is not universal. C is significantly worse in
-\rpworse{} of runs, six of these at seed~2, whose single-stage baseline is
-already the cleanest (C wins at 55\% of splits for seed~2, 75--95\% for the
-others; Supplement Table~S6). On the new-test images that come from the
-original test set, C still has fewer false positives in 78\% of runs.
+The pre-registered verdict is nonetheless \emph{no win} on the PC. The guard on
+false alarms required mean OOD FP/img to stay at most $1.10\times$ the base
+model's \Fpcbaseoodfp{}, that is \Fooodceil{}; S has \Fpcsoodfp{}. The base
+model's false-alarm rate on SULAND is low largely because it fires at almost
+nothing there, but the guard was written before the results and we keep it. On
+the T4, where the base model is noisier (\Ftfourbaseoodfp{} FP/img), S passes
+every guard and wins. Mine-free grass is unchanged (\Fpcbasegrassfp{} against
+\Fpcsgrassfp{}).
 
-\paragraph{Selection-free replication}
-The evaluated pipelines keep two choices made on the original validation
-images, the detector checkpoint (best or final epoch) and the verifier's
-early-stopping epoch, and seeds 0--2 share the verifier's training crops. We
-therefore rebuilt all five pipelines without them: the final-epoch detector for
-every seed, and a verifier trained on that seed's own crops for a fixed 30
-epochs, keeping the final weights. Seed~0 is unchanged, since its evaluated
-pipeline already used the final epochs. Under the same rule, C has fewer false
-positives than B at four of five seeds, by 20--54\%, and every one of those
-intervals excludes zero (Supplement Table~S9). Seed~3 fails: selection sets
-$\tau=0.01$, so the verifier vetoes little and C runs the detector lower than B,
-at $+0.31$ [$+0.13$, $+0.51$] FP/img; validation favoured this setting.
-Over the 20 re-partitions, the selection-free pipelines do better than the
-evaluated ones: C has fewer false positives in 84\% of runs and is
-significantly worse in 6\%, with a median reduction of 30\%, and it wins in 19
-of 20 splits when averaged over seeds.
-
-\subsection{Ablations}
-\label{sec:ablation}
-
-Table~\ref{tab:ablation} removes protection or the hard negatives from each of
-the five selection-free pipelines and re-runs the whole validation selection,
-so each variant is compared with its own recall-matched single-stage baseline.
-Without protection, the verifier can veto confident true detections. The
-selection compensates with a very low $\tau$, and the pipeline beats
-single-stage at only one seed, with a mean of 1.41 false positives per image
-against 0.55 for the full pipeline. Without detector-mined hard negatives it
-wins at two seeds, and the mean rises to 0.77. At seed~3 all three variants
-fail, for the reason given above. Crop size (160--320 pixels) and context
-(0--40\%) changed precision by at most 0.03 in single-seed runs.
+Adding SULAND frames does not cost the drone corpus its recall. On the
+development test split, base and S find \Fvtwobaser{} and \Fvtwosr{} of the
+mines, at \Fvtwobasefp{} and \Fvtwosfp{} FP/img (mean of seeds 0--2;
+development only).
 
 \begin{table}[t]
 \centering
-\caption{Ablations over the five selection-free pipelines. Each variant is
-re-selected on validation. Entries are C's test FP/img and, in brackets, C$-$B
-against that variant's own recall-matched single-stage baseline; $^\dagger$:
-paired 95\% interval includes zero (all others exclude it).}
-\label{tab:ablation}
+\caption{mAP on the full SULAND test sets (392 IID and 691 OOD images = dev +
+sealed halves); descriptive. Mean over seeds: PC base 5 seeds, all other rows
+3; S + W is one fused model, and its full-test value includes the dev halves on
+which it was selected. Seed-paired S $-$ base: IID \Fmappcsbaseiid{}
+\Fmappcsbaseiidci{}, OOD \Fmappcsbaseood{} \Fmappcsbaseoodci{} (PC). SULAND\_v2's best models
+\citep{lekhak2026sulandv2}, trained on all of SULAND's training data and tested
+on the whole sets, are shown for context only.}
+\label{tab:map}
+\small
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{cccc}
+\begin{tabular}{llcccc}
 \toprule
-Seed & Full & No protection & No hard negatives \\
+ & & \multicolumn{2}{c}{IID} & \multicolumn{2}{c}{OOD} \\
+Track & Model & mAP$_{50}$ & mAP$_{50:95}$ & mAP$_{50}$ & mAP$_{50:95}$ \\
 \midrule
-0 & 0.587 ($-0.376$) & 1.238 ($-0.228$) & 0.656 ($-0.307$) \\
-1 & 0.910 ($-0.233$) & 2.661 ($+1.519$) & 1.201 ($+0.058$)$^\dagger$ \\
-2 & 0.407 ($-0.238$) & 1.836 ($+1.190$) & 0.926 ($+0.280$) \\
-3 & 0.651 ($+0.312$) & 0.651 ($+0.312$) & 0.725 ($+0.386$) \\
-4 & 0.175 ($-0.201$) & 0.651 ($+0.259$) & 0.349 ($-0.026$)$^\dagger$ \\
+PC & Base & \Fmappcbaseiid & \Fmappcbaseiidc & \Fmappcbaseood & \Fmappcbaseoodc \\
+   & S & \Fmappcsiid & \Fmappcsiidc & \Fmappcsood & \Fmappcsoodc \\
+   & S + W & \Fmapwiid & \Fmapwiidc & \Fmapwood & \Fmapwoodc \\
+T4 & Base & \Fmaptfourbaseiid & \Fmaptfourbaseiidc & \Fmaptfourbaseood & \Fmaptfourbaseoodc \\
+   & S & \Fmaptfoursiid & \Fmaptfoursiidc & \Fmaptfoursood & \Fmaptfoursoodc \\
 \midrule
-Mean FP/img & 0.546 & 1.407 & 0.771 \\
-Mean recall & 0.975 & 0.978 & 0.982 \\
-C beats B & 4 / 5 & 1 / 5 & 2 / 5 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\subsection{Mine size, flight altitude and image quality}
-\label{sec:altitude}
-
-All of the verifier's recall cost falls on very small mines. Pooled over the five
-seeds, recall on test mines smaller than 16 pixels (square root of box area) is
-0.83 for B and 0.72 for C (C$-$B $-0.11$ [$-0.20$, $-0.04$]); in every larger
-size bin the two arms find the same mines, with recall of at least 0.97. To see
-how far this extends, we shrank the content of every test image by factors of
-0.75, 0.5, 0.35 and 0.25, as if flying higher, and scored both arms with their
-thresholds frozen from clean validation (Fig.~\ref{fig:altitude}). C keeps fewer
-false positives than B at every scale, and its recall stays within 0.03 of B's.
-Recall falls steeply below 16 pixels (0.93 at 16--24, 0.84 at 12--16 and 0.55 at
-8--12 pixels). Under AeroShield's pinhole model, a mine of diameter $D$ spans
-$D\,W/(2h\tan(\mathrm{HFOV}/2))$ pixels at altitude $h$. For its camera (HFOV
-62.2$^\circ$, 1280 pixels wide) the 16-pixel limit means flying no higher than
-\altlb{}\,m for a 12\,cm mine (2.7\,m for 8\,cm) when the frame is letterboxed to
-the $640\times640$ input, and twice as high when the full frame is cut into two
-640-pixel tiles. The simulation pads with grey and downsamples, so these limits
-are conservative; they should be checked in flight. The same frozen pipelines
-were run on degraded test images (motion blur, JPEG quality 30, half exposure,
-sensor noise). C has fewer false positives than B at all five seeds under every
-degradation, with recall within 0.013 of B, but motion blur cuts both arms' recall
-to 0.65 (Supplement Table~S10): blur, not compression or light, is the image
-problem to avoid.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figs/altitude_envelope.pdf}
-\caption{Simulated altitude, five seeds, thresholds frozen from clean
-validation. Left: recall by mine size at the detector input, pooled over seeds
-and shrink factors. Right: false positives per image against the median mine
-size of each shrink factor.}
-\label{fig:altitude}
-\end{figure}
-
-\subsection{What else lowers false alarms}
-\label{sec:improve}
-
-Table~\ref{tab:improve} lists further changes, each re-selected on validation
-with the same rule (details in Supplement Tables S11--S15). On the detector
-side, we re-trained YOLOv8s with the same recipe on a training list that repeats
-the 1{,}899 training images on which the seed-0 epoch-20 checkpoint made false
-positives and adds 580 mined false-positive crops as background images. At a
-fixed confidence of 0.05 the new detectors cut \texttt{Jan} false alarms by a
-third to two thirds on validation and test at equal recall. On the main split,
-single-stage false positives fall by \hnrel{} (\hnrange{}), almost all on the
-ten \texttt{Jan} test images, and the verifier removes only \hnver{} more. Over
-the re-partitions, the re-selected new detector has fewer false positives than
-the original in \hnrpB{} of runs and than the original two-stage pipeline in only
-\hnrpC{}: a slightly lower maximum recall forces a much lower threshold. The
-verifier still helps it in \hnrpV{}\hnmatch{}.
-
-Mine-free ground is the main data gap of the test set, which has five mine-free
-images. On 483 public mine-free drone images (grassland at about 12\,m
-\citep{rumexdrone2026} and a bare-soil cotton field at 5\,m
-\citep{krestenitis2022cofly}), the frozen pipelines raise 0.65--0.68 false alarms
-per image on grass (flower heads, stones, leaves) and 0.08--0.12 on soil, where C is lower at four of five seeds.
-Adding crops from half of the sites as verifier negatives cuts false alarms on the
-other grass sites by 13\%, with test recall unchanged; it does not remove them.
-In a strict cross-source split, a pipeline trained only on \texttt{ds0} and
-\texttt{ds1} finds 6\% of the mines in the 928 \texttt{Jan} and \texttt{May}
-images. Their mines are four times smaller than in training (16.5 against 65
-pixels), but zooming them to training size with $4\times4$ tiles lifts recall
-only to 0.21, so the failure is mostly appearance, not scale\xsrcB{}
-
-\begin{table}[t]
-\centering
-\caption{Further changes and checks (Supplement Tables S11--S15). Each change is
-re-selected on validation; FP: false positives per image. The guard (fall back
-to single-stage if $\tau$ hits the edge of its grid) was designed after seeing
-seed~3 and is reported only as a safeguard.}
-\label{tab:improve}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.55cm}c>{\raggedright\arraybackslash}p{4.75cm}}
-\toprule
-Change & Seeds & Result on test \\
-\midrule
-Detector hard negatives & \hnseeds{} & main split: B FP \hntab{}; re-partitions: below original B in \hnrpB{}, original C in \hnrpC{} \\
-Verifier + public mine-free negatives & 5 & FP on unseen grass sites 0.50$\to$0.44; test recall unchanged \\
-Boundary guard on $\tau$ & 5$\times$20 & C significantly worse in 6\%$\to$3\% of re-partitions; wins 84\%$\to$81\% \\
-Learned score fusion & 5$\times$20 & beats B in 75\% of re-partitions, worse than C in 55\% \\
-Full frame + 4 tiles & 3 & recall $<$16\,px: $+$0.00--0.05 on test, $+$0.12--0.17 at shrink 0.35; more FP on test \\
-\midrule
-\multicolumn{3}{l}{\emph{Checks without a change}} \\
-Mine-free ground (483 images) & 5 & FP B / C: grass 0.65 / 0.68, soil 0.12 / 0.08 \\
-Strict cross-source split & 1 & \xsrctab{} \\
+\multicolumn{2}{l}{SULAND\_v2 best} & 0.908 & -- & 0.799 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{System validation}
-\label{sec:deploy}
+\subsection{Step 2: seed fusion}
+\label{sec:res-w}
+On the dev halves, two of the four inference-only candidates qualified: fusion
+(W) raised pooled SULAND mAP$_{50}$ by \FdevW{} (seeds \FdevWseeds{}) and
+test-time augmentation (T) by \FdevT{} (\FdevTseeds{}). Both enlarging
+candidates lowered it: a 1280-pixel input by \FdevH{}, tiling by \FdevA{}, with
+\FdevAfp{} more false alarms per grass image. W was selected and frozen.
 
-To check that the onboard software runs the evaluated model, we replay
-AeroShield's own detector and verifier classes (ONNX backends, laptop CPU) over
-the test images with the seed-0 thresholds (Table~\ref{tab:deploy}). At
-$640\times640$ the replay closely reproduces the evaluation pipeline: 244 true
-and 109 false positives against 245 and 111. It matches 89\% of the reference
-boxes at IoU 0.5, and 180 of the 189 images keep the same number of boxes. The
-residual differences come from letterboxing and NMS in OpenCV versus
-Ultralytics. In the $512\times288$ fast mode, the mostly square test images
-are letterboxed to 288 pixels high, and recall falls to 0.933. Re-selecting the
-thresholds at that input does not help (recall 0.929 at 1.54 FP/img), because
-the mines fall below the 16-pixel limit of Section~\ref{sec:altitude}, so
-AeroShield defaults to $640\times640$.
+On the sealed halves, S + W raises pooled SULAND mAP$_{50}$ by \Fwdmappts{}
+points (95\% CI \Fwdmapptsci{}; per seed \Fwdmapseeds{}), and every guard holds:
+recall changes by \Fwgiidrecall{} (IID) and \Fwgoodrecall{} (OOD), false alarms
+by \Fwgoodfp{} (OOD) and \Fwggrassfp{} (grass) per image. The verdict is a
+\emph{win}. Per set, mAP$_{50}$ rises by \Fwoodmapdesc{} \Fwoodmapdescci{} on OOD
+and by \Fwiidmapdesc{} \Fwiidmapdescci{} on IID (across-seed, descriptive).
+Mean recall does not fall, but not every seed gains: seed~2 loses IID recall
+($0.765 \rightarrow 0.722$). Measured against step~1's ceiling, which the
+look-3 rules did not test (they compare with S), the full ladder's \Fwoodfp{}
+OOD false alarms per image are below the \Fooodceil{} that S alone exceeded,
+with recall \Fwoodr{} against the base model's \Fpcbaseoodr{}. Applied without change to the three T4 S models, fusion
+adds \Fwtfourdmap{} pooled mAP$_{50}$ points (seeds \Fwtfourdmapseeds{}) and
+lowers OOD false alarms from \Fstfouroodfpmean{} to \Fwtfouroodfp{}; this
+replication was not pre-registered.
+
+\subsection{What did not help}
+\label{sec:res-neg}
+Table~\ref{tab:neg} lists the other candidates. The P2 head is the clearest
+negative: it is the standard small-object change, its primary test was on
+SULAND-IID, the set with the smallest mines, and on both machines it adds nothing to S (IID recall \Fspvssdr{}
+\Fspvssdrci{} on the PC). None of the three data arms on the base model helps
+on sealed data: extra negatives cut recall on SULAND by \Fnguard{}, repeated
+hard images do not lower false alarms, and copy-paste lowers OOD recall. The crop verifier, trained
+on the drone corpus, removes some OOD false alarms of S (seed~0) but costs
+\Foviiddr{} IID recall. Retrained on S's own false alarms and on SULAND ground, it lowered
+pooled false alarms by \Fvsdevdfp{} per image on the dev halves but by only
+\Fvsdfp{} \Fvsdfpci{} on the sealed halves. It does cut false alarms on
+mine-free grass by about 30\% (\Fvsgrassdfp{} \Fvsgrassdfpci{} per image), but
+grass was a guard, not the primary test.
+
+\begin{table*}[t]
+\centering
+\caption{Candidates that did not win. $\Delta$ = candidate $-$ reference
+(in brackets), mean over seeds with 95\% interval; FP in false positives per
+image. Dev rows are pooled dev SULAND mAP$_{50}$ gains.}
+\label{tab:neg}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcll}
+\toprule
+Candidate (ref.) & Look & Primary result & Verdict \\
+\midrule
+P2 head, SP (S) & 1 & IID recall \Fspvssdr{} \Fspvssdrci{} & no win \\
+Negatives, N (base) & 1 & grass FP \Fndfp{} \Fndfpci{}; SULAND recall \Fnguard{} & no win \\
+Repeats, R (base) & 1 & grass FP \Frdfp{} \Frdfpci{} & no win \\
+Copy-paste, C (base, T4) & 1 & OOD recall \Fcdr{} \Fcdrci{} & no win \\
+v2 verifier (S, seed 0) & 1 & OOD FP \Fovooddfp{}; IID recall \Foviiddr{} & secondary \\
+Retrained verifier (S) & 2 & SULAND FP \Fvsdfp{} \Fvsdfpci{} & no win \\
+1280-px input, H (S) & dev & mAP$_{50}$ \FdevH{} & rejected \\
+Tiling, A (S) & dev & mAP$_{50}$ \FdevA{}; grass FP \FdevAfp{} & rejected \\
+TTA, T (S) & dev & mAP$_{50}$ \FdevT{} & qualified, smaller gain than W \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Where the base model fails}
+\label{sec:res-size}
+Table~\ref{tab:size} splits sealed recall by mine size. On the drone corpus's development test split the base model misses mainly mines
+below 16 pixels. On SULAND-OOD it misses mines of
+every size, and its recall on mines of 64 pixels or more (\Fsbbaseoodd{}) is no
+better than on 32--64-pixel mines (\Fsbbaseoodc{}). S raises recall in every
+bin.
 
 \begin{table}[t]
 \centering
-\caption{Host replay of the AeroShield onboard code (seed 0) and compute cost.
-GFLOPs $=2\times$ multiply--accumulates. Verifier cost is
-$0.43$\,GFLOPs per crop, and only borderline proposals are cropped.}
-\label{tab:deploy}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccc}
+\caption{Sealed recall by mine size (square root of box area, pixels), PC, mean
+over seeds 0--2; $n$ = mines per bin.}
+\label{tab:size}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
 \toprule
- & Evaluated & \multicolumn{2}{c}{AeroShield replay} \\
-\cmidrule(lr){3-4}
-Input & $640^2$ & $640^2$ & $512{\times}288$ \\
+Set & & $<16$ & 16--32 & 32--64 & $\ge 64$ \\
 \midrule
-TP / FP (253 GT) & 245 / 111 & 244 / 109 & 236 / 58 \\
-$P$ / $R$ & 0.688 / 0.968 & 0.691 / 0.964 & 0.803 / 0.933 \\
-FP / image & 0.587 & 0.577 & 0.307 \\
-Reference boxes matched & -- & 89\% & 69\% \\
-Crops scored / image & -- & 1.68 & 1.02 \\
-Detector GFLOPs & 28.4 & 28.4 & 10.2 \\
-Verifier share of compute & -- & 2.5\% & 4.3\% \\
-Detector, laptop CPU (ms) & -- & 60.0 & 22.4 \\
-Verifier added (ms/frame) & -- & 3.1 & -- \\
+IID & $n$ & \Fsbniida & \Fsbniidb & \Fsbniidc & \Fsbniidd \\
+    & Base & \Fsbbaseiida & \Fsbbaseiidb & \Fsbbaseiidc & \Fsbbaseiidd \\
+    & S & \Fsbsiida & \Fsbsiidb & \Fsbsiidc & \Fsbsiidd \\
+OOD & $n$ & \Fsbnooda & \Fsbnoodb & \Fsbnoodc & \Fsbnoodd \\
+    & Base & \Fsbbaseooda & \Fsbbaseoodb & \Fsbbaseoodc & \Fsbbaseoodd \\
+    & S & \Fsbsooda & \Fsbsoodb & \Fsbsoodc & \Fsbsoodd \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Cost} On a laptop CPU (ONNX Runtime, four threads, median of 200
-warm runs) the detector takes 60\,ms per frame at 640; the verifier takes
-2.0\,ms per crop, so at 1.68 crops per frame it adds about 3\,ms (5\%). An
-embedded board will be slower, but this share depends mainly on the two
-networks' relative cost (0.43 against 28.4\,GFLOPs).
-
-\paragraph{Geotagging} A Monte Carlo check (20{,}000 draws per altitude) perturbs
-the GNSS fix, relative altitude, heading and box centre by the module's default
-1$\sigma$ errors. Empirical and reported RMS errors agree within 0.3\% from 3 to
-30\,m, with 63\% and 98\% of errors inside one and two times the reported value.
-GNSS dominates: at 10\,m, RTK-grade positioning cuts the budget from 2.5 to
-0.4\,m. This checks the propagation, not the sensor figures.
-
-\paragraph{Uplink} We drove the real uplink client against an in-process fake
-server that drops requests, returns errors, loses acknowledgements, hangs, goes
-offline in bursts, refuses credentials for a stretch, and is restarted mid-run
-(three runs of 5{,}000 detections). The original client lost 273 of the 15{,}000
-detections: it dropped refused records, re-sent spooled ones only at the next
-start, and abandoned a send running at shutdown. After fixing these paths, none
-was lost: 14{,}929 reached the server and the 71 refused records were kept for an
-operator. Idempotent IDs absorbed 1{,}010 re-sends without a duplicate.

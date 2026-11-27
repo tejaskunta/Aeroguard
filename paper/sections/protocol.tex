@@ -1,0 +1,103 @@
+\section{Evaluation Protocol}
+\label{sec:protocol}
+
+\paragraph{Operating point}
+Each model and seed is scored at one threshold: the largest confidence, on a
+$0.001$ grid, at which its box recall on the drone corpus's validation split is
+at least $0.95$ (\emph{thr95}). There is no fallback; a model that cannot reach
+$0.95$ is reported as ``not reached''. Boxes match by greedy COCO-style
+assignment at IoU~$0.5$. The same validation split sets the threshold for every
+model, including those trained with SULAND frames, so no model sees SULAND
+labels at selection time. Every false-alarm rate is reported with the recall it
+was measured at.
+
+\paragraph{Why the rule is fixed}
+An earlier version of this pipeline aimed at a validation recall of $0.97$ and
+silently fell back to $0.95$ when a model could not reach it. Models that
+reached $0.97$ were then scored at a low threshold, where false alarms rise
+steeply, and models that did not were scored at the easier target.
+Table~\ref{tab:trap} scores the same detectors on the development test split
+under both rules: the old rule makes a detector trained with repeated hard
+images look nine times better than the baseline ($1.751 \rightarrow 0.185$
+FP/img for seed~0); under the fixed rule it is worse ($0.175$ against $0.079$).
+
+\begin{table}[t]
+\centering
+\caption{Same detectors, two operating-point rules (drone corpus test split,
+development only). FP/img / box recall. Old rule: validation target $0.97$ with
+silent fallback to $0.95$. Fixed rule: $0.95$, no fallback.}
+\label{tab:trap}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Detector & \multicolumn{2}{c}{Old rule} & \multicolumn{2}{c}{Fixed rule} \\
+ & conf (target) & FP/img / R & conf & FP/img / R \\
+\midrule
+Base s0 & 0.020 (0.97) & 1.751 / 0.976 & 0.347 & 0.079 / 0.960 \\
+Base s1 & 0.005 (0.97) & 4.063 / 0.988 & 0.111 & 0.503 / 0.976 \\
+Base s2 & 0.020 (0.97) & 2.333 / 0.988 & 0.378 & 0.169 / 0.972 \\
+Repeats s0 & 0.235 (0.95) & 0.185 / 0.964 & 0.239 & 0.175 / 0.964 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Metrics}
+Primary metrics are box recall and false positives per image (FP/img) at thr95,
+on the sealed halves. A threshold-free co-primary (mean FP/img over recall
+levels $0.90$--$0.98$) was pre-registered but is undefined on SULAND, where no
+model reaches recall $0.90$. mAP$_{50}$ and mAP$_{50:95}$ (101-point
+interpolation, greedy matching) are computed from the same cached predictions
+(confidence $0.001$, NMS IoU $0.7$, 300 detections, 640 pixels); our
+implementation matches Ultralytics' own validation to within $0.003$
+mAP$_{50}$ for S (\FmapchkS{}) and differs by $0.016$ for the near-zero base
+model (\FmapchkB{}). mAP is the pre-registered primary metric only for the
+third look below; elsewhere it is descriptive.
+
+\paragraph{Statistics}
+Per seed, two models are compared on the same images with a paired image
+bootstrap ($B=2000$, percentile 95\% interval). Across seeds we report the mean
+difference with a Student-$t$ 95\% interval. Where a test pools seeds, images
+are resampled within each seed and the mean over seeds is bootstrapped
+(\emph{seed-stratified}).
+
+\paragraph{Three sealed looks}
+Table~\ref{tab:looks} lists every look at the sealed halves. Before each, its
+rules were appended to a run log and every input (sealed manifest, weights,
+thresholds, code) was hashed; the scoring script checks the hashes and refuses
+a second run. In the first look, each arm had one primary test and guards, a
+win required the primary interval to exclude zero \emph{and} every guard to
+hold, and the 18 arm-by-set comparisons were Holm-corrected. The second and
+third looks were added after the first, each with one primary test, and each
+candidate was chosen on dev halves by a rule written before any candidate was
+scored. Reusing a sealed set weakens its independence. So does a disclosed
+earlier look: before the dev/sealed split, an exploratory model trained with
+SULAND frames had been scored on the whole SULAND test sets, which contain the
+sealed halves (OOD recall $0.60$ against $0.22$ for the base model at
+confidence $0.05$), and this informed the choice of step~1. We discuss both in
+Section~\ref{sec:limits}.
+
+\begin{table*}[t]
+\centering
+\caption{Every look at the sealed halves, in order.}
+\label{tab:looks}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clll}
+\toprule
+Look & Compared & Primary test & Verdict \\
+\midrule
+1 & S, SP, N, R, C vs base; SP vs S; old verifier & one per arm; Holm over 18 & S, SP: guard failed (PC), win (T4); rest: no win \\
+2 & S + retrained verifier vs S & pooled SULAND $\Delta$FP/img & no win \\
+3 & S + W vs S (W chosen on dev from T, H, A, W) & pooled SULAND $\Delta$mAP$_{50}$ & win \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Hardware tracks}
+The primary track is a laptop RTX~4070 (PC). Base, S and SP were also trained,
+with the same seeds and recipes, on a cloud T4 GPU as a replication track, as
+were the copy-paste arm and two repeats seeds; models are compared only within a
+track. Same-seed models differ between machines
+(Section~\ref{sec:res-s}), so the replication tests the recipe, not the
+weights.

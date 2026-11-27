@@ -5,88 +5,62 @@
 recorded casualties in 2024, $90\%$ of them civilians \citep{lm2025}. Survey
 before clearance is slow and dangerous, and small unmanned aerial vehicles (UAVs)
 are increasingly used to look for surface mines and indicators from the air
-\citep{nikulin2018pfm1,baur2020scatterable,gichd2026landrelease}. Deep learning
-has made such imagery searchable at scale, but a detector that is useful to a
-demining team must do three things that a benchmark score does not guarantee. It
-must say \emph{where} each suspected mine is. It must keep false alarms low enough
-that an analyst can review every one. And it must be validated on data that the
-model has not, in effect, already seen.
+\citep{nikulin2018pfm1,baur2020scatterable,gichd2026landrelease}. Off-the-shelf
+detectors such as YOLOv8 \citep{jocher2023ultralytics} make this imagery
+searchable, and a growing literature proposes ``improved YOLO'' variants for
+small objects in drone images, reporting gains of a few mAP points on a
+benchmark \citep{li2024sodyolo,wang2025sodyolo}, often from a single training
+run.
 
-This work starts from a recent study by Heuschmid \textit{et al.}
-\citep{heuschmid2025thermal}, our base paper. That study trains a lightweight
-MobileNetV3-Large \citep{howard2019mobilenetv3} classifier on thermal drone
-images of simulated mines \citep{tenorio2023thermal} and reports $96.14\%$ test
-accuracy for the question ``does this image contain a mine?''. The design is
-attractive for small platforms, but its output is one bit per image. The bit
-carries no position, so it cannot be geotagged, deduplicated across overlapping
-frames, or handed to a clearance team. It also says nothing about the false
-alarms within a frame that dominate an analyst's workload.
+For a demining team two questions matter more than a benchmark score. Does the
+detector still work on ground it was not trained on? And is a reported
+improvement real, or an artefact of how the test was run? Our starting point
+answers the first question badly. A YOLOv8s model trained on a public drone
+corpus, after we removed the corpus's train--test leakage, reaches a box
+recall of \Fvtwobaser{} on its own test split but only \Fpcbaseoodr{} at the
+unseen United States sites of the SULAND benchmark
+\citep{vivoli2024suland,lekhak2026sulandv2} when its threshold is chosen, as it
+must be in practice, on its own validation data.
 
-We keep the base paper's compact classifier but move it to the object level. In
-our two-stage \emph{detect-then-verify} pipeline, a YOLOv8s detector
-\citep{jocher2023ultralytics} proposes boxes at a recall-favouring confidence. A
-MobileNetV3-Large verifier, built with the base paper's head recipe and trained
-on square context crops, re-scores only the \emph{borderline} proposals. A
-protection threshold lets confident detections bypass the verifier, so the second
-stage can veto doubtful boxes but can never remove a confident one. The
-verifier's training negatives include the detector's own false positives.
-
-Two further problems shape the study. First, the public corpus we use pools
-Roboflow Universe landmine exports, and its published split leaks: $76$ source
-files appear in more than one split, and $63.8\%$ of evaluation images have a
-near-duplicate in training. Split design matters in this domain: Baur
-\textit{et al.} saw accuracy fall from $99.3\%$ to $71.5\%$ when moving from a
-partially to a completely withheld test set \citep{baur2020scatterable}. We
-rebuild the split group-wise before any experiment. In our data, a re-test on
-contamination-free images found no measurable inflation, so the leak's main cost
-was a contaminated validation set and a test set without negatives
-(Section~\ref{sec:data}). Second, a two-stage pipeline invites an unfair
-comparison: raising the detector's threshold alone also removes false positives.
-We therefore compare against a single-stage detector matched to the two-stage
-pipeline's \emph{validation} recall, and we choose every threshold on validation
-data.
+This paper reports how we improved that base model, one change at a time, and
+answers the second question by construction. Each candidate improvement was
+compared with the model below it on a \emph{sealed} half of the external test
+sets that no decision had touched. Rules, thresholds, checkpoints and weights
+were written to a run log and hashed before each look, and the scoring script
+refuses to run if any of them has changed. We made three looks. All three, and
+every idea that failed, are reported.
 
 \paragraph{Contributions}
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
-\item \textbf{A two-stage detect-then-verify model} for UAV surface-landmine
-detection. It re-uses the base paper's compact MobileNetV3 recipe as a protected
-object-level verifier trained with detector-mined hard negatives. Five-seed
-ablations show that protection is essential and that the mined negatives
-help (Sections~\ref{sec:method} and~\ref{sec:ablation}).
-\item \textbf{A leakage audit of a public UAV landmine corpus} and a group-wise
-re-split, released with the audit files, so that later work on this corpus can
-be evaluated without train--test contamination (Section~\ref{sec:data}).
-\item \textbf{A head-to-head with the base-paper recipe} re-trained on the same
-split. The whole-image classifier gives no location, and its Grad-CAM energy is
-only weakly concentrated on the mine. A tile-level variant localises, but must
-flag 59\% of each frame to find 96\% of the mines, while the detectors' boxes
-cover about 2\% (Section~\ref{sec:basecmp}).
-\item \textbf{Evidence that two-stage beats single-stage detection under
-deployable threshold selection.} Against a single-stage detector matched to its
-validation recall, the two-stage pipeline lowers false positives per image by
-\fpredrel{} on all five detector seeds, with every image-bootstrap interval
-excluding zero (three of five when capture sessions are resampled as units).
-A replication that selects no checkpoint on validation wins at four of five
-seeds. Over 20 grouped re-partitions, it has fewer false positives in \rpwin{}
-of 100 runs (median reduction \rpmedrel{}). The verifier costs no recall on mines of 16 pixels or more: every
-mine it loses is smaller (Section~\ref{sec:twostage}). Detector-side hard negatives halve
-false alarms at a fixed threshold, but at the deployed recall their gain is
-split-dependent too (Section~\ref{sec:improve}).
-\item \textbf{Flight-altitude guidance.} Shrinking the test images to simulate
-higher flight shows that recall holds above 0.9 down to \altpx{} pixels per mine
-and falls steeply below, for mine types seen in training. With AeroShield's camera this means flying no higher than \altlb{}\,m
-for a 12\,cm mine at the $640\times640$ input, or \alttile{}\,m if the full frame
-is cut into $640$-pixel tiles (Section~\ref{sec:altitude}).
-\item \textbf{Onboard software, tested on a laptop.} The verifier runs
-inside AeroShield's onboard module with geotagging, a store-and-forward uplink
-and a GIS dashboard with human review. A Monte Carlo check confirms the geotag
-error budget.
-Fault injection found three ways the uplink could lose detections; after the
-fix, none of 15{,}000 detections was lost under dropped links, lost
-acknowledgements and restarts (Sections~\ref{sec:system} and~\ref{sec:deploy}).
+\item \textbf{A locked-test protocol for detector improvements}
+(Section~\ref{sec:protocol}). One operating-point rule for every model, fixed
+after we found that a silent fallback in it had made a worse detector look
+nine times better; development and sealed halves split by video, site and
+flight; pre-registered primary tests and guards; and a record of every look.
+\item \textbf{Step 1: target-ground data} (Section~\ref{sec:res-s}). Adding
+1{,}366 SULAND training frames raises sealed out-of-distribution recall from
+\Fpcbaseoodr{} to \Fpcsoodr{} (difference \Fsdr{} \Fsdrci{}) and full-test
+mAP$_{50}$ from \Fmappcbaseood{} to \Fmappcsood{}, and the gain replicates on a
+second GPU. It also raises false alarms above the pre-registered ceiling, which
+we report as a failed guard.
+\item \textbf{Step 2: seed fusion} (Section~\ref{sec:res-w}). Of four
+inference-only candidates, weighted box fusion of three S seeds was selected on
+development data; on the sealed half it adds \Fwdmappts{} mAP$_{50}$ points
+(95\% CI \Fwdmapptsci{}) and lowers false alarms without lowering mean recall;
+the full ladder's out-of-distribution false-alarm rate (\Fwoodfp{}) is below
+the ceiling that S alone exceeded.
+\item \textbf{Seven ideas that did not help} (Section~\ref{sec:res-neg}),
+tested under the same rules: a stride-4 detection head, extra negative images,
+repeated hard images, copy-paste, a crop verifier retrained on the target
+ground, a larger input and tiled inference.
+\item \textbf{A diagnosis} (Section~\ref{sec:discussion}). On unseen ground the
+base model finds only \Fsbbaseoodd{} of mines of 64 pixels or more, and
+enlarging the input hurts, so the gap is one of appearance, not scale.
+\item \textbf{A leakage-audited split} of the public drone corpus
+(Section~\ref{sec:data}), with the audit files and sealed manifests.
 \end{itemize}
 
-Scope: a colour camera sees only surface mines and indicators, not buried
-ordnance; the gain is in validation-selected operating points, not ranking, and
-is not universal; the stage-1 rule was revised after a test-set failure (both
-rules reported); and there has been no flight trial (Section~\ref{sec:limits}).
+Scope: a colour camera sees only surface mines and indicators; SULAND shows
+surrogate mines in handheld, oblique phone video, not drone imagery; the second
+step triples inference cost; and there has been no flight trial
+(Section~\ref{sec:limits}).

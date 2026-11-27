@@ -1,145 +1,84 @@
-\section{Two-Stage Detect-then-Verify Model}
+\section{The Improvement Ladder}
 \label{sec:method}
 
-Fig.~\ref{fig:pipeline} shows the model. Stage 1 proposes boxes, and stage 2
-re-scores only those that are neither confidently positive nor already rejected.
+The ladder changes one thing per step and keeps everything else fixed.
+Fig.~\ref{fig:ladder} summarises it.
 
 \begin{figure}[t]
 \centering
-\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
-  node distance=4mm and 5mm, >={Latex[length=2mm]},
   box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
-              minimum height=8mm, inner sep=3pt, fill=white},
-  dec/.style={draw, diamond, aspect=2.2, align=center, font=\footnotesize, inner sep=1pt, fill=white},
-  lab/.style={font=\scriptsize, midway}]
-\node[box] (img) {UAV frame};
-\node[box, right=of img] (det) {Stage 1\\YOLOv8s\\(11.1\,M)};
-\node[dec, right=of det] (c0) {conf\\$\ge c_0$?};
-\node[dec, right=7mm of c0] (pi) {conf\\$\ge \pi$?};
-\node[box, below=9mm of pi] (crop) {square crop\\$+20\%$ context\\$224\times224$};
-\node[box, right=5mm of crop] (ver) {Stage 2\\MobileNetV3-L\\(3.1\,M)};
-\node[dec, right=5mm of ver] (tau) {$p\ge\tau$?};
-\node[box, fill=green!8] (keep) at (tau |- pi) {keep\\(geotag,\\uplink)};
-\node[box, below=9mm of c0, fill=red!6, minimum width=10mm] (drop) {drop};
-\draw[->] (img) -- (det);
-\draw[->] (det) -- node[lab, above]{boxes} (c0);
-\draw[->] (c0) -- node[lab, above]{yes} (pi);
-\draw[->] (c0) -- node[lab, right]{no} (drop);
-\draw[->] (pi) -- node[lab, above]{yes} (keep);
-\draw[->] (pi) -- node[lab, right]{no} (crop);
-\draw[->] (crop) -- (ver);
-\draw[->] (ver) -- (tau);
-\draw[->] (tau) -- node[lab, right]{yes} (keep);
-\draw[->] (tau.south) -- ++(0,-4mm) -| node[lab, above, pos=0.25]{no} (drop.south);
-\end{tikzpicture}}
-\caption{AeroShield's two-stage model. Proposals at or above the protection
-threshold $\pi$ bypass the verifier, so stage 2 can only veto borderline boxes.
-$c_0$, $\pi$ and $\tau$ are chosen on validation data.}
-\label{fig:pipeline}
+              minimum height=0.9cm, text width=1.85cm, inner sep=2pt},
+  no/.style={draw, dashed, rounded corners=2pt, align=left, font=\scriptsize,
+             text width=7.6cm, inner sep=3pt, text=black!75},
+  >={Stealth[length=2mm]}]
+\node[box] (b) {Base YOLOv8s\\drone corpus};
+\node[box, right=0.95cm of b] (s) {\textbf{S}: + 1{,}366\\SULAND frames};
+\node[box, right=0.95cm of s] (w) {\textbf{S + W}: fuse\\3 seeds (WBF)};
+\draw[->] (b) -- node[above, font=\scriptsize]{look 1} (s);
+\draw[->] (s) -- node[above, font=\scriptsize]{look 3} (w);
+\node[no, below=0.3cm of s] (n)
+  {Look 1: P2 head (SP), extra negatives (N), repeated hard images (R),
+   copy-paste (C), v2-trained crop verifier.\\
+   Look 2: crop verifier retrained on S's own false alarms.\\
+   Dev only: 1280-px input (H), tiling (A) rejected; TTA (T) not selected.};
+\end{tikzpicture}
+\caption{The ladder. Solid boxes: steps kept. S passed its primary test on both
+machines but failed a false-alarm guard on the PC (Section~\ref{sec:res-s}); S +
+W won its test. Dashed: candidates that did not win.}
+\label{fig:ladder}
 \end{figure}
 
-\subsection{Stage 1: detector}
-We fine-tune a COCO-pretrained YOLOv8s \citep{jocher2023ultralytics} with a
-single-class head for 75 epochs at $640\times640$ with batch size 8 and the
-default Ultralytics augmentation. We train five seeds (0--4) on one 8\,GB laptop
-GPU (Ultralytics 8.4.117, PyTorch 2.6). For each seed, the best-epoch or
-last-epoch checkpoint is chosen on validation. Non-maximum suppression uses
-IoU 0.7. Over the five seeds, test mAP$_{50}$ is $\maptest\pm\mapstd$ and
-mAP$_{50:95}$ is $\mapNtest\pm\mapNstd$.
+\paragraph{Base}
+YOLOv8s \citep{jocher2023ultralytics}, initialised from COCO weights, trained on
+the 3{,}907 training images of Table~\ref{tab:data} for up to 75 epochs (early
+stopping patience 20, batch 8, $640$ pixels, default augmentation). The
+checkpoint (best or last) is the one with fewer validation false alarms at
+thr95, a rule applied identically to every model. Five seeds on the PC, three on
+the T4.
 
-\subsection{Stage 2: crop verifier}
-The verifier uses the base paper's design \citep{heuschmid2025thermal}: an
-ImageNet-pretrained MobileNetV3-Large trunk \citep{howard2019mobilenetv3}, then
-global average pooling, a 128-unit ReLU layer, dropout 0.3 and one logit (3.1\,M
-parameters). Unlike the base paper, it sees a \emph{crop}, not a whole image.
-Each box is expanded to a square of side $1.4\max(w,h)$ (20\% context per side),
-clipped to the frame and resized to $224\times224$.
+\paragraph{Step 1: target-ground data (S)}
+The same recipe, seeds and checkpoint rule, with SULAND's 1{,}366 training
+frames added to the training set (5{,}273 images, 586 of them without mines).
+Pre-registered test: across-seed difference in recall on sealed SULAND-OOD,
+interval above zero, with two guards: mean OOD FP/img at most $1.10\times$ the
+base model's, and mine-free-ground FP/img at most $0.05$ higher.
 
-Training crops come from the training split only. Positives are ground-truth
-boxes with up to $\pm10\%$ shift and $0.9$--$1.2\times$ scale jitter
-($11{,}550$). Negatives ($15{,}411$) are of three kinds: random background with
-IoU below 0.1 to every mine, the detector's own false positives, and centre crops
-of empty images. The false positives ($3{,}730$ for the seed-0 crop set) are mined
-at confidence 0.05 from an epoch-20 checkpoint, keeping those with IoU below 0.3
-to any mine and at most four per image. Each epoch samples $2{,}048$ crops of
-each class (1:1), so no class weighting is needed. We fine-tune the whole network
-with Adam (learning rate $2\times10^{-5}$, batch 64, binary cross-entropy) for up
-to 30 epochs with patience 6. Augmentation is flips, $\pm15^\circ$ rotation and
-$\pm15\%$ brightness and contrast. Each detector seed has its own verifier.
-Seeds 3 and 4 also mine their own hard negatives, while seeds 0--2 share the
-crop set mined from the seed-0 detector.
+\paragraph{Step 2 candidates on top of S}
+The first look tested a stride-4 (P2) detection head on the S data (\emph{SP}),
+a common small-object change in the YOLO literature
+\citep{wang2025sodyolo}, and the crop verifier of our earlier development work:
+a MobileNetV3-Large \citep{howard2019mobilenetv3} that re-scores
+borderline detections and was trained on crops from the drone corpus only.
+Because that verifier had never seen SULAND ground, the second look retrained it
+for each S seed on 12{,}408 mine crops and about 20{,}000 background crops from
+S's training images, including 4.3--5.4k false alarms of S's epoch-20
+checkpoint, with its
+thresholds set on drone-corpus plus SULAND validation images.
+The third look tested four inference-only candidates, fixed before any of them
+was scored, with no tuned setting:
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item[T] test-time augmentation (Ultralytics defaults: left-right flip, scales
+$1$, $0.83$, $0.67$);
+\item[H] a $1280$-pixel input with the same weights;
+\item[A] tiling \citep{akyon2022sahi}: the image upscaled $2\times$, cut into
+$640$-pixel tiles with 20\% overlap, plus one full-image pass, merged by NMS at
+IoU $0.5$;
+\item[W] weighted box fusion \citep{solovyev2021wbf} of the three S seeds' raw
+predictions (IoU $0.55$, mean confidence scaled by the fraction of models that
+found the box, boxes below $0.001$ dropped).
+\end{itemize}
+On the dev halves, a candidate qualified if it raised pooled SULAND mAP$_{50}$
+for all three seeds while recall fell by at most $0.02$ and false alarms rose by
+at most $0.02$ per image; the largest mean gain won, near-ties going to the
+cheapest. Each candidate's thr95 is recomputed on the validation split. W is one
+model built from three; it is compared with each S seed in turn, so the paired
+differences still span three seeds.
 
-\subsection{Decision rule}
-A proposal with detector confidence $s$ and verifier probability $p$ is kept if
-\begin{equation}
-s \ge c_0 \;\wedge\; \bigl(s \ge \pi \;\vee\; p \ge \tau\bigr).
-\label{eq:rule}
-\end{equation}
-The \emph{protection} threshold $\pi$ is what makes the verifier safe to add:
-proposals with $s\ge\pi$ are never cropped or scored, so stage 2 cannot remove a
-confident detection, and its cost grows only with the number of doubtful boxes.
-
-\subsection{Validation-only selection}
-\label{sec:selection}
-All thresholds are fixed on the validation split before the test set is scored.
-\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
-\item $c_0$ is the detector's own recall-first deploy confidence, selected on
-that detector's validation predictions with a target box recall of 0.97
-(searched in steps of 0.005).
-\item For each $\pi\in\{0.4,0.6,0.8,\infty\}$, $\tau$ is the largest value on a
-0.01 grid whose validation recall stays within 0.5 percentage points of stage 1
-alone at $c_0$. The pair with the lowest validation false positives per image
-(FP/img) is chosen; $\pi=0.4$, the lowest value, won at every seed.
-\item \emph{Guard}: if that pair does not lower validation FP/img, stage 2 is
-switched off. The guard was introduced with the revised rule described below
-and did not fire under it. Under the original rule, validation already
-preferred the detector alone at its deploy confidence for seed 4 (1.45 vs.\ 0.96
-FP/img), so a guard against that comparison would have switched stage 2 off
-there.
-\end{enumerate}
-The single-stage comparator, arm~B, is the same detector with the one confidence
-threshold that matches the two-stage pipeline's \emph{validation} recall. Any gain
-of the two-stage arm, C, over B therefore cannot come from simply raising the
-detector threshold to the same validation recall. Arm~A is the detector alone at
-$c_0$.
-
-Our first protocol fixed $c_0=0.05$ for every seed. Two seeds have a deploy
-confidence above 0.05 (0.21 and 0.125), so for them the verifier had to clean a
-larger, dirtier pool than the baseline ever saw, and the two-stage arm was worse
-than B. Setting $c_0$ to each detector's own operating point removes that
-asymmetry. Because we made this revision after seeing the failure, we report
-the original protocol's results as well (Section~\ref{sec:twostage} and
-Supplement). The revision lowers the stage-1 threshold for most seeds, so the
-revised configuration operates at equal or higher recall and with more false positives
-in absolute terms than the original one (e.g.\ seed 0: 0.587 vs.\ 0.153 FP/img).
-We deploy it because it is the one chosen consistently by the stated
-recall-first rule.
-
-\subsection{Base-paper baseline}
-\label{sec:basemethod}
-We re-train the base paper's recipe \citep{heuschmid2025thermal} on our split.
-The input is the whole image at $224\times224$, with the same head and
-augmentation (rotation $\pm10^\circ$, zoom 10\%, brightness $0.7$--$1.0$,
-flips). Training freezes the trunk for 20 epochs of 25 steps with batch 64 and
-learning rate $10^{-4}$, then fine-tunes the last layers (the deepest blocks,
-about 50 layers) for 10 epochs at $2\times10^{-5}$. The class weights are
-recomputed for our 3{,}887:20 imbalance. The decision threshold is the
-recall-first point on validation. We use three seeds. (Our first runs used
-batch 32 and separated fewer negatives, mean image $\kappa$ 0.16; we report the
-published batch size.) Because whole images give the classifier almost no
-negatives, we also train a tile variant that gives it many: each image is cut
-into a $3\times3$ grid of overlapping square tiles of side $\min(H,W)/2$, a tile
-is positive if it holds a box centre and at least half of that box, and negative
-if it holds less than 10\% of every box. The same network is trained on these
-224-pixel tiles (15{,}103 positive, 14{,}014 negative) for a fixed 30 epochs,
-and its threshold is chosen recall-first on validation.
-
-\subsection{Metrics and statistics}
-Detections are matched greedily to ground truth at IoU 0.5 in order of
-confidence. We report box precision $P$, box recall $R$ and FP/img. Image-level
-results treat an image as positive if any box is kept. Because the test set has
-only five negatives, we report Cohen's $\kappa$ \citep{cohen1960kappa} and
-balanced accuracy rather than raw accuracy. Paired comparisons resample the 189
-test images with replacement (2{,}000 replicates, fixed seed) and report the 95\%
-percentile interval of the difference \citep{efron1993bootstrap}.
+\paragraph{Parallel arms on the base model}
+To test whether the drone corpus alone could be improved, three arms changed
+only the base model's training data: \emph{N} adds 517 mine-free images
+(grass A half and UAVVaste litter tiles \citep{kraft2021uavvaste}); \emph{R}
+repeats the training images on which the base model made false alarms; \emph{C}
+pastes mine crops onto mine-free backgrounds. N and R were trained with five
+seeds on the PC, C with three on the T4.

@@ -1,0 +1,895 @@
+{
+ "frozen_at": "2026-11-26T23:17:41",
+ "sealed_manifest_sha256": "5ad93c2b2b76f26de61d7bc52ee57a9e7e8100096185e22a59d87145022acd9b",
+ "code_sha256": {
+  "src/v3/protocol.py": "378302f4d9faa597afe32e2b25acfb921967db9aa64d2acc74a9743a8dffdd57",
+  "src/v3/compare.py": "c6a608fde1cca2d009b64672db6ae5bc223b2b9e86b2721abe7723e97d9b2d5f",
+  "src/v3/score_sealed.py": "47995ff2501af0f2168f95e252148c7b481cddb7582600121abf135e916a32df",
+  "src/v3/dump.py": "24bf3594bbea8fca3576f9d6f7e012ce0936ec64a388dabd0ee92d8d56cea14b",
+  "src/common/two_stage_eval.py": "dd3084fda57f02fde3278064a2857f864a2b5e5792a5ff32e50ffa6e56217e50",
+  "src/evaluation/phase3_eval.py": "a05d60e2945aaaa50418daa0e6320511cbf8dd79c1ccaca6af6c5e2ef7ea2719",
+  "src/analysis/twostage_repartition.py": "05c0459b3e58757ebb21850ebf8dbeb358aa36e9972ed77fb0f239bee9aab700",
+  "src/v3/gradcam.py": "2fe4d30438eabfdff8bcd09d61bc8f3033383e624777fdc4ebd1fc74de03aa2e",
+  "src/v3/a1_gradcam.py": "785ee2c542a24bfe72c522986e86eddab20ea776e1a5cf9f087e75305a4645a6",
+  "src/v3/a3_fp_taxonomy.py": "08177ac6ddc5b20d2527cfc200e924305600fbe47ee52e7f361037192025de89",
+  "src/v3/size_bins.py": "e5d6600c543801a40dad9312ab9827cf9504d15299ca431780b65aa2a758e209"
+ },
+ "models": {
+  "base_s0": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\landmine_yolov8s_75ep_s0_v2\\weights\\last.pt",
+   "weights_sha256": "5ad4d077c268045d0700ba28e717639d2b04f170675475afe3a61f2714283a8e",
+   "thr95": 0.347,
+   "val": {
+    "conf": 0.347,
+    "fp_per_image": 0.26519337016574585,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 48,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "base_s1": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\landmine_yolov8s_75ep_s1_v2\\weights\\last.pt",
+   "weights_sha256": "26ef9a44c12d8675cfff65483df58819865f3d891065ed8db8a810f73317aebd",
+   "thr95": 0.111,
+   "val": {
+    "conf": 0.111,
+    "fp_per_image": 0.9723756906077348,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 176,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 74,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "base_s2": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\landmine_yolov8s_75ep_s2_v2\\weights\\last.pt",
+   "weights_sha256": "68a902202f49264aac2867b51dfc06bec1fdb1bf8b7d453418ca259ea28b83fc",
+   "thr95": 0.378,
+   "val": {
+    "conf": 0.378,
+    "fp_per_image": 0.5414364640883977,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 98,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 69,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "base_s3": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\landmine_yolov8s_75ep_s3_v2\\weights\\last.pt",
+   "weights_sha256": "81d22f1a9e3c7fceac56db1377234f0e63613ac622d3cec4ffa8e622ac224dd9",
+   "thr95": 0.385,
+   "val": {
+    "conf": 0.385,
+    "fp_per_image": 0.3370165745856354,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 61,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 72,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 52,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "base_s4": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\landmine_yolov8s_75ep_s4_v2\\weights\\last.pt",
+   "weights_sha256": "0b14d41961eadeb5eaf2297f801774f74e6e1994dad2bf51db859f6a87c4f669",
+   "thr95": 0.447,
+   "val": {
+    "conf": 0.447,
+    "fp_per_image": 0.19337016574585636,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 35,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 58,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "R_s0": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s0\\weights\\best.pt",
+   "weights_sha256": "2393638dcbda145dd4eb7177024f7d761acfb9ff7eff8d561101b88ee46c73c1",
+   "thr95": 0.239,
+   "val": {
+    "conf": 0.239,
+    "fp_per_image": 0.27071823204419887,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 49,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "R_s1": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s1\\weights\\best.pt",
+   "weights_sha256": "61ebaaf676229c1f9dc78e123d5fc5ed68b907572ca45f76bd5462bf577aa9a0",
+   "thr95": 0.184,
+   "val": {
+    "conf": 0.184,
+    "fp_per_image": 0.4696132596685083,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 85,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 59,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "R_s2": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s2\\weights\\best.pt",
+   "weights_sha256": "851d5eb2b88cf57089b9873cd1a55d35d55a2160d32fa61296c7ef00cb1d868f",
+   "thr95": 0.286,
+   "val": {
+    "conf": 0.286,
+    "fp_per_image": 0.4585635359116022,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 83,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 67,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 47,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "R_s3": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s3\\weights\\best.pt",
+   "weights_sha256": "35e5b2e79bbca1b663cb5d517cd6a51f75f2f84ea02c1300766d89f96d10fe7f",
+   "thr95": 0.043,
+   "val": {
+    "conf": 0.043,
+    "fp_per_image": 10.933701657458563,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 1979,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 69,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 49,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "R_s4": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s4\\weights\\last.pt",
+   "weights_sha256": "dd4ed490f1cc8dd165d2508dc503dd6bcdc54e2793ca27708c151431195dee0d",
+   "thr95": 0.062,
+   "val": {
+    "conf": 0.062,
+    "fp_per_image": 1.6795580110497237,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 304,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 65,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 45,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "N_s0": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_N_s0\\weights\\last.pt",
+   "weights_sha256": "c467f69d5a8a58cafeb13770d86ffe9772481a7ed2e643345a1e5cd7f3508f7f",
+   "thr95": 0.231,
+   "val": {
+    "conf": 0.231,
+    "fp_per_image": 0.3701657458563536,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 67,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 57,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "N_s1": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_N_s1\\weights\\best.pt",
+   "weights_sha256": "0e0dfbd2c0a000ca43082b85f71d89e6944322e0ac3504a6570464394245a55b",
+   "thr95": 0.066,
+   "val": {
+    "conf": 0.066,
+    "fp_per_image": 1.723756906077348,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 312,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 72,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "N_s2": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_N_s2\\weights\\best.pt",
+   "weights_sha256": "1959767b72b68ad89211864bd1b3867cd57c8117cacdf57b352defef116928b9",
+   "thr95": 0.205,
+   "val": {
+    "conf": 0.205,
+    "fp_per_image": 0.3867403314917127,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 70,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 55,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "N_s3": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_N_s3\\weights\\last.pt",
+   "weights_sha256": "c7a1f5178f532c2d0e8fd905f56bb250c08e1f1dbdc7db223d9f0a06883f080d",
+   "thr95": 0.166,
+   "val": {
+    "conf": 0.166,
+    "fp_per_image": 0.5911602209944752,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 107,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 72,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "N_s4": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_N_s4\\weights\\best.pt",
+   "weights_sha256": "4fddefd410b5ff8c68b1870cd820b6872b9ffbf30022a75989eec979b4cf17d6",
+   "thr95": 0.238,
+   "val": {
+    "conf": 0.238,
+    "fp_per_image": 0.9060773480662984,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 164,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 72,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 52,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "base_s0_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_base_s0_kaggle\\weights\\best.pt",
+   "weights_sha256": "a7ff94f00399038148a6e22af3340b2370240d4b2eeb6e9ad9ee9f2b23300e7d",
+   "thr95": 0.086,
+   "val": {
+    "conf": 0.086,
+    "fp_per_image": 1.0386740331491713,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 188,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 69,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 49,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "base_s1_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_base_s1_kaggle\\weights\\best.pt",
+   "weights_sha256": "392d7a5d955c33cff3c6346a25e7a19b98388a7ec898d2634c3da181139c59de",
+   "thr95": 0.264,
+   "val": {
+    "conf": 0.264,
+    "fp_per_image": 0.5303867403314917,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 96,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 57,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "base_s2_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_base_s2_kaggle\\weights\\best.pt",
+   "weights_sha256": "c23f44c0ba5c1bb35a42a2f70c6721c88f7eb124c8e735f8ee476305aeb1f930",
+   "thr95": 0.15,
+   "val": {
+    "conf": 0.15,
+    "fp_per_image": 0.9392265193370166,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 170,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 58,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "C_s0": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_cp_s0_kaggle\\weights\\best.pt",
+   "weights_sha256": "6ba6ffeb33e741fb4388c5bfeeb392e0e98b98d16c30f5b922e2a90610f12a2b",
+   "thr95": 0.036,
+   "val": {
+    "conf": 0.036,
+    "fp_per_image": 2.5303867403314917,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 458,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 63,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "C_s1": {
+   "track": "T4",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_cp_s1_kaggle\\weights\\last.pt",
+   "weights_sha256": "34557aeb3e538a90870adb1297160b8b6ca88f26d56f5de677aea572ceefdf63",
+   "thr95": 0.067,
+   "val": {
+    "conf": 0.067,
+    "fp_per_image": 1.5524861878453038,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 281,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 68,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 48,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "C_s2": {
+   "track": "T4",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_cp_s2_kaggle\\weights\\last.pt",
+   "weights_sha256": "6b69cd89744ae0c4fbc7bf36d95a7182dd3989f93644c647d44ceef6cb861277",
+   "thr95": 0.191,
+   "val": {
+    "conf": 0.191,
+    "fp_per_image": 1.7624309392265194,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 319,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 71,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "S_s0": {
+   "track": "PC",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_S_s0\\weights\\last.pt",
+   "weights_sha256": "7cc8160fc5ded1d3143c18daf30d9565354d27943363a0484641bf0e03c3afd1",
+   "thr95": 0.221,
+   "val": {
+    "conf": 0.221,
+    "fp_per_image": 0.49171270718232046,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 89,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "S_s1": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_S_s1\\weights\\best.pt",
+   "weights_sha256": "e9e193ece8049574f97f138c6699597750194968a1dc4af9a30f5374bbcf7468",
+   "thr95": 0.121,
+   "val": {
+    "conf": 0.121,
+    "fp_per_image": 0.7458563535911602,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 135,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 66,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 46,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "S_s2": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_S_s2\\weights\\best.pt",
+   "weights_sha256": "94d12100c43ae670ba926e1a2fcca910cf92eef985739d0b6a8fe9e0c94cf02d",
+   "thr95": 0.072,
+   "val": {
+    "conf": 0.072,
+    "fp_per_image": 1.3093922651933703,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 237,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 55,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s0": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_SP_s0\\weights\\best.pt",
+   "weights_sha256": "a547a269aeb8e339d071e4ea3dffbd7c0b99cfb62c2314c3f17cc6a53d4e3244",
+   "thr95": 0.269,
+   "val": {
+    "conf": 0.269,
+    "fp_per_image": 0.39226519337016574,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 71,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s1": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_SP_s1\\weights\\best.pt",
+   "weights_sha256": "93e66bf0f0f365beb337ddb391c6b0ba858f2cf5f0fb4cada54a9f61edf89cf8",
+   "thr95": 0.184,
+   "val": {
+    "conf": 0.184,
+    "fp_per_image": 0.6298342541436464,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 114,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s2": {
+   "track": "PC",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_v3_SP_s2\\weights\\best.pt",
+   "weights_sha256": "663a7a65c0760a86757e8aa6e88a96cccdeca4b203f666380e895e73e86dea57",
+   "thr95": 0.198,
+   "val": {
+    "conf": 0.198,
+    "fp_per_image": 0.8674033149171271,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 157,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 72,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 52,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "S_s0_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sul3_s0_kaggle\\weights\\best.pt",
+   "weights_sha256": "daca7c6c826bedb2c75be926722260ebb97f37850b70e719132787b1d2e39037",
+   "thr95": 0.114,
+   "val": {
+    "conf": 0.114,
+    "fp_per_image": 0.7900552486187845,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 143,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "S_s1_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sul3_s1_kaggle\\weights\\best.pt",
+   "weights_sha256": "d378e1c352b6dfef70fb993bd91582641567764e173e651eb794a1030d4918d9",
+   "thr95": 0.108,
+   "val": {
+    "conf": 0.108,
+    "fp_per_image": 0.7016574585635359,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 127,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "S_s2_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sul3_s2_kaggle\\weights\\best.pt",
+   "weights_sha256": "7a9ff5f8c1d4f63356ea0635b801d5961d80ba893f8bd56c54b1e3e0b5256304",
+   "thr95": 0.185,
+   "val": {
+    "conf": 0.185,
+    "fp_per_image": 0.5082872928176796,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 92,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 73,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s0_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sp3_s0_kaggle\\weights\\best.pt",
+   "weights_sha256": "268d845c8540b32cba53f18307ff25399d439bc8fd76550c8f65a52bf444e978",
+   "thr95": 0.345,
+   "val": {
+    "conf": 0.345,
+    "fp_per_image": 0.49171270718232046,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 89,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 65,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s1_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sp3_s1_kaggle\\weights\\best.pt",
+   "weights_sha256": "a9f6fb481b8ef0be5b65292c6d2b08d42fdff06e8352e7cfb69761228f7086dc",
+   "thr95": 0.085,
+   "val": {
+    "conf": 0.085,
+    "fp_per_image": 1.1049723756906078,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 200,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 75,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 74,
+    "nan": false,
+    "early_stopped": false,
+    "finished": true
+   }
+  },
+  "SP_s2_t4": {
+   "track": "T4",
+   "ckpt": "last",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_sp3_s2_kaggle\\weights\\last.pt",
+   "weights_sha256": "df1999d04b08315dd64a8b7660f90cb9522d1321ff24cb8d4db548ca29919a83",
+   "thr95": 0.185,
+   "val": {
+    "conf": 0.185,
+    "fp_per_image": 0.9060773480662984,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 164,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 62,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 42,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "R_s1_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s1_kaggle\\weights\\best.pt",
+   "weights_sha256": "1bbc86c5d39d4acead0a25fed4d260ef1b65dead390e25bbd8f86386ff34ee9c",
+   "thr95": 0.273,
+   "val": {
+    "conf": 0.273,
+    "fp_per_image": 0.35911602209944754,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 65,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 72,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 52,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  },
+  "R_s2_t4": {
+   "track": "T4",
+   "ckpt": "best",
+   "weights": "C:\\Users\\Delta\\Downloads\\SafeMineAI-main\\runs\\detect\\runs\\detect\\det_r2_hnrep_s2_kaggle\\weights\\best.pt",
+   "weights_sha256": "bb3e4c7cea63ec69674da5e5754c939a3bbf2e7ebd39d4c16f3e7482654094a0",
+   "thr95": 0.136,
+   "val": {
+    "conf": 0.136,
+    "fp_per_image": 0.4530386740331492,
+    "recall": 0.9522673031026253,
+    "tp": 399,
+    "fp": 82,
+    "n_gt": 419,
+    "n_img": 181
+   },
+   "health": {
+    "epochs_run": 73,
+    "epochs_cfg": 75,
+    "patience": 20,
+    "best_epoch": 53,
+    "nan": false,
+    "early_stopped": true,
+    "finished": true
+   }
+  }
+ },
+ "verifier_weights_sha256": "671e70f902cb3bcc8e27edf21666593e8b91830a143a00a264e5144cdd5813a2"
+}

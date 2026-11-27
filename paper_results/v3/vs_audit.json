@@ -1,0 +1,17 @@
+{
+ "train": {
+  "images": 5273,
+  "label_files": 5273
+ },
+ "valid": {
+  "images": 342,
+  "label_files": 342
+ },
+ "counts_ok": true,
+ "suland_test_in_train": 0,
+ "suland_test_in_valid": 0,
+ "dev_or_sealed_in_train_or_valid": 0,
+ "suland_valid_in_train": 0,
+ "only_expected_files": true,
+ "PASS": true
+}

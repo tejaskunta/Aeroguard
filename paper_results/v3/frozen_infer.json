@@ -1,0 +1,8 @@
+{
+ "frozen_at": "2026-11-27T09:04:54",
+ "selected": "W",
+ "frozen_main_sha256": "443ced0064e2af0da24f506852018c1fc2f4e3735960cffad10d5a92a24803fe",
+ "infer_dev_sha256": "7691e1e5c1ce16b594edd1a88eed7621bd944ab08f11e5c395520190f5c838f5",
+ "infer_dev_code_sha256": "d6ecd3871825acf201b8f2c39c1d6ee95902f8088a1c626ff53d9502defc2705",
+ "code_sha256": "bce83e2906bf5ee81d3d623f1b2d5c0ecfd0fd8dac4e37c28f3bfd0f6150c93d"
+}
