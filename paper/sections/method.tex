@@ -1,4 +1,4 @@
-\section{Proposed Methodology}
+\section{The Improvement Ladder}
 \label{sec:method}
 
 A detector $f$ maps an image to boxes $b_j$ with confidences $c_j$. A model is
@@ -127,6 +127,7 @@ on the T4. That decision was made after the first look and is part of what the
 reader should weigh.
 
 \subsection{Step 2: Weighted Box Fusion of Seeds (W)}
+\input{figs/fig_pipeline}
 Three S models trained with seeds 0, 1 and 2 are run on the same image, each at
 confidence $0.001$. Weighted box fusion \citep{solovyev2021wbf} sorts all their
 boxes by confidence and clusters boxes that overlap a cluster's fused box at
@@ -141,7 +142,7 @@ A box found by all three seeds keeps its mean confidence; a box found by one
 seed is scaled to a third of it. The fused model gets its own $\tau_{95}$ from
 \eqref{eq:thr}. It is one model built from three, so it is compared with each S
 seed in turn and the paired differences still span three seeds. It costs three
-forward passes per image.
+forward passes per image. Fig.~\ref{fig:pipeline} shows the complete model.
 
 \subsection{Other Candidates}
 The first look also tested a stride-4 (P2) detection head on the S data
@@ -176,30 +177,7 @@ cheapest.
 Fig.~\ref{fig:ladder} summarises the ladder and every candidate, and
 Algorithm~\ref{alg:ladder} the procedure applied to each step.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
-              minimum height=0.9cm, text width=1.85cm, inner sep=2pt},
-  no/.style={draw, dashed, rounded corners=2pt, align=left, font=\scriptsize,
-             text width=7.6cm, inner sep=3pt, text=black!75},
-  >={Stealth[length=2mm]}]
-\node[box, fill=blue!6] (b) {Base YOLOv8s\\drone corpus};
-\node[box, fill=green!8, right=0.95cm of b] (s) {\textbf{S}: + 1{,}366\\SULAND frames};
-\node[box, fill=orange!10, right=0.95cm of s] (w) {\textbf{S + W}: fuse\\3 seeds (WBF)};
-\draw[->] (b) -- node[above, font=\scriptsize]{look 1} (s);
-\draw[->] (s) -- node[above, font=\scriptsize]{look 3} (w);
-\node[no, below=0.3cm of s] (n)
-  {Look 1: P2 head (SP), extra negatives (N), repeated hard images (R),
-   copy-paste (C), v2-trained crop verifier.\\
-   Look 2: crop verifier retrained on S's own false alarms.\\
-   Dev only: 1280-px input (H), tiling (A) rejected; TTA (T) not selected.};
-\end{tikzpicture}
-\caption{The ladder. Solid boxes: steps kept. S passed its primary test on both
-machines but failed a false-alarm guard on the PC (Section~\ref{sec:res-s}); S +
-W won its test. Dashed: candidates that did not win.}
-\label{fig:ladder}
-\end{figure}
+\input{figs/fig_ladder}
 
 \begin{algorithm}[t]
 \caption{One step of the locked-test ladder}

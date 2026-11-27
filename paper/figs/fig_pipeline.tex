@@ -1,0 +1,69 @@
+% Model pipeline of the final ladder step (S + W). Numbers are fixed settings, not results.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2mm]},
+  blk/.style={draw, rounded corners=2pt, align=center, minimum height=0.62cm, inner sep=2pt},
+  bb/.style={blk, fill=blue!8, text width=1.55cm},
+  nk/.style={blk, fill=teal!10, text width=1.35cm},
+  hd/.style={blk, fill=violet!9, text width=1.55cm},
+  io/.style={blk, fill=gray!8, minimum height=1.1cm},
+  key/.style={blk, fill=orange!12, very thick},
+  note/.style={align=center, font=\scriptsize, text=black!70},
+  data/.style={blk, fill=green!8, text width=6.2cm, minimum height=0.8cm}
+]
+% input
+\node[io, text width=1.35cm] (img) at (0,0) {Image\\$640\times640$};
+% three detectors
+\foreach \k/\y in {0/1.05, 1/0, 2/-1.05} {
+  \node[bb] (bb\k) at (3.0,\y) {Backbone\\[-1pt]{\scriptsize CSPDarknet}};
+  \node[nk, right=0.22cm of bb\k] (nk\k) {Neck\\[-1pt]{\scriptsize PAN-FPN}};
+  \node[hd, right=0.22cm of nk\k] (hd\k) {Head\\[-1pt]{\scriptsize P3 / P4 / P5}};
+  \draw[->] (bb\k) -- (nk\k);
+  \draw[->] (nk\k) -- (hd\k);
+  \draw[->] (img.east) -- ([xshift=-0.75cm]bb\k.west) -- (bb\k.west)
+    node[note, pos=0.5, above=-1pt] {seed \k};
+}
+\coordinate (lft) at ([xshift=-0.8cm]bb0.west);
+\coordinate (top) at ([yshift=0.42cm]bb0.north);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners=3pt, fill=green!3, inner sep=0.15cm,
+      fit=(bb0)(hd2)(lft)(top)] (det) {};
+\end{scope}
+\node[note, anchor=north west, align=left] at ([xshift=0.08cm,yshift=-0.04cm]det.north west)
+  {\textbf{S}: YOLOv8s $\times$3 seeds (conf.\ 0.001, NMS 0.7)};
+% fusion
+\node[key, text width=3.45cm, minimum height=2.7cm] (wbf) at (11.15,0)
+  {\textbf{W: weighted box fusion}\\[2pt]
+   cluster boxes at IoU $>0.55$\\[3pt]
+   $\hat b=\dfrac{\sum_{i} c_i b_i}{\sum_i c_i}$\\[3pt]
+   $\hat c=\dfrac{\min(|C|,3)}{3}\cdot\bar c$};
+\foreach \k in {0,1,2} {
+  \draw[->] (hd\k.east) -- (wbf.west |- hd\k.east);
+}
+% threshold and output
+\node[io, text width=1.75cm] (thr) at (14.3,0) {Threshold\\$\hat c \ge \tau_{95}$};
+\node[io, text width=1.45cm, fill=red!6] (out) at (16.45,0) {Detections\\box + score};
+\draw[->] (wbf) -- (thr);
+\draw[->] (thr) -- (out);
+% training data (above) and threshold source (below)
+\node[data, anchor=south] (train) at ([yshift=0.5cm]det.north)
+  {\textbf{Step 1 training data}: drone corpus (3{,}907 images)
+   + SULAND training frames (1{,}366)};
+\draw[->, thick, green!45!black] (train) -- (det.north);
+\node[blk, fill=yellow!10, text width=3.3cm, anchor=north] (val) at ([yshift=-0.55cm]thr.south)
+  {Drone-corpus validation\\(181 images), Eq.~\eqref{eq:thr}};
+\draw[->, thick, black!60] (val) -- (thr);
+\node[note, anchor=north] at ([yshift=-0.1cm]det.south)
+  {Base model: one detector, drone corpus only, no fusion};
+\end{tikzpicture}
+\caption{The final model (S + W). Three YOLOv8s detectors, identical except
+for the training seed, are trained on drone-corpus plus SULAND frames
+(step~1). At test time each proposes boxes at confidence $0.001$; weighted box
+fusion (Eq.~\eqref{eq:wbf}) merges them, keeping the full confidence of boxes
+that all three seeds find and scaling down boxes that only one or two find; the
+fused confidence is thresholded at $\tau_{95}$, chosen on drone-corpus
+validation images only (Eq.~\eqref{eq:thr}).}
+\label{fig:pipeline}
+\end{figure*}

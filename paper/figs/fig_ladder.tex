@@ -1,0 +1,48 @@
+% The ladder as a staircase. Bar heights are drawn to scale from sealed OOD recall
+% (0.184, 0.515, 0.542; 3.2 cm per 1.0); the printed labels come from facts.tex.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >={Stealth[length=1.8mm]},
+  bar/.style={draw, rounded corners=1pt, minimum width=1.45cm, anchor=south},
+  rej/.style={draw, dashed, rounded corners=2pt, align=left, text width=2.55cm,
+              inner sep=2pt, text=black!70, fill=gray!4}
+]
+\draw[black!40] (-0.95,0) -- (6.2,0);
+\draw[black!40, ->] (-0.95,0) -- (-0.95,2.15)
+  node[above, align=center, text=black!70] {OOD recall\\at $\tau_{95}$};
+\foreach \v/\h in {0.25/0.8, 0.5/1.6} {
+  \draw[black!15] (-0.95,\h) -- (6.2,\h);
+  \node[left, text=black!55] at (-0.95,\h) {\v};
+}
+% bars (x = centre)
+\node[bar, fill=blue!12,   minimum height=0.589cm] (b0) at (0.25,0) {};
+\node[bar, fill=green!18,  minimum height=1.648cm] (b1) at (2.75,0) {};
+\node[bar, fill=orange!22, minimum height=1.734cm] (b2) at (5.25,0) {};
+% values above bars
+\node[above, align=center] at (b0.north) {\textbf{\Fpcbaseoodr}};
+\node[above, align=center] at (b1.north) {\textbf{\Fpcsoodr}};
+\node[above, align=center] at (b2.north) {\textbf{\Fwoodr}};
+% labels below axis
+\node[below, align=center, text width=2.0cm] at (b0.south) {\textbf{Base}\\YOLOv8s, drone corpus\\FP/img \Fpcbaseoodfp\\mAP$_{50}$ \Fmappcbaseood};
+\node[below, align=center, text width=2.0cm] at (b1.south) {\textbf{S}\\+ SULAND frames\\FP/img \Fpcsoodfp\\mAP$_{50}$ \Fmappcsood};
+\node[below, align=center, text width=2.0cm] at (b2.south) {\textbf{S + W}\\fuse 3 seeds\\FP/img \Fwoodfp\\mAP$_{50}$ \Fmapwood};
+% steps
+\draw[->, thick, green!40!black] (1.05,0.45) -- (1.95,0.45);
+\node[above, align=center, text=green!30!black] at (1.5,0.5) {look 1\\\Fsdr};
+\draw[->, thick, orange!70!black] (3.55,1.2) -- (4.45,1.2);
+\node[above, align=center, text=orange!50!black] at (4.0,1.25) {look 3\\+\Fwdmappts{} pts};
+% rejected candidates
+\node[rej, anchor=north] at (1.5,-1.55) {\textbf{No win (look 1):} P2 head, extra negatives, repeats, copy-paste, v2 verifier};
+\node[rej, anchor=north] at (4.4,-1.55) {\textbf{No win:} retrained verifier (look 2); 1280 px, tiling (dev); TTA not chosen};
+\end{tikzpicture}
+\caption{The ladder on the sealed SULAND-OOD half. Bars: recall at
+$\tau_{95}$, mean over seeds (to scale). Below each bar: false positives per
+image on the same half and mAP$_{50}$ on the full OOD test set. Arrow labels:
+the pre-registered primary result of each step (look~1: OOD recall difference;
+look~3: pooled SULAND mAP$_{50}$ points). S passed its primary test on both
+machines but failed the PC false-alarm guard (Section~\ref{sec:res-s}). Dashed:
+candidates that did not win (Section~\ref{sec:res-neg}).}
+\label{fig:ladder}
+\end{figure}
