@@ -13,7 +13,7 @@ benchmark \citep{li2024sodyolo,wang2025sodyolo}, often from a single training
 run.
 
 For a demining team two questions matter more than a benchmark score. Does the
-detector still work on ground it was not trained on? And is a reported
+detector still work at sites it was not trained on? And is a reported
 improvement real, or an artefact of how the test was run? Our starting point
 answers the first question badly. A YOLOv8s model trained on a public drone
 corpus, after we removed the corpus's train--test leakage, reaches a box
@@ -23,44 +23,53 @@ unseen United States sites of the SULAND benchmark
 must be in practice, on its own validation data.
 
 This paper reports how we improved that base model, one change at a time, and
-answers the second question by construction. Each candidate improvement was
-compared with the model below it on a \emph{sealed} half of the external test
-sets that no decision had touched. Rules, thresholds, checkpoints and weights
+answers the second question by construction. Each external test set was split
+once into a \emph{dev} half, used for decisions, and a \emph{sealed} half,
+scored only by frozen scripts. Each candidate improvement was compared with the
+model below it on the sealed half. Rules, thresholds, checkpoints and weights
 were written to a run log and hashed before each look, and the scoring script
-refuses to run if any of them has changed. We made three looks. All three, and
-every idea that failed, are reported.
+refuses to run if any of them has changed. We made three looks; the first was
+confirmatory, and the second and third were pre-registered but reused the same
+sealed half. All three, and every idea that failed, are reported. We call the
+model trained with SULAND frames \emph{S} and the fusion of three S seeds
+\emph{W}.
 
 \paragraph{Contributions}
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
-\item \textbf{A locked-test protocol for detector improvements}
+\item \textbf{A pre-registered sealed-test protocol for detector improvements}
 (Section~\ref{sec:protocol}). One operating-point rule for every model, fixed
 after we found that a silent fallback in it had made a worse detector look
-nine times better; development and sealed halves split by video, site and
-flight; pre-registered primary tests and guards; and a record of every look.
-\item \textbf{Step 1: target-ground data} (Section~\ref{sec:res-s}). Adding
+nine times better; dev and sealed halves split by video, site and flight;
+pre-registered primary tests and guards; and a record of every look.
+\item \textbf{Step 1: target-domain data} (Section~\ref{sec:res-s}). Adding
 1{,}366 SULAND training frames raises sealed out-of-distribution recall from
-\Fpcbaseoodr{} to \Fpcsoodr{} (difference \Fsdr{} \Fsdrci{}) and full-test
-mAP$_{50}$ from \Fmappcbaseood{} to \Fmappcsood{}, and the gain replicates on a
-second GPU. It also raises false alarms above the pre-registered ceiling, which
-we report as a failed guard.
-\item \textbf{Step 2: seed fusion} (Section~\ref{sec:res-w}). Of four
-inference-only candidates, weighted box fusion of three S seeds was selected on
-development data; on the sealed half it adds \Fwdmappts{} mAP$_{50}$ points
-(95\% CI \Fwdmapptsci{}) and lowers false alarms without lowering mean recall;
-the full ladder's out-of-distribution false-alarm rate (\Fwoodfp{}) is below
-the ceiling that S alone exceeded.
-\item \textbf{Seven ideas that did not help} (Section~\ref{sec:res-neg}),
-tested under the same rules: a stride-4 detection head, extra negative images,
-repeated hard images, copy-paste, a crop verifier retrained on the target
-ground, a larger input and tiled inference.
-\item \textbf{A diagnosis} (Section~\ref{sec:discussion}). On unseen ground the
+\Fpcbaseoodr{} to \Fpcsoodr{} (difference \Fsdr{}; the interval excludes zero
+even when whole videos are resampled) and full-test mAP$_{50}$ from
+\Fmappcbaseood{} to \Fmappcsood{}, and the gain replicates on a second GPU. It
+also raises false alarms above the pre-registered ceiling, which we report as a
+failed guard. A SULAND-only control shows that the drone corpus adds nothing on
+SULAND; what S adds is one model that works on both domains.
+\item \textbf{Step 2: seed ensembling} (Section~\ref{sec:res-w}). Of four
+inference-only candidates, fusion of three S seeds was selected on dev data; on
+the sealed half it adds \Fwdmappts{} mAP$_{50}$ points (video-level 95\% CI
+\Fcbwci{}) without lowering mean recall, and the same fusion adds
+\Fwtfourdmap{} points on the independently trained replication models. A
+control shows that the gain comes from combining seeds, not from the fusion
+rule.
+\item \textbf{Seven ideas that did not win} (Section~\ref{sec:res-neg}), on the
+base model or on S: a stride-4 detection head, extra negative images, repeated
+hard images, copy-paste, a crop verifier retrained on the target ground, a
+larger input and tiled inference.
+\item \textbf{A diagnosis} (Section~\ref{sec:discussion}). At unseen sites the
 base model finds only \Fsbbaseoodd{} of mines of 64 pixels or more, and
-enlarging the input hurts, so the gap is one of appearance, not scale.
+enlarging the input hurts, which is consistent with a gap in appearance rather
+than scale.
 \item \textbf{A leakage-audited split} of the public drone corpus
 (Section~\ref{sec:data}), with the audit files and sealed manifests.
 \end{itemize}
 
 Scope: a colour camera sees only surface mines and indicators; SULAND shows
-surrogate mines in handheld, oblique phone video, not drone imagery; the second
-step triples inference cost; and there has been no flight trial
+surrogate mines in handheld, oblique phone video, not drone imagery, so step~1
+measures a shift of sensor, viewpoint and terrain at once; the second step
+triples inference cost; and there has been no flight trial
 (Section~\ref{sec:limits}).

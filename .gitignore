@@ -141,3 +141,4 @@ paper_results/v3/audit_img/
 paper_results/v3/drydev_a1_img/
 paper_results/v3/drydev_a3_img/
 paper_results/stage2_v3S/**/crops/
+paper_results/v3/so_preds/

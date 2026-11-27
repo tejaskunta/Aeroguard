@@ -1,17 +1,19 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We improved a YOLOv8s landmine detector that had nearly failed on unseen ground,
+We improved a YOLOv8s landmine detector that had nearly failed at unseen sites,
 and tested each step on a sealed test set under rules written before the
-result. Target-ground training data raised out-of-distribution recall from
+result. Target-domain training data raised out-of-distribution recall from
 \Fpcbaseoodr{} to \Fpcsoodr{} and mAP$_{50}$ from \Fmappcbaseood{} to
-\Fmappcsood{}, on two machines, though on the PC it raised false alarms above
-the pre-registered ceiling. Weighted box fusion of three seeds then added
-\Fwdmappts{} mAP$_{50}$ points without retraining and lowered false alarms to
-below that ceiling. Seven other ideas, including the standard
-small-object changes, did not help. The base model's failure is one of
-appearance, not scale. Next steps are a fresh test set, a single distilled
-model in place of the ensemble, embedded latency and flight trials.
+\Fmappcsood{}, on two machines and with intervals that exclude zero even when
+whole videos are resampled, though on the PC it raised false alarms above the
+pre-registered ceiling. Ensembling three seeds then added \Fwdmappts{}
+mAP$_{50}$ points without retraining, on a reused sealed half, and lowered false
+alarms to below that ceiling (descriptive); the gain comes from the ensemble,
+not the fusion rule. Seven other ideas, including the standard small-object
+changes, did not win. The results are consistent with a gap in appearance rather
+than scale. Next steps are a fresh test set, a single network matched to the
+ensemble's cost, embedded latency and flight trials.
 
 \section*{Data and Code Availability}
 Images are not redistributed because the source licences of the drone corpus

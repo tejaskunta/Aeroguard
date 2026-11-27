@@ -1,0 +1,57 @@
+{
+ "note": "RUN_LOG v3 amendment 5 (c): robustness of existing sealed results; cached predictions only",
+ "S": {
+  "metric": "OOD recall, S - base, mean over seeds",
+  "units": [
+   "video:US3",
+   "video:US4",
+   "video:US5",
+   "video:US7",
+   "video:US8"
+  ],
+  "point": 0.33116883116883117,
+  "cluster_ci": [
+   0.1366982124079916,
+   0.5373467112597546
+  ],
+  "lovo": {
+   "video:US3": 0.3374827109266943,
+   "video:US4": 0.38888888888888884,
+   "video:US5": 0.395750332005312,
+   "video:US7": 0.27712418300653596,
+   "video:US8": 0.2585034013605442
+  },
+  "lovo_min": 0.2585034013605442,
+  "lovo_max": 0.395750332005312
+ },
+ "W": {
+  "metric": "pooled SULAND mAP50, W - S, mean over seeds",
+  "units": [
+   "video:ITA-v19",
+   "video:ITA-v27",
+   "video:ITA-v44",
+   "video:US3",
+   "video:US4",
+   "video:US5",
+   "video:US7",
+   "video:US8"
+  ],
+  "point": 0.04312011315944716,
+  "cluster_ci": [
+   0.03260288304502423,
+   0.0575766289474201
+  ],
+  "lovo": {
+   "video:ITA-v19": 0.046292931921693814,
+   "video:ITA-v27": 0.044888717257489295,
+   "video:ITA-v44": 0.046389890158754644,
+   "video:US3": 0.03746049192808235,
+   "video:US4": 0.03953832103128507,
+   "video:US5": 0.041258715676172154,
+   "video:US7": 0.04536663267112284,
+   "video:US8": 0.045000936757552235
+  },
+  "lovo_min": 0.03746049192808235,
+  "lovo_max": 0.046389890158754644
+ }
+}

@@ -50,7 +50,11 @@ Hardware & RTX 4070 laptop (PC); \\
 Each model and seed is scored at $\tau_{95}$, with no fallback; a model that
 cannot reach validation recall $0.95$ is reported as ``not reached''. Boxes
 match by greedy COCO-style assignment at IoU~$0.5$. Every false-alarm rate is
-reported with the recall it was measured at.
+reported with the recall it was measured at. Taking $\tau_{95}$ from the drone
+corpus's validation split for every model, including S, means that no model sees
+SULAND labels when its threshold is chosen; the price is a threshold tuned on
+another domain, so part of any recall gap on SULAND is threshold transfer. mAP,
+which needs no threshold, is reported alongside as the check.
 
 \paragraph{Why the rule is fixed}
 An earlier version of this pipeline aimed at a validation recall of $0.97$ and
@@ -99,7 +103,13 @@ Per seed, two models are compared on the same images with a paired image
 bootstrap \citep{efron1993bootstrap} ($B=2000$, percentile 95\% interval).
 Across seeds we report the mean difference with a Student-$t$ 95\% interval.
 Where a test pools seeds, images are resampled within each seed and the mean over
-seeds is bootstrapped (\emph{seed-stratified}).
+seeds is bootstrapped (\emph{seed-stratified}). Frames of one SULAND video are
+strongly correlated, and the sealed halves hold only 3 IID and 5 OOD videos, so
+the frame-level intervals of the pre-registered tests are too narrow. For the two
+results the paper's claims rest on, we therefore also resample whole videos (the
+same draw for every seed; $B=2000$) and report the range over leaving one video
+out. This robustness analysis was added after the looks and uses only their
+cached predictions.
 
 Table~\ref{tab:looks} lists every look at the sealed halves. Before each, its
 rules were appended to a run log and every input was hashed

@@ -1,35 +1,42 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\textbf{Appearance, not scale.} Three results point the same way. The base model
-misses large mines on unseen ground as often as mid-sized ones
-(Table~\ref{tab:size}); the two candidates that only make mines larger, a
-1280-pixel input and tiling, both lower mAP$_{50}$; and the P2 head, which adds
-resolution inside the network, adds nothing. What the base model lacks is the
-look of the target ground and mine types: leaf litter, lawn and oblique phone
-views of PFM-1 and PMA-2 surrogates, none of which its drone corpus contains.
-About 1{,}400 frames of that ground close most of the gap at the training sites
-(IID recall \Fpcbaseiidr{} $\rightarrow$ \Fpcsiidr{}) and part of it at unseen
-sites (OOD \Fpcbaseoodr{} $\rightarrow$ \Fpcsoodr{}, still far from the
-\Fvtwosr{} on the drone corpus), and the model keeps its recall on the original
-corpus. For a survey team this has a practical reading: before tuning the
-network, collect labelled frames from the terrain to be surveyed.
+\textbf{Appearance rather than scale.} Three results point the same way, though
+none tests appearance directly. The base model misses large mines at unseen
+sites as often as mid-sized ones (Table~\ref{tab:size}); the two candidates that
+only make mines larger, a 1280-pixel input and tiling, both lower mAP$_{50}$
+(tested on S); and the P2 head, which adds resolution inside the network, adds
+nothing. The likeliest explanation is that the base model lacks the look of the
+target domain: leaf litter, lawn and oblique phone views of PFM-1 and PMA-2
+surrogates, none of which its drone corpus contains. About 1{,}400 frames of
+that domain close most of the gap at the training sites (IID recall
+\Fpcbaseiidr{} $\rightarrow$ \Fpcsiidr{}) and part of it at unseen sites (OOD
+\Fpcbaseoodr{} $\rightarrow$ \Fpcsoodr{}, still far from the \Fvtwosr{} on the
+drone corpus), and the model keeps its recall on the original corpus. The
+SULAND-only control does as well on SULAND, so the frames themselves, not their
+combination with the drone corpus, carry the gain. Because
+the frames change sensor, viewpoint, mine type and terrain at once, we cannot say
+which of these matters most. For a survey team the practical reading is the
+same: before tuning the network, collect labelled frames from the terrain and
+camera to be used.
 
-\textbf{Why fusion helps.} The three S seeds share a recipe but not their
-mistakes. Their validation thresholds are \FthrS{} and their sealed OOD false
-alarms \FoodfpS{} per image. Under \eqref{eq:wbf}, a box that all three seeds
-find keeps its confidence; a false alarm that only one seed produces is
-down-weighted to a third of its confidence and is more likely to fall below the
-fused threshold (\Fwthr{}). On pooled mAP$_{50}$ the fused model is better than
-every one of its members, not just their average, and the largest gains are
-against the noisiest seeds; at the operating point it is not uniformly better
-(seed~2 has higher IID recall, seed~0 fewer grass false alarms). The price is
-three forward passes per image. Distilling the ensemble into one network, or
-fusing cheaper models, would recover the speed; we have not tested either.
+\textbf{Why combining seeds helps.} The three S seeds share a recipe but not
+their mistakes. Their validation thresholds are \FthrS{} and their sealed OOD
+false alarms \FoodfpS{} per image. Boxes that the seeds agree on are kept with
+high confidence whichever merging rule is used; boxes that only one seed
+produces are either down-weighted (weighted box fusion, \eqref{eq:wbf}) or
+compete with the other seeds' boxes (NMS). Because plain NMS merging gives the
+same mAP$_{50}$ gain, the benefit is the diversity of the seeds rather than the
+fusion rule. On pooled mAP$_{50}$ the ensemble is better than every one of its
+members, and the largest gains are against the noisiest seeds; at the operating
+point it is not uniformly better (seed~2 has higher IID recall, seed~0 fewer
+grass false alarms). The price is three forward passes per image. A single
+larger network at the same cost, or distilling the ensemble into one network,
+are the obvious comparisons; we have not tested either.
 
 \textbf{What the protocol bought.} Two of our own candidates looked good before
 the sealed test and did not survive it: the retrained verifier cut pooled
-false alarms by \Fvsdevdfp{} per image on the dev halves and by \Fvsdfp{} on the
-sealed ones, and the operating-point trap (Table~\ref{tab:trap}) had earlier made
-a worse detector look nine times better. Without fixed thresholds and a sealed
-test, both would have been reported as improvements.
+false alarms by \Fvsdevdfp{} per image on the dev halves but only by \Fvsdfp{}
+on the sealed ones, and the fallback rule of Table~\ref{tab:trap} had earlier
+made a worse detector look like a large improvement. Without fixed thresholds
+and a sealed test, both would have been reported as gains.

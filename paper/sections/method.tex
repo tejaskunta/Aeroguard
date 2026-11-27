@@ -31,7 +31,7 @@ no thermal claim.
 An audit found $76$ source files re-exported into more than one split, and
 $63.8\%$ of validation and test images within perceptual-hash
 \citep{zauner2010phash} distance two of a training image, the signature of
-augmentation before splitting (Fig.~\ref{fig:leak}). The test split also had no
+augmentation before splitting (examples in the supplement). The test split also had no
 mine-free images. We rebuilt the split group-wise: an evaluation image counts as
 leaked if a training image shares its MD5 digest, its Roboflow base key, or,
 within a source, a perceptual hash within distance two under all eight dihedral
@@ -61,14 +61,6 @@ Test & 189 & 253 & 5 & ds0 151, ds1 28, Jan 10 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/base_key_collisions_test_train.jpg}
-\caption{Leakage in the published split: test images (left of each pair) and
-training images (right) that share a Roboflow base name, differing only by crop
-and colour jitter.}
-\label{fig:leak}
-\end{figure}
 
 \paragraph{External sets}
 \label{sec:external}
@@ -113,7 +105,7 @@ on the 3{,}907 training images of Table~\ref{tab:data} (Table~\ref{tab:hyper}).
 The checkpoint (best or last) is the one with fewer validation false alarms at
 $\tau_{95}$, a rule applied identically to every model.
 
-\subsection{Step 1: Target-Ground Data (S)}
+\subsection{Step 1: Target-Domain Data (S)}
 The same recipe, seeds and checkpoint rule, with SULAND's 1{,}366 training
 frames added to the training set (5{,}273 images, 586 of them without mines).
 The operating point is still set by \eqref{eq:thr} on the drone corpus's
@@ -126,7 +118,7 @@ S, because its primary gain was significant on both machines and it won outright
 on the T4. That decision was made after the first look and is part of what the
 reader should weigh.
 
-\subsection{Step 2: Weighted Box Fusion of Seeds (W)}
+\subsection{Step 2: Seed Ensembling by Weighted Box Fusion (W)}
 \input{figs/fig_pipeline}
 Three S models trained with seeds 0, 1 and 2 are run on the same image, each at
 confidence $0.001$. Weighted box fusion \citep{solovyev2021wbf} sorts all their

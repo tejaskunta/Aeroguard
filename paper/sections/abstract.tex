@@ -2,22 +2,23 @@
 A YOLOv8s landmine detector trained on a public drone corpus reaches a recall
 of only \Fpcbaseoodr{} at the unseen sites of the SULAND benchmark at its
 validation-chosen operating point. We report how we improved it and which
-improvements survived a locked test. Before each look at the sealed halves of
-the external test sets, every rule, threshold and model was frozen and hashed;
-all three looks are reported. Adding 1{,}366 frames from SULAND's training
-videos (S) raised sealed out-of-distribution recall by \Fsdr{} \Fsdrci{}
-(Holm-adjusted $p=\Fspholm$) and full-test mAP$_{50}$ from \Fmappcbaseood{} to
-\Fmappcsood{}, and replicated on a second GPU, but false alarms rose to
-\Fpcsoodfp{} per image, above the pre-registered ceiling of \Fooodceil{}.
-Weighted box fusion of three S seeds (W), selected on development halves among
-four inference-only candidates, then added \Fwdmappts{} mAP$_{50}$ points
-(95\% CI \Fwdmapptsci{}) on the pooled sealed SULAND sets and lowered
-out-of-distribution false alarms to \Fwoodfp{} per image without lowering mean
-recall; on the replication models it added
-\Fwtfourdmap{} points (not pre-registered). Seven other ideas did not help,
-including a stride-4 head, a retrained crop verifier, a 1280-pixel input and
-tiled inference. On unseen ground the base model finds only \Fsbbaseoodd{} of
-mines of 64 pixels or more, and enlarging the input hurts: the gap is one of
-appearance, not scale. We release the leakage-audited split of the drone
-corpus, the sealed manifests and the scoring code.
+improvements survived pre-registered tests on sealed halves of the external
+test sets; before each of the three looks, every rule, threshold and model was
+frozen and hashed. Adding 1{,}366 frames from SULAND's training videos (S)
+raised sealed out-of-distribution recall by \Fsdr{} (video-level 95\% CI
+\Fcbsci{}) and full-test mAP$_{50}$ from \Fmappcbaseood{} to \Fmappcsood{},
+and replicated on a second GPU, but false alarms rose above the pre-registered
+ceiling. A SULAND-only control does as well on SULAND but fails on the drone
+corpus, so S's value is one model for both domains. Fusing three S seeds (W),
+selected on development halves among four inference-only candidates and tested
+in the third look, added \Fwdmappts{} mAP$_{50}$ points (video-level 95\% CI
+\Fcbwci{}) and lowered out-of-distribution false alarms to \Fwoodfp{} per image
+without lowering mean recall; on the replication models it added
+\Fwtfourdmap{} points (not pre-registered). The gain comes from combining
+seeds: plain NMS merging matches weighted box fusion on mAP$_{50}$. Seven other
+ideas, tested on the base model or on S, did not win, including a stride-4 head,
+a retrained crop verifier and tiled inference. The base
+model finds only \Fsbbaseoodd{} of mines of 64 pixels or more at unseen sites,
+and enlarging the input hurts, which is consistent with a gap in appearance
+rather than scale.
 \end{abstract}

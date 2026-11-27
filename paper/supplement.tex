@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \setcounter{secnumdepth}{2}
@@ -10,8 +11,8 @@
 
 \begin{document}
 \title{Supplementary Material for\\
-``Improving a YOLOv8 Landmine Detector for Unseen Ground:\\
-An Improvement Ladder Under a Locked Test''}
+``Improving a YOLOv8 Landmine Detector for Unseen Sites:\\
+An Improvement Ladder Under Pre-Registered Sealed Tests''}
 \author{}
 \maketitle
 
@@ -57,6 +58,16 @@ threshold, checkpoint or model was chosen on these numbers, but the repeats
 arm's grass figure was seen; its primary test is therefore also reported on
 seeds 1--4 alone (no win, $\Delta$FP/img $+0.151$ $[-0.445, +0.747]$). These
 models are marked * in Table~\ref{tab:s-all}.
+
+\section{Leakage in the published drone-corpus split}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/base_key_collisions_test_train.jpg}
+\caption{Leakage in the published split: test images (left of each pair) and
+training images (right) that share a Roboflow base name, differing only by crop
+and colour jitter.}
+\label{fig:leak}
+\end{figure}
 
 \section{Tables}
 \input{supp_tables}

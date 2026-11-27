@@ -21,7 +21,7 @@ pre-registered.}
 \toprule
 Track & Model & IID recall & IID FP/img & OOD recall & OOD FP/img & Grass FP/img & Pooled mAP$_{50}$ \\
 \midrule
-PC & Base & \Fpcbaseiidr & \Fpcbaseiidfp & \Fpcbaseoodr & \Fpcbaseoodfp & \Fpcbasegrassfp & -- \\
+PC & Base & \Fpcbaseiidr & \Fpcbaseiidfp & \Fpcbaseoodr & \Fpcbaseoodfp & \Fpcbasegrassfp & \FwpooledBase \\
    & S (step 1) & \Fpcsiidr & \Fpcsiidfp & \Fpcsoodr & \Fpcsoodfp & \Fpcsgrassfp & \FwpooledS \\
    & S + W (step 2) & \Fwiidr & \Fwiidfp & \Fwoodr & \Fwoodfp & \Fwgrassfp & \FwpooledW \\
 \midrule
@@ -35,14 +35,17 @@ T4 & Base & \Ftfourbaseiidr & \Ftfourbaseiidfp & \Ftfourbaseoodr & \Ftfourbaseoo
 \end{tabular}
 \end{table*}
 
-\subsection{Step 1: Target-Ground Data}
+\subsection{Step 1: Target-Domain Data}
 \label{sec:res-s}
 The base model hardly works on SULAND: at its validation-chosen threshold it
 finds \Fpcbaseiidr{} of the IID mines and \Fpcbaseoodr{} of the OOD mines.
 Adding SULAND's training frames raises OOD recall to \Fpcsoodr{}, a
 seed-paired gain of \Fsdr{} \Fsdrci{}, the strongest result of the study
 (Holm-adjusted $p=\Fspholm$ over 18 comparisons), and IID recall by
-\Fsdriid{}. Every seed gains on every SULAND set. On the T4 the gain is
+\Fsdriid{}. Every seed gains on every SULAND set. Resampling whole videos
+instead of frames widens the OOD interval to \Fcbsci{}, which still excludes
+zero, and leaving out any one of the five sealed OOD videos gives \Fcbslovo{}.
+On the T4 the gain is
 \Fstfourdr{} \Fstfourdrci{}. mAP$_{50}$ on the full SULAND test sets rises from
 \Fmappcbaseiid{} to \Fmappcsiid{} (IID) and from \Fmappcbaseood{} to
 \Fmappcsood{} (OOD) on the PC, with nearly identical gains on the T4
@@ -61,6 +64,19 @@ Adding SULAND frames does not cost the drone corpus its recall. On the
 development test split, base and S find \Fvtwobaser{} and \Fvtwosr{} of the
 mines, at \Fvtwobasefp{} and \Fvtwosfp{} FP/img (mean of seeds 0--2;
 development only).
+
+\textbf{Does the drone corpus help on SULAND?} A control trained on the 1{,}366
+SULAND frames alone (SO; same recipe, three seeds; dev halves only) matches S on
+SULAND: pooled dev mAP$_{50}$ \Fdevsomappooled{} against \Fdevsmappooled{}
+(seed-paired difference \Fdevsominusspooled{}, interval \Fdevsominusspooledci{}).
+On SULAND, then, the drone corpus adds nothing measurable, and step~1's gain is
+the gain of SULAND data. What the combined training buys is one model for both
+domains: SO reaches mAP$_{50}$ \Fdevsomapvtwotest{} on the drone corpus's
+development test split against \Fdevsmapvtwotest{} for S, and it never reaches
+validation recall $0.95$ on the drone corpus, so under our protocol it has no
+operating point at all. Its early stopping, which watches drone-corpus
+validation, also ended its training after 21--50 epochs, so SO is a lower bound
+on a SULAND-only model.
 
 \begin{table}[t]
 \centering
@@ -90,7 +106,7 @@ T4 & Base & \Fmaptfourbaseiid & \Fmaptfourbaseiidc & \Fmaptfourbaseood & \Fmaptf
 \end{tabular}
 \end{table}
 
-\subsection{Step 2: Seed Fusion}
+\subsection{Step 2: Seed Ensembling}
 \label{sec:res-w}
 On the dev halves, two of the four inference-only candidates qualified: fusion
 (W) raised pooled SULAND mAP$_{50}$ by \FdevW{} (seeds \FdevWseeds{}) and
@@ -102,7 +118,9 @@ On the sealed halves, S + W raises pooled SULAND mAP$_{50}$ by \Fwdmappts{}
 points (95\% CI \Fwdmapptsci{}; per seed \Fwdmapseeds{}), and every guard holds:
 recall changes by \Fwgiidrecall{} (IID) and \Fwgoodrecall{} (OOD), false alarms
 by \Fwgoodfp{} (OOD) and \Fwggrassfp{} (grass) per image. The verdict is a
-\emph{win}. Per set, mAP$_{50}$ rises by \Fwoodmapdesc{} \Fwoodmapdescci{} on OOD
+\emph{win}. This was the third look at the sealed half. Resampling whole videos
+gives a 95\% interval of \Fcbwci{} points, and leaving out any one of the eight
+sealed videos gives \Fcbwlovo{} points. Per set, mAP$_{50}$ rises by \Fwoodmapdesc{} \Fwoodmapdescci{} on OOD
 and by \Fwiidmapdesc{} \Fwiidmapdescci{} on IID (across-seed, descriptive).
 Mean recall does not fall, but not every seed gains: seed~2 loses IID recall
 ($0.765 \rightarrow 0.722$). Measured against step~1's ceiling, which the
@@ -113,17 +131,30 @@ adds \Fwtfourdmap{} pooled mAP$_{50}$ points (seeds \Fwtfourdmapseeds{}) and
 lowers OOD false alarms from \Fstfouroodfpmean{} to \Fwtfouroodfp{}; this
 replication was not pre-registered.
 
+\textbf{Is it the fusion rule or the ensemble?} A control on the dev halves
+merges the same three seeds' boxes with plain NMS at the same IoU instead of
+weighted box fusion. It raises pooled mAP$_{50}$ by \Fnmsdev{} against
+\Fwbfdev{} for fusion, so the mAP$_{50}$ gain comes from combining seeds, not
+from the fusion rule. Fusion localises slightly better (mAP$_{50:95}$
+\Fwbfdevc{} against \Fnmsdevc{}) and keeps more recall at the operating point
+(OOD \Fwbfoodr{} against \Fnmsoodr{}). We report step~2 as seed ensembling, with
+weighted box fusion as the merging rule that was pre-registered.
+
 \subsection{Comparison with Published Results}
 \label{sec:res-cmp}
-Step~2's \Fwdmappts{} mAP$_{50}$ points is the size of gain that
-``improved YOLO'' papers report for architectural changes; SOD-YOLO, for
-example, reports 3\% over YOLOv8s on VisDrone2019 \citep{li2024sodyolo}. Ours
-comes with a confidence interval across seeds, from a sealed test chosen before
-the result, and without retraining. Step~1's gain is much larger but of a
+Step~2's \Fwdmappts{} mAP$_{50}$ points is of the order that ``improved YOLO''
+papers report for architectural changes; SOD-YOLO, for example, reports a 3\%
+mAP$_{50}$ improvement over YOLOv8s on VisDrone2019 \citep{li2024sodyolo}
+(the units may differ: ours are absolute points). Ours comes with intervals over
+seeds and videos, from a sealed test chosen before the result, and without
+retraining, but it costs three forward passes and an ensemble outperforming its
+members is expected. Step~1's gain is much larger but of a
 different kind: it fixes a domain gap rather than improving a detector on its
 own data, and it is the expected effect of matching training data to test data.
-Its value is in measuring the size of the gap, and in showing that the changes
-we tried on the drone corpus alone (N, R, C) do not close it. SULAND\_v2's best
+Its value is in measuring the size of the gap, in showing that the changes we
+tried on the drone corpus alone (N, R, C) do not close it, and, with the
+SULAND-only control, in showing that a combined model loses nothing on either
+domain. SULAND\_v2's best
 models, trained on all of SULAND's training data, score higher than ours on both
 test sets (Table~\ref{tab:map}); our evaluation halves and training subset
 differ, so this is context, not a ranking.

@@ -25,9 +25,9 @@
 \node[above, align=center] at (b1.north) {\textbf{\Fpcsoodr}};
 \node[above, align=center] at (b2.north) {\textbf{\Fwoodr}};
 % labels below axis
-\node[below, align=center, text width=2.0cm] at (b0.south) {\textbf{Base}\\YOLOv8s, drone corpus\\FP/img \Fpcbaseoodfp\\mAP$_{50}$ \Fmappcbaseood};
-\node[below, align=center, text width=2.0cm] at (b1.south) {\textbf{S}\\+ SULAND frames\\FP/img \Fpcsoodfp\\mAP$_{50}$ \Fmappcsood};
-\node[below, align=center, text width=2.0cm] at (b2.south) {\textbf{S + W}\\fuse 3 seeds\\FP/img \Fwoodfp\\mAP$_{50}$ \Fmapwood};
+\node[below, align=center, text width=2.0cm] at (b0.south) {\textbf{Base}\\YOLOv8s, drone corpus\\FP/img \Fpcbaseoodfp\\mAP$_{50}$ (full) \Fmappcbaseood};
+\node[below, align=center, text width=2.0cm] at (b1.south) {\textbf{S}\\+ SULAND frames\\FP/img \Fpcsoodfp\\mAP$_{50}$ (full) \Fmappcsood};
+\node[below, align=center, text width=2.0cm] at (b2.south) {\textbf{S + W}\\fuse 3 seeds\\FP/img \Fwoodfp\\mAP$_{50}$ (full) \Fmapwood};
 % steps
 \draw[->, thick, green!40!black] (1.05,0.45) -- (1.95,0.45);
 \node[above, align=center, text=green!30!black] at (1.5,0.5) {look 1\\\Fsdr};
@@ -39,7 +39,7 @@
 \end{tikzpicture}
 \caption{The ladder on the sealed SULAND-OOD half. Bars: recall at
 $\tau_{95}$, mean over seeds (to scale). Below each bar: false positives per
-image on the same half and mAP$_{50}$ on the full OOD test set. Arrow labels:
+image on the same half and mAP$_{50}$ on the full OOD test set (dev + sealed; labelled ``full'' in the figure). Arrow labels:
 the pre-registered primary result of each step (look~1: OOD recall difference;
 look~3: pooled SULAND mAP$_{50}$ points). S passed its primary test on both
 machines but failed the PC false-alarm guard (Section~\ref{sec:res-s}). Dashed:

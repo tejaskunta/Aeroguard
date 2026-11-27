@@ -198,6 +198,33 @@ def main():
     F["wtfourdmapci"] = f"{100 * desc['t4_dmap50']['ci'][0]:.1f}--{100 * desc['t4_dmap50']['ci'][1]:.1f}"
     F["thrS"] = ", ".join(str(fz["models"][f"S_s{k}"]["thr95"]) for k in range(3))
     F["oodfpS"] = ", ".join(f3(ss["models"][f"S_s{k}"]["suland_ood"]["fp_per_image"]) for k in range(3))
+
+    # base pooled sealed mAP50 (descriptive, for the ladder table), mean over seeds 0-2
+    bp = []
+    for k in range(3):
+        rr = [json.loads((V3 / "sealed_preds" / f"base_s{k}" / f"{fam}.json").read_text(encoding="utf-8"))
+              for fam in ("suland_iid", "suland_ood")]
+        per = IS.per_image_ap50(rr[0] + rr[1])
+        bp.append(IS.ap50_from(per, np.arange(len(per))))
+    F["wpooledBase"] = f3(float(np.mean(bp)))
+
+    # amendment 5: video-level robustness, NMS-vs-WBF control, SULAND-only control
+    cb = J("cluster_boot.json")
+    F["cbsci"] = ci(*cb["S"]["cluster_ci"])
+    F["cbslovo"] = f"{fs(cb['S']['lovo_min'])} to {fs(cb['S']['lovo_max'])}"
+    F["cbwci"] = f"{100 * cb['W']['cluster_ci'][0]:.1f}--{100 * cb['W']['cluster_ci'][1]:.1f}"
+    F["cbwlovo"] = f"{100 * cb['W']['lovo_min']:.1f} to {100 * cb['W']['lovo_max']:.1f}"
+    ne = J("nms_ensemble.json")
+    F["nmsdev"] = fs(ne["rows"]["NMS"]["gain_map50"]["mean"])
+    F["wbfdev"] = fs(ne["rows"]["WBF"]["gain_map50"]["mean"])
+    F["nmsdevc"] = fs(ne["rows"]["NMS"]["gain_map50_95"]["mean"])
+    F["wbfdevc"] = fs(ne["rows"]["WBF"]["gain_map50_95"]["mean"])
+    F["nmsoodr"] = f3(ne["rows"]["NMS"]["points"]["suland_ood_dev"]["recall"])
+    F["wbfoodr"] = f3(ne["rows"]["WBF"]["points"]["suland_ood_dev"]["recall"])
+    if (V3 / "so_dev.json").exists():
+        so = J("so_dev.json")
+        for k, v in so["macros"].items():
+            F[k] = v
     (V3 / "paper_facts.json").write_text(json.dumps({"macros": F, "descriptive": desc}, indent=1, default=str), encoding="utf-8")
     roman = lambda s: "".join({"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six",
                                "7": "seven", "8": "eight", "9": "nine"}.get(ch, ch) for ch in s)

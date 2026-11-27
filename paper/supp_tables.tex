@@ -313,3 +313,58 @@ T4 & v2\_test & $n$ & 20 & 73 & 65 & 95 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table*}[!htbp]
+\centering
+\caption{Video-level robustness of the two primaries the claims rest on (amendment 5c): whole videos resampled (same draw for every seed, $B=2000$) and leave-one-video-out range. Cached sealed predictions only.}
+\label{tab:s-cluster}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Result & Point & Video-cluster 95\% CI & Videos & Leave-one-out range \\
+\midrule
+S $-$ base, OOD recall (look 1) & $+$0.331 & [$+$0.137, $+$0.537] & 5 & $+$0.259 to $+$0.396 \\
+W $-$ S, pooled mAP$_{50}$ (look 3) & $+$0.043 & [$+$0.033, $+$0.058] & 8 & $+$0.037 to $+$0.046 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering
+\caption{NMS merging vs weighted box fusion of the same three S seeds, dev halves (amendment 5b). S alone: pooled dev mAP$_{50}$ 0.683 (mean of seeds).}
+\label{tab:s-nms}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+Merging & pooled mAP$_{50}$ & gain per seed & $\Delta$mAP$_{50:95}$ & thr95 & dev OOD FP / R & dev grass FP \\
+\midrule
+NMS & 0.719 & $+$0.010, $+$0.044, $+$0.053 & $+$0.020 & 0.487 & 0.045 / 0.555 & 0.010 \\
+WBF & 0.718 & $+$0.010, $+$0.044, $+$0.052 & $+$0.025 & 0.137 & 0.048 / 0.573 & 0.040 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering
+\caption{SULAND-only control SO vs S and base, dev halves and the drone corpus's development test split (amendment 5a).}
+\label{tab:s-so}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccc}
+\toprule
+Model & ckpt & thr95 & dev IID mAP$_{50}$ & dev OOD mAP$_{50}$ & pooled & dev OOD FP / R & v2 test FP / R \\
+\midrule
+SO\_s0 & last & n.r. & 0.766 & 0.630 & 0.661 & n.r. & n.r. \\
+S\_s0 & last & 0.221 & 0.823 & 0.659 & 0.708 & 0.045 / 0.552 & 0.127 / 0.968 \\
+base\_s0 & last & 0.347 & 0.045 & 0.240 & 0.130 & 0.060 / 0.182 & 0.079 / 0.960 \\
+SO\_s1 & last & n.r. & 0.800 & 0.544 & 0.605 & n.r. & n.r. \\
+S\_s1 & best & 0.121 & 0.766 & 0.647 & 0.674 & 0.131 / 0.561 & 0.476 / 0.964 \\
+base\_s1 & last & 0.111 & 0.014 & 0.234 & 0.082 & 0.083 / 0.167 & 0.503 / 0.976 \\
+SO\_s2 & last & n.r. & 0.825 & 0.699 & 0.735 & n.r. & n.r. \\
+S\_s2 & best & 0.072 & 0.779 & 0.627 & 0.666 & 0.119 / 0.558 & 0.513 / 0.968 \\
+base\_s2 & last & 0.378 & 0.023 & 0.298 & 0.133 & 0.021 / 0.173 & 0.169 / 0.972 \\
+\bottomrule
+\end{tabular}
+\end{table*}
