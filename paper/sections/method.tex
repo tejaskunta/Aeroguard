@@ -1,8 +1,180 @@
-\section{The Improvement Ladder}
+\section{Proposed Methodology}
 \label{sec:method}
 
-The ladder changes one thing per step and keeps everything else fixed.
-Fig.~\ref{fig:ladder} summarises it.
+A detector $f$ maps an image to boxes $b_j$ with confidences $c_j$. A model is
+used at one operating point, the largest confidence threshold on a $0.001$ grid
+that keeps box recall on the drone corpus's validation split at $0.95$ or above:
+\begin{equation}
+\tau_{95}(f) = \max\{\tau \in \{0, 0.001, \ldots, 1\} :
+R_{\mathrm{val}}(f, \tau) \ge 0.95\}.
+\label{eq:thr}
+\end{equation}
+The goal is a sequence of models $f_0, f_1, f_2$ (the \emph{ladder}) in which
+each step changes one thing and is kept only if it beats the step below on a
+sealed test, at $\tau_{95}$, under rules fixed in advance.
+
+\subsection{Datasets and Leakage-Audited Split}
+\label{sec:data}
+
+\paragraph{Drone corpus}
+The base model is trained on public Roboflow Universe landmine exports, which we
+identify by source as \texttt{ds0}, \texttt{ds1}, \texttt{May} and \texttt{Jan}.
+Images are downward-looking colour photographs with one class,
+\emph{landmine}, and axis-aligned boxes (Table~\ref{tab:data}). \texttt{ds0} and
+\texttt{ds1} hold about one mine per image; \texttt{Jan} and \texttt{May} hold
+multi-mine scenes with marker pins. Although their file names say
+\texttt{lwir}, the \texttt{Jan} and \texttt{May} images are the colour (0\%
+thermal blend) frames of AMLID \citep{gallagher2025amlid}, re-exported; we make
+no thermal claim.
+
+\paragraph{The published split leaks}
+An audit found $76$ source files re-exported into more than one split, and
+$63.8\%$ of validation and test images within perceptual-hash
+\citep{zauner2010phash} distance two of a training image, the signature of
+augmentation before splitting (Fig.~\ref{fig:leak}). The test split also had no
+mine-free images. We rebuilt the split group-wise: an evaluation image counts as
+leaked if a training image shares its MD5 digest, its Roboflow base key, or,
+within a source, a perceptual hash within distance two under all eight dihedral
+transforms together with a $32\times32$ RGB mean-squared error below $900$ (a
+cut set by inspecting all $146$ candidate pairs). Images were grouped by base
+key, capture session and hash edges ($1{,}048$ groups) and each group was
+assigned whole to one split. The hash gate has a blind spot, and \texttt{Jan}
+test frames overlap the view of neighbouring training frames from the same video
+(6 of 10 frames by homography matching). The rebuilt test split is therefore
+used \emph{for development only}; every claim in this paper rests on the
+external sets below.
+
+\begin{table}[t]
+\centering
+\caption{Leakage-audited split of the drone corpus (manifest SHA-256
+\texttt{\manifestsum\ldots}). ``Neg.'' counts mine-free images.}
+\label{tab:data}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrl}
+\toprule
+Split & Images & Boxes & Neg. & Sources (images) \\
+\midrule
+Train & 3{,}907 & 11{,}550 & 20 & ds0 2{,}589, ds1 442, May 776, Jan 100 \\
+Valid & 181 & 419 & 7 & ds0 138, ds1 1, Jan 42 \\
+Test & 189 & 253 & 5 & ds0 151, ds1 28, Jan 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/base_key_collisions_test_train.jpg}
+\caption{Leakage in the published split: test images (left of each pair) and
+training images (right) that share a Roboflow base name, differing only by crop
+and colour jitter.}
+\label{fig:leak}
+\end{figure}
+
+\paragraph{External sets}
+\label{sec:external}
+\emph{SULAND} \citep{vivoli2024suland}, with the refined SULAND\_v2 labels
+\citep{lekhak2026sulandv2} (CC BY 4.0), contains handheld, oblique phone video
+($480\times640$ frames) of PFM-1 and PMA-2 surrogate mines. We keep its official
+sequence split, take every 8th frame with mines from the training and validation
+videos (every 4th and 6th from the IID and OOD test videos), add sparser
+mine-free frames, and merge both classes into \emph{landmine}. Its \emph{IID}
+test set (Italy; leaf litter, gravel and soil) shares sites with its training
+videos; its \emph{OOD} test set (United States; lawn) does not. The training
+split (1{,}366 frames, 566 without mines) is used only by ladder step~1 and its
+descendants; the validation split (161 frames) only to set the crop verifier's
+thresholds (Section~\ref{sec:res-neg}). No SULAND validation or test file is in
+any training set, and no test frame lies within a $32\times32$ RGB error of 200
+of a SULAND training frame (minimum 328). \emph{Mine-free ground}: drone images
+of grassland and crop rows from RumexDrone \citep{rumexdrone2026} and
+CoFly-WeedDB \citep{krestenitis2022cofly} (CC BY 4.0), split by site and flight
+into an A half, which one negative-data arm may train on, and a B half that is
+never trained on. CoFly frames are about 12\,m apart at 5\,m altitude, and no B
+frame lies within 12\,m of an A frame.
+
+\paragraph{Development and sealed halves}
+Before any model in this study was scored, each external test set was split
+once into a \emph{dev} and a \emph{sealed} half by unit: SULAND by whole video,
+RumexDrone by site and time-contiguous half-flight (tiles of one photograph kept
+together), CoFly by half-flight. The sealed halves hold \Fngrass{} mine-free
+images, \Fnsulandiid{} SULAND-IID images (\Fngtiid{} mines) and \Fnsulandood{}
+SULAND-OOD images (\Fngtood{} mines). No sealed image lies within a
+$32\times32$ RGB error of 200 of any dev or training image; perceptual hashing
+proved uninformative on these textures. Dev halves gate decisions; sealed halves
+are read only by the frozen scoring scripts (Section~\ref{sec:protocol}). Before
+the split, an exploratory analysis had scored, at a different operating point,
+base seeds 0--2 and a model trained with SULAND frames on the whole SULAND test
+sets, and several models, including the repeats arm's seed~0, on the whole B
+half. These earlier looks are disclosed in Section~\ref{sec:protocol} and the
+affected (model, set) pairs are flagged in the supplement.
+
+\subsection{Base Detector}
+YOLOv8s \citep{jocher2023ultralytics}, initialised from COCO weights and trained
+on the 3{,}907 training images of Table~\ref{tab:data} (Table~\ref{tab:hyper}).
+The checkpoint (best or last) is the one with fewer validation false alarms at
+$\tau_{95}$, a rule applied identically to every model.
+
+\subsection{Step 1: Target-Ground Data (S)}
+The same recipe, seeds and checkpoint rule, with SULAND's 1{,}366 training
+frames added to the training set (5{,}273 images, 586 of them without mines).
+The operating point is still set by \eqref{eq:thr} on the drone corpus's
+validation split, so no model sees SULAND labels when its threshold is chosen.
+Pre-registered test: across-seed difference in recall on sealed SULAND-OOD,
+interval above zero, with two guards: mean OOD FP/img at most $1.10\times$ the
+base model's, and mine-free-ground FP/img at most $0.05$ higher. S failed the
+first guard on the PC (Section~\ref{sec:res-s}); we nonetheless built step~2 on
+S, because its primary gain was significant on both machines and it won outright
+on the T4. That decision was made after the first look and is part of what the
+reader should weigh.
+
+\subsection{Step 2: Weighted Box Fusion of Seeds (W)}
+Three S models trained with seeds 0, 1 and 2 are run on the same image, each at
+confidence $0.001$. Weighted box fusion \citep{solovyev2021wbf} sorts all their
+boxes by confidence and clusters boxes that overlap a cluster's fused box at
+IoU above $0.55$. A cluster $C$ of boxes $(b_i, c_i)$ from $M=3$ models becomes
+one box
+\begin{equation}
+\hat b = \frac{\sum_{i \in C} c_i\, b_i}{\sum_{i \in C} c_i}, \qquad
+\hat c = \frac{\min(|C|, M)}{M} \cdot \frac{1}{|C|} \sum_{i \in C} c_i .
+\label{eq:wbf}
+\end{equation}
+A box found by all three seeds keeps its mean confidence; a box found by one
+seed is scaled to a third of it. The fused model gets its own $\tau_{95}$ from
+\eqref{eq:thr}. It is one model built from three, so it is compared with each S
+seed in turn and the paired differences still span three seeds. It costs three
+forward passes per image.
+
+\subsection{Other Candidates}
+The first look also tested a stride-4 (P2) detection head on the S data
+(\emph{SP}), a common small-object change in the YOLO literature
+\citep{wang2025sodyolo}, and the crop verifier of our earlier development work:
+a MobileNetV3-Large \citep{howard2019mobilenetv3} that re-scores borderline
+detections and was trained on crops from the drone corpus only. Because that
+verifier had never seen SULAND ground, the second look retrained it for each S
+seed on 12{,}408 mine crops and about 20{,}000 background crops from S's training
+images, including 4.3--5.4k false alarms of S's epoch-20 checkpoint, with its
+thresholds set on drone-corpus plus SULAND validation images. To test whether the
+drone corpus alone could be improved, three arms changed only the base model's
+training data: \emph{N} adds 517 mine-free images (grass A half and UAVVaste
+litter tiles \citep{kraft2021uavvaste}); \emph{R} repeats the training images on
+which the base model made false alarms; \emph{C} pastes mine crops onto
+mine-free backgrounds. Step~2 was chosen from four inference-only candidates,
+fixed before any was scored, with no tuned setting: W above, and
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item[T] test-time augmentation (Ultralytics defaults: left-right flip, scales
+$1$, $0.83$, $0.67$);
+\item[H] a $1280$-pixel input with the same weights;
+\item[A] tiling \citep{akyon2022sahi}: the image upscaled $2\times$, cut into
+$640$-pixel tiles with 20\% overlap, plus one full-image pass, merged by NMS at
+IoU $0.5$.
+\end{itemize}
+On the dev halves, a candidate qualified if it raised pooled SULAND mAP$_{50}$
+for all three seeds while recall fell by at most $0.02$ and false alarms rose by
+at most $0.02$ per image; the largest mean gain won, near-ties going to the
+cheapest.
+
+\subsection{Ladder Overview}
+Fig.~\ref{fig:ladder} summarises the ladder and every candidate, and
+Algorithm~\ref{alg:ladder} the procedure applied to each step.
 
 \begin{figure}[t]
 \centering
@@ -12,9 +184,9 @@ Fig.~\ref{fig:ladder} summarises it.
   no/.style={draw, dashed, rounded corners=2pt, align=left, font=\scriptsize,
              text width=7.6cm, inner sep=3pt, text=black!75},
   >={Stealth[length=2mm]}]
-\node[box] (b) {Base YOLOv8s\\drone corpus};
-\node[box, right=0.95cm of b] (s) {\textbf{S}: + 1{,}366\\SULAND frames};
-\node[box, right=0.95cm of s] (w) {\textbf{S + W}: fuse\\3 seeds (WBF)};
+\node[box, fill=blue!6] (b) {Base YOLOv8s\\drone corpus};
+\node[box, fill=green!8, right=0.95cm of b] (s) {\textbf{S}: + 1{,}366\\SULAND frames};
+\node[box, fill=orange!10, right=0.95cm of s] (w) {\textbf{S + W}: fuse\\3 seeds (WBF)};
 \draw[->] (b) -- node[above, font=\scriptsize]{look 1} (s);
 \draw[->] (s) -- node[above, font=\scriptsize]{look 3} (w);
 \node[no, below=0.3cm of s] (n)
@@ -29,56 +201,24 @@ W won its test. Dashed: candidates that did not win.}
 \label{fig:ladder}
 \end{figure}
 
-\paragraph{Base}
-YOLOv8s \citep{jocher2023ultralytics}, initialised from COCO weights, trained on
-the 3{,}907 training images of Table~\ref{tab:data} for up to 75 epochs (early
-stopping patience 20, batch 8, $640$ pixels, default augmentation). The
-checkpoint (best or last) is the one with fewer validation false alarms at
-thr95, a rule applied identically to every model. Five seeds on the PC, three on
-the T4.
-
-\paragraph{Step 1: target-ground data (S)}
-The same recipe, seeds and checkpoint rule, with SULAND's 1{,}366 training
-frames added to the training set (5{,}273 images, 586 of them without mines).
-Pre-registered test: across-seed difference in recall on sealed SULAND-OOD,
-interval above zero, with two guards: mean OOD FP/img at most $1.10\times$ the
-base model's, and mine-free-ground FP/img at most $0.05$ higher.
-
-\paragraph{Step 2 candidates on top of S}
-The first look tested a stride-4 (P2) detection head on the S data (\emph{SP}),
-a common small-object change in the YOLO literature
-\citep{wang2025sodyolo}, and the crop verifier of our earlier development work:
-a MobileNetV3-Large \citep{howard2019mobilenetv3} that re-scores
-borderline detections and was trained on crops from the drone corpus only.
-Because that verifier had never seen SULAND ground, the second look retrained it
-for each S seed on 12{,}408 mine crops and about 20{,}000 background crops from
-S's training images, including 4.3--5.4k false alarms of S's epoch-20
-checkpoint, with its
-thresholds set on drone-corpus plus SULAND validation images.
-The third look tested four inference-only candidates, fixed before any of them
-was scored, with no tuned setting:
-\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
-\item[T] test-time augmentation (Ultralytics defaults: left-right flip, scales
-$1$, $0.83$, $0.67$);
-\item[H] a $1280$-pixel input with the same weights;
-\item[A] tiling \citep{akyon2022sahi}: the image upscaled $2\times$, cut into
-$640$-pixel tiles with 20\% overlap, plus one full-image pass, merged by NMS at
-IoU $0.5$;
-\item[W] weighted box fusion \citep{solovyev2021wbf} of the three S seeds' raw
-predictions (IoU $0.55$, mean confidence scaled by the fraction of models that
-found the box, boxes below $0.001$ dropped).
-\end{itemize}
-On the dev halves, a candidate qualified if it raised pooled SULAND mAP$_{50}$
-for all three seeds while recall fell by at most $0.02$ and false alarms rose by
-at most $0.02$ per image; the largest mean gain won, near-ties going to the
-cheapest. Each candidate's thr95 is recomputed on the validation split. W is one
-model built from three; it is compared with each S seed in turn, so the paired
-differences still span three seeds.
-
-\paragraph{Parallel arms on the base model}
-To test whether the drone corpus alone could be improved, three arms changed
-only the base model's training data: \emph{N} adds 517 mine-free images
-(grass A half and UAVVaste litter tiles \citep{kraft2021uavvaste}); \emph{R}
-repeats the training images on which the base model made false alarms; \emph{C}
-pastes mine crops onto mine-free backgrounds. N and R were trained with five
-seeds on the PC, C with three on the T4.
+\begin{algorithm}[t]
+\caption{One step of the locked-test ladder}
+\label{alg:ladder}
+\begin{algorithmic}[1]
+\Require reference model $f_{k}$ (frozen), candidate change(s), dev and sealed
+halves, run log
+\Ensure verdict (win / no win) for each candidate
+\State Append the candidate(s), primary test, guards and selection rule to the
+run log
+\State Build each candidate with the reference recipe and seeds 0--2
+\State Choose checkpoint and $\tau_{95}$ on drone-corpus validation, Eq.~\eqref{eq:thr}
+\If{several candidates}
+  \State Score on the dev halves; select one by the pre-written rule
+\EndIf
+\State Hash sealed manifest, weights, thresholds and code into a frozen file
+\State Score the sealed halves once; the script checks every hash and refuses a
+second run
+\State Win $\iff$ primary interval excludes zero \textbf{and} every guard holds
+\State Report the verdict either way
+\end{algorithmic}
+\end{algorithm}

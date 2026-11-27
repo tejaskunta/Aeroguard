@@ -1,0 +1,52 @@
+\section{Ablation Studies}
+\label{sec:res-neg}
+Table~\ref{tab:neg} lists every candidate that did not win, each tested under
+the same protocol as the ladder steps.
+
+\textbf{Network change.} The P2 head is the clearest negative. It is the
+standard small-object change, its primary test was on SULAND-IID, the set with
+the smallest mines, and on both machines it adds nothing to S (IID recall
+\Fspvssdr{} \Fspvssdrci{} on the PC).
+
+\textbf{Training-data changes on the base model.} None of the three arms helps
+on sealed data: extra negatives cut recall on SULAND by \Fnguard{}, repeated hard
+images do not lower false alarms, and copy-paste lowers OOD recall. None of the
+changes we tried to the drone corpus alone closed the gap.
+
+\textbf{Crop verifier.} Trained on the drone corpus, it removes some OOD false
+alarms of S (seed~0) but costs \Foviiddr{} IID recall. Retrained on S's own false
+alarms and on SULAND ground, it lowered pooled false alarms by \Fvsdevdfp{} per
+image on the dev halves but by only \Fvsdfp{} \Fvsdfpci{} on the sealed halves.
+It does cut false alarms on mine-free grass by about 30\% (\Fvsgrassdfp{}
+\Fvsgrassdfpci{} per image), but grass was a guard, not the primary test.
+
+\textbf{Inference changes.} Both candidates that only enlarge the mines lower
+dev mAP$_{50}$: the 1280-pixel input by \FdevH{} and tiling by \FdevA{}, with
+\FdevAfp{} more false alarms per grass image. Test-time augmentation qualified
+(\FdevT{}) but gained less than fusion (\FdevW{}), so it was not taken to the
+sealed halves.
+
+\begin{table*}[t]
+\centering
+\caption{Candidates that did not win. $\Delta$ = candidate $-$ reference
+(in brackets), mean over seeds with 95\% interval; FP in false positives per
+image. Dev rows are pooled dev SULAND mAP$_{50}$ gains.}
+\label{tab:neg}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcll}
+\toprule
+Candidate (ref.) & Look & Primary result & Verdict \\
+\midrule
+P2 head, SP (S) & 1 & IID recall \Fspvssdr{} \Fspvssdrci{} & no win \\
+Negatives, N (base) & 1 & grass FP \Fndfp{} \Fndfpci{}; SULAND recall \Fnguard{} & no win \\
+Repeats, R (base) & 1 & grass FP \Frdfp{} \Frdfpci{} & no win \\
+Copy-paste, C (base, T4) & 1 & OOD recall \Fcdr{} \Fcdrci{} & no win \\
+v2 verifier (S, seed 0) & 1 & OOD FP \Fovooddfp{}; IID recall \Foviiddr{} & secondary \\
+Retrained verifier (S) & 2 & SULAND FP \Fvsdfp{} \Fvsdfpci{} & no win \\
+1280-px input, H (S) & dev & mAP$_{50}$ \FdevH{} & rejected \\
+Tiling, A (S) & dev & mAP$_{50}$ \FdevA{}; grass FP \FdevAfp{} & rejected \\
+TTA, T (S) & dev & mAP$_{50}$ \FdevT{} & qualified, smaller gain than W \\
+\bottomrule
+\end{tabular}
+\end{table*}

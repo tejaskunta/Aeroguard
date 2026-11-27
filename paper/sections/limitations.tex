@@ -1,0 +1,47 @@
+\section{Limitations and Statistical Validation}
+\label{sec:limits}
+
+\textbf{Three looks at one sealed set, and an earlier one.} The second and third
+looks were added after the first, so the sealed halves are no longer fully
+independent of our decisions; and the choice of step~1 was informed by an
+exploratory model scored on the whole SULAND test sets before the split
+(Section~\ref{sec:protocol}). Step~1's gain is large enough (\Fsdr{} recall,
+interval \Fsdrci{}) that this cannot have created it, but it did shape what we
+tested. Each look was pre-registered and hashed, its candidate chosen on dev data
+by a fixed rule, and the third candidate has no tuned setting, but a fresh test
+set would be stronger evidence. The fusion gain also replicates on the T4
+models, on which no step-2 decision was made, though that check was not
+pre-registered.
+
+\textbf{Step 1 failed a guard.} On the PC, S raises OOD false alarms above the
+pre-registered ceiling, so its pre-registered verdict there is ``no win''; we
+carried it forward because its primary gain held on both machines. The full
+ladder (S + W) is below the ceiling, but that comparison was not one of look~3's
+tests.
+
+\textbf{Statistical power.} Three seeds per ladder model give across-seed
+intervals with two degrees of freedom; we therefore report image-level
+bootstraps per seed and seed-stratified bootstraps for pooled tests next to
+them. The sealed SULAND halves hold 423 mines; mine-free grass, 106 images.
+
+\textbf{Cost.} Fusion triples inference cost; we have measured neither latency
+nor power on embedded hardware.
+
+\textbf{Data.} SULAND shows surrogate mines in handheld, oblique phone video, not
+drone imagery, and its IID test sites appear in its training videos. The drone
+corpus is one pooled collection with unrecorded licences, and its test split is
+development-only. The base model's IID mAP is near zero, so the size of step~1's
+IID gain is imprecise.
+
+\textbf{Sensing and deployment.} A colour camera shows only surface mines and
+indicators. There has been no flight trial.
+
+\textbf{Reproducibility.} All settings are in Table~\ref{tab:hyper}. The run log
+with every amendment, the frozen-state hashes, the sealed manifest and the
+scripts that produce every number in this paper are released with it; each
+number in the text is generated from saved result files, not typed.
+
+\textbf{Responsible use.} A detector with recall \Fwoodr{} on unseen ground
+misses almost half of the mines there. It can prioritise an analyst's attention;
+it cannot certify ground as clear, and it must never replace established
+non-technical and technical survey procedures \citep{gichd2026landrelease}.

@@ -1,79 +1,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Appearance, not scale}
-Three results point the same way. The base model misses large mines on unseen
-ground as often as mid-sized ones (Table~\ref{tab:size}); the two candidates
-that only make mines larger, a 1280-pixel input and tiling, both lower
-mAP$_{50}$; and the P2 head, which adds resolution inside the network, adds
-nothing. What the base model lacks is the look of the target ground and mine
-types: leaf litter, lawn and oblique phone views of PFM-1 and PMA-2 surrogates,
-none of which its drone corpus contains. About 1{,}400 frames of that ground
-close most of the gap at the training sites (IID recall \Fpcbaseiidr{}
-$\rightarrow$ \Fpcsiidr{}) and part of it at unseen sites (OOD \Fpcbaseoodr{}
-$\rightarrow$ \Fpcsoodr{}, still far from the \Fvtwosr{} on the drone corpus),
-and the model keeps its recall on the original corpus.
-For a survey team this has a practical reading: before tuning the network,
-collect labelled frames from the terrain to be surveyed.
+\textbf{Appearance, not scale.} Three results point the same way. The base model
+misses large mines on unseen ground as often as mid-sized ones
+(Table~\ref{tab:size}); the two candidates that only make mines larger, a
+1280-pixel input and tiling, both lower mAP$_{50}$; and the P2 head, which adds
+resolution inside the network, adds nothing. What the base model lacks is the
+look of the target ground and mine types: leaf litter, lawn and oblique phone
+views of PFM-1 and PMA-2 surrogates, none of which its drone corpus contains.
+About 1{,}400 frames of that ground close most of the gap at the training sites
+(IID recall \Fpcbaseiidr{} $\rightarrow$ \Fpcsiidr{}) and part of it at unseen
+sites (OOD \Fpcbaseoodr{} $\rightarrow$ \Fpcsoodr{}, still far from the
+\Fvtwosr{} on the drone corpus), and the model keeps its recall on the original
+corpus. For a survey team this has a practical reading: before tuning the
+network, collect labelled frames from the terrain to be surveyed.
 
-\paragraph{Why fusion helps}
-The three S seeds share a recipe but not their mistakes. Their validation
-thresholds are \FthrS{} and their sealed OOD false alarms \FoodfpS{} per image.
-A box that all three seeds find keeps its confidence under fusion; a false alarm
-that only one seed produces is down-weighted to a third of its confidence and
-is more likely to fall below the fused threshold (\Fwthr{}). On pooled
-mAP$_{50}$ the fused model is better than every one of its members, not just
-their average, and the largest gains are against the noisiest seeds; at the
-operating point it is not uniformly better (seed~2 has higher IID recall, seed~0
-fewer grass false alarms). The price is three forward passes per image. Distilling the ensemble
-into one network, or fusing cheaper models, would recover the speed; we have
-not tested either.
+\textbf{Why fusion helps.} The three S seeds share a recipe but not their
+mistakes. Their validation thresholds are \FthrS{} and their sealed OOD false
+alarms \FoodfpS{} per image. Under \eqref{eq:wbf}, a box that all three seeds
+find keeps its confidence; a false alarm that only one seed produces is
+down-weighted to a third of its confidence and is more likely to fall below the
+fused threshold (\Fwthr{}). On pooled mAP$_{50}$ the fused model is better than
+every one of its members, not just their average, and the largest gains are
+against the noisiest seeds; at the operating point it is not uniformly better
+(seed~2 has higher IID recall, seed~0 fewer grass false alarms). The price is
+three forward passes per image. Distilling the ensemble into one network, or
+fusing cheaper models, would recover the speed; we have not tested either.
 
-\paragraph{How large are these gains}
-Step~2's \Fwdmappts{} mAP$_{50}$ points is the size of gain that
-``improved YOLO'' papers report for architectural changes; SOD-YOLO, for
-example, reports 3\% over YOLOv8s on VisDrone2019 \citep{li2024sodyolo}. Ours
-comes with a confidence interval across seeds, from a sealed test chosen before
-the result, and without retraining. Step~1's gain is much larger but of a
-different kind: it fixes a domain gap rather than improving a detector on its
-own data, and it is the expected effect of matching training data to test data.
-Its value is in measuring the size of the gap, and in showing that the changes
-we tried on the drone corpus alone (N, R, C) do not close it. SULAND\_v2's best models, trained on all of
-SULAND's training data, score higher than ours on both test sets
-(Table~\ref{tab:map}); our evaluation halves and training subset differ, so
-this is context, not a ranking.
-
-\subsection{Limitations}
-\label{sec:limits}
-\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
-\item \textbf{Three looks at one sealed set, and an earlier one.} The second
-and third looks were added after the first, so the sealed halves are no longer
-fully independent of our decisions; and the choice of step~1 was informed by an
-exploratory model scored on the whole SULAND test sets before the split
-(Section~\ref{sec:protocol}). Step~1's gain is large enough
-($\Fsdr$ recall, interval \Fsdrci{}) that this cannot have created it, but it
-did shape what we tested. Each look was pre-registered and hashed, its candidate chosen on
-dev data by a fixed rule, and the third candidate has no tuned setting, but a
-fresh test set would be stronger evidence. The fusion gain also replicates on
-the T4 models, on which no step-2 decision was made, though that check was not
-pre-registered.
-\item \textbf{Step 1 failed a guard.} On the PC, S raises OOD false alarms above
-the pre-registered ceiling, so its pre-registered verdict there is ``no win''.
-The full ladder (S + W) is below the ceiling, but that comparison was not one of
-look~3's tests.
-\item \textbf{Cost.} Fusion triples inference cost; we have measured neither
-latency nor power on embedded hardware.
-\item \textbf{Data.} SULAND shows surrogate mines in handheld, oblique phone
-video, not drone imagery, and its IID test sites appear in its training videos.
-The drone corpus is one pooled collection with unrecorded licences, and its test
-split is development-only. The base model's IID mAP is near zero, so the size of
-step~1's IID gain is imprecise.
-\item \textbf{Sensing and deployment.} A colour camera shows only surface mines
-and indicators. There has been no flight trial.
-\end{itemize}
-
-\paragraph{Responsible use}
-A detector with recall \Fwoodr{} on unseen ground misses almost half of the
-mines there. It can prioritise an analyst's attention; it cannot certify ground
-as clear, and it must never replace established non-technical and technical
-survey procedures \citep{gichd2026landrelease}.
+\textbf{What the protocol bought.} Two of our own candidates looked good before
+the sealed test and did not survive it: the retrained verifier cut pooled
+false alarms by \Fvsdevdfp{} per image on the dev halves and by \Fvsdfp{} on the
+sealed ones, and the operating-point trap (Table~\ref{tab:trap}) had earlier made
+a worse detector look nine times better. Without fixed thresholds and a sealed
+test, both would have been reported as improvements.

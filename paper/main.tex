@@ -1,5 +1,6 @@
-\documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{array}
@@ -7,17 +8,17 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 
-% IEEEtran numbers \paragraph headings a), b), ...; keep them as unnumbered
-% run-in headings by stopping numbering below subsection level.
 \setcounter{secnumdepth}{2}
 
-% Anonymous review copy: \anonymoustrue. Named copy: \anonymousfalse and fill the
-% author block below.
+% Review copy: \anonymoustrue. Camera-ready: \anonymousfalse, fill the author
+% block below and the ISBN line in \IEEEpubid.
 \newif\ifanonymous
 \anonymoustrue
 
@@ -27,33 +28,43 @@
 
 \begin{document}
 
-\title{Improving a YOLOv8 Landmine Detector\\for Unseen Ground:\\An Improvement Ladder Under a Locked Test}
+\title{Improving a YOLOv8 Landmine Detector for Unseen Ground:
+An Improvement Ladder Under a Locked Test}
 
 \ifanonymous
-\author{Anonymous Authors%
-\thanks{Manuscript submitted for review. Author information withheld for
-double-blind review.}}
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Affiliation withheld for review}}
 \else
-\author{First~Author, Second~Author, and~Third~Author%
-\thanks{The authors are with the Department of ..., ... (e-mail: ...).}}
+% TODO(authors): names in order, then department, institute, city, country, e-mails.
+\author{Author~One\textsuperscript{1}, Author~Two\textsuperscript{2},
+Author~Three\textsuperscript{3}\\
+\textit{Dept of ..., Institute ...}\\
+City, Country\\
+\{author1, author2, author3\}@example.com}
 \fi
 
-\markboth{Manuscript submitted for review}{Improving a YOLOv8 Landmine Detector for Unseen Ground}
-
 \maketitle
+
+\ifanonymous\else
+\IEEEpubid{\makebox[\columnwidth]{978-X-XXXX-XXXX-X/26/\$31.00~\copyright2026 IEEE\hfill}
+\hspace{\columnsep}\makebox[\columnwidth]{ }}
+\IEEEpubidadjcol
+\fi
 
 \input{sections/abstract}
 
 \begin{IEEEkeywords}
-Landmine detection, unmanned aerial vehicles, YOLOv8, domain shift, weighted box fusion, pre-registration, dataset leakage
+Landmine detection, unmanned aerial vehicles, YOLOv8, domain shift, weighted box
+fusion, pre-registration, dataset leakage
 \end{IEEEkeywords}
 
 \input{sections/intro}
 \input{sections/related}
-\input{sections/data}
-\input{sections/protocol}
 \input{sections/method}
+\input{sections/setup}
 \input{sections/experiments}
+\input{sections/ablation}
+\input{sections/limitations}
 \input{sections/discussion}
 \input{sections/conclusion}
 

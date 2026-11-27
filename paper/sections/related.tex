@@ -1,7 +1,7 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{UAV landmine detection}
+\subsection{UAV Landmine Detection}
 Ground-penetrating radar, metal detection and other subsurface sensors remain the
 basis of clearance \citep{siegel2002landmine,kasban2010comparative}; airborne
 imaging is used for survey. Nikulin \textit{et al.} detected PFM-1
@@ -23,8 +23,8 @@ training data; its best models reach mAP$_{50}$ $0.908$ in distribution
 halves of these test sets and train on a fraction of SULAND's training frames
 (Section~\ref{sec:external}), so these numbers are context, not a comparison.
 
-\paragraph{Improving YOLO for small objects in drone images}
-Most ``improved YOLO'' papers change the network and report one run. SOD-YOLO
+\subsection{Improving YOLO for Small Objects}
+Many ``improved YOLO'' papers change the network and report one run. SOD-YOLO
 \citep{li2024sodyolo} redesigns YOLOv8's downsampling and reports a 3\%
 mAP$_{50}$ gain over YOLOv8s on VisDrone2019; a second, unrelated SOD-YOLO
 \citep{wang2025sodyolo} adds a stride-4 (P2) detection layer, attentional scale
@@ -33,7 +33,7 @@ small objects larger \citep{akyon2022sahi}. We test the most common of these
 levers, a P2 head, a larger input and tiling, but with several seeds and a
 locked test.
 
-\paragraph{Ensembles and box fusion}
+\subsection{Ensembles and Box Fusion}
 Averaging independently trained networks improves accuracy and calibration
 \citep{lakshminarayanan2017ensembles}. For detectors, weighted box fusion (WBF)
 \citep{solovyev2021wbf} merges overlapping boxes from several models into
@@ -42,7 +42,7 @@ non-maximum suppression does; it was part of top entries in the Open Images and
 COCO detection challenges. We use it to fuse seeds of one recipe, not different
 architectures.
 
-\paragraph{Leakage, pre-registration and evaluation}
+\subsection{Leakage, Pre-Registration and Evaluation}
 Data leakage inflates reported performance across machine-learning-based science
 \citep{kapoor2023leakage,kapoor2024reforms}; augmenting or oversampling before
 splitting is one documented mechanism \citep{vandewiele2021oversampling}, and
