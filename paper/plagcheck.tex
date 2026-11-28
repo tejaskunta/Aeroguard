@@ -1,0 +1,65 @@
+% Plagiarism-check copy of main.tex: no author block or institute, no IEEE
+% footer, no page numbers, no code link, and the reference list is resolved
+% (citation numbers stay) but not printed. Build: latexmk -pdf plagcheck.tex
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\setcounter{secnumdepth}{2}
+\newif\ifanonymous
+\anonymoustrue
+
+\input{facts}
+\newcommand{\manifestsum}{748322d6}
+\newcommand{\codeurl}{our public repository}
+
+% Reference list: typeset into a discarded box so nothing is printed.
+\let\origthebib\thebibliography
+\let\endorigthebib\endthebibliography
+\renewenvironment{thebibliography}[1]%
+  {\setbox0=\vbox\bgroup\origthebib{#1}}{\endorigthebib\egroup}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\title{Improving a YOLOv8 Landmine Detector for Unseen Sites:
+An Improvement Ladder Under Pre-Registered Sealed Tests}
+\author{}
+\maketitle
+\thispagestyle{empty}
+
+\input{sections/abstract}
+
+\begin{IEEEkeywords}
+Landmine detection, unmanned aerial vehicles, YOLOv8, domain shift, weighted box
+fusion, pre-registration, dataset leakage
+\end{IEEEkeywords}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/experiments}
+\input{sections/ablation}
+\input{sections/limitations}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+
+\end{document}
